@@ -53,10 +53,12 @@ img.qk-hero__img { animation: qk-zoom 28s ease-in-out infinite alternate; transf
 @media (max-width: 749px) { img.qk-hero__img, video.qk-hero__img, .qk-hero__video video { object-position: 72% center; } }
 .qk-hero__video video { width: 100%; height: 100%; object-fit: cover; }
 .qk-hero__video--mobile { display: none; }
-@media (max-width: 749px) {
+@media (max-width: 749px), (max-width: 1199px) and (orientation: portrait) {
   .qk-hero__video:has(~ .qk-hero__video--mobile) { display: none; }
   .qk-hero__video--mobile { display: block; }
 }
+/* 29/11/2026 : la vidéo téléphone est cadrée en portrait (1080x1920) -> centrée, pas décalée à 72 % */
+video.qk-hero__video--mobile, .qk-hero__video--mobile video { object-position: center center !important; }
 @media (prefers-reduced-motion: reduce) { .qk-hero__video { animation: none; } }
 .qk-hero__voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%); }
 .qk-hero__contenu { position: relative; padding-bottom: 72px; width: 100%; }

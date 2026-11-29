@@ -577,9 +577,13 @@ def construire(fichiers, marques):
             "texte": "Parfums de marque et de niche, 100 % authentiques.", "bouton": "Découvrir",
             "lien": "shopify://collections/parfums", "hauteur": 85,
             "image": "shopify://shop_images/qosmi-hero-ingredients.jpg",
-            "video": "shopify://files/videos/qosmi-hero-ingredients-4k.mp4",
-            "video_mobile": "shopify://files/videos/qosmi-hero-mobile.mp4",  # 26/11/2026 : portrait 720p ~1,6 Mo au lieu de 7 Mo
-            "video_mobile_leger": "https://cdn.shopify.com/videos/c/vp/41c5006435394219a269968ed0394031/41c5006435394219a269968ed0394031.HD-720p-1.6Mbps-102877473.mp4",
+            # 29/11/2026 (demande d'Amine) : nouvelle vidéo « notes de parfum » faite à partir de photos d'ingrédients (Pixabay),
+            # 4K pour ordinateur, 1080x1920 native pour téléphone. RETOUR ARRIÈRE si Amine n'aime pas : remettre
+            # video = qosmi-hero-ingredients-4k.mp4, video_mobile = qosmi-hero-mobile.mp4 et video_mobile_leger =
+            # https://cdn.shopify.com/videos/c/vp/41c5006435394219a269968ed0394031/41c5006435394219a269968ed0394031.HD-720p-1.6Mbps-102877473.mp4
+            "video": "shopify://files/videos/qosmi-hero-notes-4k.mp4",
+            "video_mobile": "shopify://files/videos/qosmi-hero-notes-mobile.mp4",
+            "video_mobile_leger": "",
             # carrousel : 2e image = « Le parfum du jour » (08/11/2026)
             "dujour_titre": "Le parfum du jour", "dujour_compte": "Prochain parfum dans", "produits": DU_JOUR, "duree": 7}},
         "qk_favoris": {"type": "qk-onglets", "settings": {
