@@ -700,7 +700,7 @@ def construire(fichiers, marques):
     det["blocks"]["qk_ean"] = liquide(
         "{%- assign qk_v = closest.product.selected_or_first_available_variant -%}"
         "<p class=\"qk-ean\" data-qk-ean{% if qk_v.barcode == blank %} hidden{% endif %}>EAN : <span>{{ qk_v.barcode }}</span></p>"
-        "<script type=\"application/json\" data-qk-eans>{ {%- for v in closest.product.variants -%}{{ v.id | json }}:{{ v.barcode | json }}"
+        "<script type=\"application/json\" data-qk-eans>{ {%- for v in closest.product.variants -%}\"{{ v.id }}\":{{ v.barcode | json }}"
         "{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }</script>"
         "<script>(function(){var d=document.querySelector('[data-qk-eans]'),p=document.querySelector('[data-qk-ean]');if(!d||!p)return;"
         "var m={};try{m=JSON.parse(d.textContent)}catch(e){return}var der='';"
