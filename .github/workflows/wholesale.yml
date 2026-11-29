@@ -1,0 +1,41 @@
+name: Qosmi - wholesale
+
+# Espace pro Qosmi Wholesale (29/11/2026). Catalogue pro déposé dans Supabase par jeton OIDC (aucun secret partagé).
+# Les règles de prix pro sont dans Supabase, pas dans ce dépôt. Lancement à la main pour l'instant
+# (pas de tâche planifiée sans l'accord d'Amine).
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "catalogue (dépose dans Supabase) ou catalogue-essai (lecture seule)"
+        type: choice
+        options: [catalogue-essai, catalogue]
+        default: catalogue-essai
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: qosmi-wholesale
+
+jobs:
+  wholesale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Catalogue pro
+        env:
+          SHOPIFY_BOUTIQUE: ${{ secrets.SHOPIFY_BOUTIQUE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          SOLELUNA_EMAIL: ${{ secrets.SOLELUNA_EMAIL }}
+          SOLELUNA_PASSWORD: ${{ secrets.SOLELUNA_PASSWORD }}
+          TRISTA_URL: ${{ secrets.TRISTA_URL }}
+        run: |
+          if [ "${{ inputs.action }}" = "catalogue" ]; then python -u scripts/wholesale_catalogue.py
+          else python -u scripts/wholesale_catalogue.py --essai; fi
