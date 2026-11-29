@@ -11,7 +11,7 @@ on:
       action:
         description: "catalogue (dépose dans Supabase) ou catalogue-essai (lecture seule)"
         type: choice
-        options: [catalogue-essai, catalogue, diagnostic]
+        options: [catalogue-essai, catalogue, diagnostic, activer-essai, activer]
         default: catalogue-essai
 
 permissions:
@@ -42,6 +42,8 @@ jobs:
           # passage planifié : pas d'entrée, donc vrai chargement
           if [ "${{ inputs.action }}" = "catalogue-essai" ]; then python -u scripts/wholesale_catalogue.py --essai
           elif [ "${{ inputs.action }}" = "diagnostic" ]; then python -u scripts/wholesale_shopify.py --diagnostic
+          elif [ "${{ inputs.action }}" = "activer-essai" ]; then python -u scripts/wholesale_shopify.py --activer --essai
+          elif [ "${{ inputs.action }}" = "activer" ]; then python -u scripts/wholesale_shopify.py --activer
           else python -u scripts/wholesale_catalogue.py; fi
       - uses: actions/upload-artifact@v4
         if: always() && inputs.action == 'diagnostic'
