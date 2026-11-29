@@ -36,6 +36,19 @@ def grossiste():
     return out
 
 
+def trista():
+    import site_synchro, site_variantes as sv
+    site_synchro.liste_bons_plans()
+    if not os.path.exists(sv.TRISTA):
+        print("trista : liste absente", flush=True)
+        return []
+    with open(sv.TRISTA, encoding="utf-8-sig", newline="") as f:
+        out = [{"ean": re.sub(r"\D", "", l.get("ean") or ""), "nom": l.get("product"), "stock": int(nombre(l.get("stock"))),
+                "achat": nombre(l.get("price"))} for l in csv.DictReader(f, delimiter=";")]
+    print("trista : %d lignes" % len(out), flush=True)
+    return out
+
+
 def site():
     from shopify_api import Shopify
     s = Shopify()
@@ -92,9 +105,10 @@ def chiffrer(donnees, chemin):
 
 def main():
     g = grossiste()
+    t = trista()
     variantes, ventes = site()
     os.makedirs(os.path.join(RACINE, "rapports", "theme"), exist_ok=True)
-    chiffrer({"grossiste": g, "site": variantes, "ventes90": ventes, "date": dt.date.today().isoformat()},
+    chiffrer({"grossiste": g, "trista": t, "site": variantes, "ventes90": ventes, "date": dt.date.today().isoformat()},
              os.path.join(RACINE, "rapports", "theme", "wholesale.enc"))
     print("OK wholesale-analyse : %d lignes grossiste, %d variantes site (sortie chiffrée)" % (len(g), len(variantes)))
 
