@@ -581,10 +581,10 @@ def construire(fichiers, marques):
             # 4K pour ordinateur, 1080x1920 native pour téléphone. RETOUR ARRIÈRE si Amine n'aime pas : remettre
             # video = qosmi-hero-ingredients-4k.mp4, video_mobile = qosmi-hero-mobile.mp4 et video_mobile_leger =
             # https://cdn.shopify.com/videos/c/vp/41c5006435394219a269968ed0394031/41c5006435394219a269968ed0394031.HD-720p-1.6Mbps-102877473.mp4
-            "video": "shopify://files/videos/qosmi-hero-notes-4k.mp4",
-            "video_mobile": "shopify://files/videos/qosmi-hero-notes-mobile.mp4",
+            "video": "shopify://files/videos/qosmi-hero-notes-v2.mp4",  # 29/11 version 2 « réaliste » (v1 : qosmi-hero-notes-4k.mp4)
+            "video_mobile": "shopify://files/videos/qosmi-hero-notes-v2-mobile.mp4",  # v1 : qosmi-hero-notes-mobile.mp4
             # Shopify ramène la vidéo portrait à 606x1080 : la version 1080x1920 d'origine est servie comme fichier simple (action video-brute)
-            "video_mobile_leger": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-hero-notes-mobile-hd.mp4?v=1795920784",
+            "video_mobile_leger": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-hero-notes-v2-mobile-hd.mp4?v=1795923038",  # v1 : …/qosmi-hero-notes-mobile-hd.mp4?v=1795920784
             # carrousel : 2e image = « Le parfum du jour » (08/11/2026)
             "dujour_titre": "Le parfum du jour", "dujour_compte": "Prochain parfum dans", "produits": DU_JOUR, "duree": 7}},
         "qk_favoris": {"type": "qk-onglets", "settings": {
