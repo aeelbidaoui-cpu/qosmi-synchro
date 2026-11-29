@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 AGENT = "Mozilla/5.0 (compatible; QosmiSynchro/1.0)"
+SOURCE_FLUX = False
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 COLONNES = {"EAN": "ean", "SKU": "sku", "Brand": "marque", "Product Name": "nom", "New Item": "nouveau", "Stock": "stock",
             "Net Price": "prix", "Promo Price": "promo"}
@@ -211,6 +212,8 @@ def catalogue():
         try:
             lignes = lire_flux(telecharger_flux())
             if len(lignes) >= 500:
+                global SOURCE_FLUX
+                SOURCE_FLUX = True
                 return lignes
             print("lien de données anormalement court (%d lignes) : connexion de secours" % len(lignes), flush=True)
         except Exception as e:
@@ -226,6 +229,7 @@ if __name__ == "__main__":
         l = lire(open(sys.argv[2], "rb").read())
     else:
         l = catalogue()
+        print("source : %s" % ("lien de données" if os.environ.get("G3_FLUX") and SOURCE_FLUX else "connexion au portail"))
     print("CATALOGUE G3 : %d références · %d en stock · %d marques · %d promos · %d nouveautés · %d sans prix"
           % (len(l), sum(1 for x in l if x["stock"] > 0), len({x.get("marque") for x in l}),
              sum(1 for x in l if x["promo"]), sum(1 for x in l if x["nouveau"]), sum(1 for x in l if not x["achat"])))
