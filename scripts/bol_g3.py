@@ -27,7 +27,7 @@ import grossiste_g3 as g3  # noqa: E402
 
 VENDABLES = (regle.OUI_SEUL, regle.OUI_GAGNABLE, regle.OUI_PLUS_CHER, regle.OUI_A_NOUS)
 RAP = os.path.join(ba.RACINE, "rapports")
-NOMS_SOURCES = {None: "fournisseur 1", 1: "fournisseur 1", 2: "fournisseur 2", 3: "Rituals", 4: "fournisseur 4"}
+NOMS_SOURCES = {None: "fournisseur 1", 1: "fournisseur 1", 2: "fournisseur 2", 3: "Rituals", 4: "fournisseur 4", 5: "3e grossiste"}
 
 
 def refs_g3(cfg):

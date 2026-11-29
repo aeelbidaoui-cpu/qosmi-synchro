@@ -91,7 +91,43 @@ def references():
         ajouter_rituals(refs)
     if lire_json(CFG, {}).get("deloox"):
         ajouter_deloox(refs)
+    if lire_json(CFG, {}).get("grossiste_3"):
+        ajouter_grossiste_3(refs)
     return refs
+
+
+def ajouter_grossiste_3(refs):
+    """29/11/2026 (Amine : « on va commencer avec le 1 ») : 3e grossiste sans minimum, uniquement les EAN de config/bol.json
+    « g3_eans » (les 61 produits qui restent rentables même commandés seuls). Coût = prix HT du catalogue (promo comprise)
+    + « g3_envoi_fournisseur_eur » (19,80 € : manutention 9,90 € sous 500 € + envoi 9,90 €, commande d'une seule pièce).
+    Règle bol habituelle (7 €, 10 € seul vendeur, 3 € pour le koopblok). Même EAN déjà chez une autre source en stock :
+    on garde la moins chère, port compris."""
+    cfg = lire_json(CFG, {})
+    liste = {e.lstrip("0") for e in cfg.get("g3_eans") or []}
+    if not liste:
+        return
+    envoi = float(cfg.get("g3_envoi_fournisseur_eur", 19.8))
+    try:
+        import grossiste_g3
+        cat = grossiste_g3.catalogue()
+    except Exception as e:
+        print("3e grossiste : catalogue non lu (%s)" % str(e)[:120], flush=True)
+        return
+    ajoutes = 0
+    for x in cat:
+        e = x["ean"].lstrip("0")
+        if e not in liste or not x.get("achat"):
+            continue
+        e13 = e.zfill(13)
+        old = refs.get(e13)
+        if old and old.get("stock", 0) > 0 and not old.get("abime") and \
+                old["achat"] + float((old.get("reglages") or {}).get("envoi_fournisseur_eur", cfg.get("envoi_fournisseur_eur", 3))) <= x["achat"] + envoi:
+            continue
+        refs[e13] = {"ean": e13, "achat": x["achat"], "stock": x["stock"], "testeur": False, "abime": False,
+                     "nom": x.get("nom") or (old or {}).get("nom") or "", "marque": x.get("marque") or (old or {}).get("marque") or "",
+                     "source": 5, "reglages": {"envoi_fournisseur_eur": envoi}}
+        ajoutes += 1
+    print("3e grossiste : %d référence(s) ajoutée(s) à l'analyse bol (liste de %d)" % (ajoutes, len(liste)), flush=True)
 
 
 def ajouter_deloox(refs):
@@ -347,9 +383,9 @@ def decider_tout(cfg, refs, marche, bol=None):
         decisions[e]["marche_connu"] = bool(kbs or (m or {}).get("bornes") or d.get("etoiles"))
         decisions[e]["nom"] = ref["nom"]
         decisions[e]["marque"] = ref.get("marque", "")
-        decisions[e]["fournisseur"] = ref.get("source") or 1  # 18/11/2026 : où commander (1 = catalogue, 2 = Bons plans, 3 = boutique de la marque)
+        decisions[e]["fournisseur"] = ref.get("source") or 1  # 18/11/2026 : où commander (1 = catalogue, 2 = Bons plans, 3 = boutique de la marque, 4 = fournisseur 4, 5 = 3e grossiste)
         b = (m or {}).get("bornes", {})
-        lignes.append({"source": {2: "Trista", 3: "Rituals", 4: "source 4"}.get(ref.get("source"), "SoleLuna"),
+        lignes.append({"source": {2: "Trista", 3: "Rituals", 4: "source 4", 5: "source 5"}.get(ref.get("source"), "SoleLuna"),
                        "decision": d["decision"], "ean": e, "nom": ref["nom"], "stock_fournisseur": ref["stock"],
                        "achat": ref["achat"], "cout_total_ht": round(regle.cout_ht(ref["achat"], regle.cfg_pour(ref, cfg)), 2),
                        "comm_fixe": (m or {}).get("comm", ["", ""])[0] if (m or {}).get("comm") else "",
@@ -382,8 +418,8 @@ def rapports(lignes, cfg):
         txt += ["", "À mettre en vente : %d références, gain net moyen %.2f € par vente." %
                 (len(oui), sum(l["net"] for l in oui) / len(oui))]
     # 18/11/2026 : détail par source (nombres seulement, codes neutres : le journal du dépôt est public)
-    code = {"SoleLuna": "source 1", "Trista": "source 2", "Rituals": "source 3", "source 4": "source 4"}
-    for src in ("SoleLuna", "Trista", "Rituals", "source 4"):
+    code = {"SoleLuna": "source 1", "Trista": "source 2", "Rituals": "source 3", "source 4": "source 4", "source 5": "source 5"}
+    for src in ("SoleLuna", "Trista", "Rituals", "source 4", "source 5"):
         ls = [l for l in lignes if l.get("source") == src]
         if not ls:
             continue
