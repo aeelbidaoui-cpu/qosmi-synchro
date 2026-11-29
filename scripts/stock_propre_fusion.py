@@ -73,6 +73,8 @@ def plan(fiches):
             par_cle[k].append(pid)
     actions = []
     for pid, f in fiches.items():
+        if not f["variantes"] or not all((x.get("sku") or "").startswith("QD-") for x in f["variantes"]):
+            continue  # seulement les fiches du stock propre (un format « En stock » déjà rangé ailleurs n'est pas repris)
         for v in f["variantes"]:
             sku = v.get("sku") or ""
             if not sku.startswith("QD-") or int(v.get("inventoryQuantity") or 0) <= 0:
@@ -122,21 +124,29 @@ def appliquer(s, actions):
     lieu = sc.lieu(s)
     M_CREER = """mutation($p: ID!, $v: [ProductVariantsBulkInput!]!) { productVariantsBulkCreate(productId: $p, variants: $v) {
       productVariants { id inventoryItem { id } } userErrors { field message } } }"""
-    M_QTE = """mutation($i: InventorySetQuantitiesInput!) { inventorySetQuantities(input: $i) { userErrors { message } } }"""
+    M_QTE = """mutation($i: InventorySetQuantitiesInput!, $cle: String!) { inventorySetQuantities(input: $i) @idempotent(key: $cle) {
+      userErrors { message } } }"""
     M_VAR = """mutation($p: ID!, $v: [ProductVariantsBulkInput!]!) { productVariantsBulkUpdate(productId: $p, variants: $v) {
       userErrors { field message } } }"""
     M_STATUT = """mutation($p: ProductUpdateInput!) { productUpdate(product: $p) { userErrors { message } } }"""
     MT = """mutation($id: ID!, $t: [String!]!) { tagsAdd(id: $id, tags: $t) { userErrors { message } } }"""
 
     def stock(item, qte):
-        e = s.gql(M_QTE, {"i": {"name": "available", "reason": "correction", "ignoreCompareQuantity": True,
-                                "quantities": [{"inventoryItemId": item, "locationId": lieu, "quantity": qte}]}})
+        import uuid
+        e = s.gql(M_QTE, {"cle": str(uuid.uuid4()), "i": {
+            "name": "available", "reason": "correction", "referenceDocumentUri": "qosmi://stock-propre-fusion",
+            "quantities": [{"inventoryItemId": item, "locationId": lieu, "quantity": qte, "changeFromQuantity": None}]}})
         return e["inventorySetQuantities"]["userErrors"]
 
     ok, err, publier = collections.Counter(), [], []
     for a in actions:
         try:
-            if a["type"] == "ajouter":
+            if a["type"] == "deja":  # format déjà rangé dans la fiche du parfum : l'ancienne fiche ne compte plus ce stock
+                e = stock(a["item"], 0)
+                if e:
+                    raise RuntimeError(e[0]["message"])
+                ok["ancien stock remis à 0"] += 1
+            elif a["type"] == "ajouter":
                 v = {"optionValues": [{"optionName": a["option"], "name": a["format"] + MOT}], "price": a["prix"],
                      "barcode": a["ean"], "inventoryPolicy": "DENY",
                      "inventoryItem": {"sku": a["sku"], "tracked": True, **({"cost": a["cout"]} if a["cout"] else {})},
@@ -190,7 +200,7 @@ def main():
         else:
             print("  = %s | %s%s (fiche propre, %s, photo %s)" % (a["titre"][:60], a["format"], MOT, a["statut"], a["photo"]))
     if "--appliquer" in sys.argv:
-        appliquer(s, [a for a in actions if a["type"] != "deja"])
+        appliquer(s, actions)
 
 
 if __name__ == "__main__":
