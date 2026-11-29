@@ -53,7 +53,8 @@ def norm(e):
 
 
 def sans_taille(titre):
-    return re.sub(r"\s*\d+(?:[.,]\d+)?\s*ml\b", "", titre or "", flags=re.I).strip()
+    t = re.sub(r"\s*\((?:testeur|tester)\)", "", titre or "", flags=re.I)
+    return re.sub(r"\s*\d+(?:[.,]\d+)?\s*ml\b", "", t, flags=re.I).strip()
 
 
 def plan(fiches):
