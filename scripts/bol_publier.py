@@ -193,6 +193,12 @@ def main():
     # règle d'Amine (09/11/2026) : une offre que bol juge « prix trop haut » (4000) est retirée, on ne baisse pas la marge.
     # La liste est gardée dans base/bol_refus.json (clé « _prix_trop_haut »), d'un passage à l'autre.
     trop_hauts = set((lire(REFUS, {}).get("_prix_trop_haut") or {}).get("eans", []))
+    # 29/11/2026 (Amine : « fait le 2 ») : quelques offres retirées pour « prix trop haut » sont remises en vente juste sous le
+    # koopblok d'un concurrent (config « prix_trop_haut_reessai » : {ean: date}). Pendant 2 jours après la date, le code 4000
+    # est ignoré (bol met du temps à réévaluer le nouveau prix) ; s'il revient après, l'offre est retirée comme avant.
+    reessai = {e.lstrip("0") for e, j in (cfg.get("prix_trop_haut_reessai") or {}).items()
+               if time.time() - time.mktime(time.strptime(j, "%Y-%m-%d")) < 3 * 86400}
+    trop_hauts = {e for e in trop_hauts if e.lstrip("0") not in reessai}
     cfg = dict(cfg, ean_exclus=sorted(set(cfg.get("ean_exclus", [])) | trop_hauts | {e.zfill(13) for e in trop_hauts}))
     voulues = selection(dec, cfg)
     from bol_api import Bol
@@ -314,9 +320,9 @@ def main():
             for r in o.get("notPublishableReasons") or []:
                 cle = "%s %s" % (r.get("code", ""), (r.get("description") or "")[:80])
                 invisibles.setdefault(cle, []).append(ec)
-                if str(r.get("code")) == "4000":
+                if str(r.get("code")) == "4000" and ec.lstrip("0") not in reessai:
                     trop_hauts.add(ec)
-        if trop_hauts:
+        if trop_hauts or reessai:
             refus["_prix_trop_haut"] = {"eans": sorted(trop_hauts), "raison": "prix trop haut selon bol : offre retirée (règle d'Amine)"}
             ecrire(REFUS, refus)
 

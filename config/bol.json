@@ -82,6 +82,8 @@
  "rituals_creer_sans_marche": true,
  "_note_rituals_creer_sans_marche": "19/11/2026 (Amine) : les produits Rituals où l'on serait le seul vendeur sont publiés même sans prix de marché connu (exception à la pause du 09/11).",
  "rescan_dispute_heures": 5,
+ "prix_trop_haut_reessai": {"8719134193244": "2026-11-29", "8719134194166": "2026-11-29", "8719134197655": "2026-11-29", "8719134196856": "2026-11-29"},
+ "_note_prix_trop_haut_reessai": "29/11/2026 (Amine : « fait le 2 ») : 4 Rituals retirés pour « prix trop haut » alors qu'un concurrent a le koopblok au même niveau (Ayurveda cartouche, Jing bâtonnets, Wild Fig mini, Intuitia) : remis en vente au prix de la règle (juste sous le koopblok). Code 4000 ignoré jusqu'au 02/12 ; s'il revient ensuite, retrait comme avant.",
  "ecart_depart": 0.03,
  "ecart_pas": 0.02,
  "ecart_max": 0.25,
