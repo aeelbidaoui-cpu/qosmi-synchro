@@ -11,7 +11,7 @@ on:
       action:
         description: "catalogue (dépose dans Supabase) ou catalogue-essai (lecture seule)"
         type: choice
-        options: [catalogue-essai, catalogue, diagnostic, activer-essai, activer]
+        options: [catalogue-essai, catalogue, diagnostic, activer-essai, activer, stock-propre-essai, stock-propre-fusion]
         default: catalogue-essai
 
 permissions:
@@ -44,6 +44,8 @@ jobs:
           elif [ "${{ inputs.action }}" = "diagnostic" ]; then python -u scripts/wholesale_shopify.py --diagnostic
           elif [ "${{ inputs.action }}" = "activer-essai" ]; then python -u scripts/wholesale_shopify.py --activer --essai
           elif [ "${{ inputs.action }}" = "activer" ]; then python -u scripts/wholesale_shopify.py --activer
+          elif [ "${{ inputs.action }}" = "stock-propre-essai" ]; then python -u scripts/stock_propre_fusion.py --essai
+          elif [ "${{ inputs.action }}" = "stock-propre-fusion" ]; then python -u scripts/stock_propre_fusion.py --appliquer
           else python -u scripts/wholesale_catalogue.py; fi
       - uses: actions/upload-artifact@v4
         if: always() && inputs.action == 'diagnostic'
