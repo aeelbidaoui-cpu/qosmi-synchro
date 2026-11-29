@@ -1,16 +1,27 @@
 {%- comment -%}
   Texte sous la photo des cartes produit d'Horizon (collections, recherche, suggestions) : marque + prix, puis le nom.
   Paramètre : product
+  30/11/2026 : « Épuisé » écrit sous le nom (lié à la bonne carte), prix « dès » = formats en vente seulement.
 {%- endcomment -%}
+{%- comment -%} 30/11/2026 : prix et disponibilité calculés sur les formats réellement en vente (même règle que la fiche) {%- endcomment -%}
+{%- assign qk_min = 0 -%}{%- assign qk_max = 0 -%}{%- assign qk_dispo = false -%}
+{%- for qk_v in product.variants -%}{%- if qk_v.available -%}
+  {%- if qk_dispo == false or qk_v.price < qk_min -%}{%- assign qk_min = qk_v.price -%}{%- endif -%}
+  {%- if qk_v.price > qk_max -%}{%- assign qk_max = qk_v.price -%}{%- endif -%}{%- assign qk_dispo = true -%}
+{%- endif -%}{%- endfor -%}
+{%- if qk_dispo -%}{%- assign qk_varie = false -%}{%- if qk_max > qk_min -%}{%- assign qk_varie = true -%}{%- endif -%}
+{%- else -%}{%- assign qk_min = product.price_min -%}{%- assign qk_varie = product.price_varies -%}{%- endif -%}
+{%- if request.locale.iso_code == 'nl' -%}{%- assign qk_txt_ep = 'Uitverkocht' -%}{%- elsif request.locale.iso_code == 'en' -%}{%- assign qk_txt_ep = 'Sold out' -%}{%- else -%}{%- assign qk_txt_ep = 'Épuisé' -%}{%- endif -%}
 {%- assign qk_t = product.title | split: ' — ' -%}
 {%- assign qk_nom = qk_t[0] | remove_first: product.vendor | strip -%}
 {%- if qk_nom == blank -%}{%- assign qk_nom = qk_t[0] -%}{%- endif -%}
 {% render 'qk-favori', product: product, classe: 'qk-fav--grille' %}
 {% render 'qk-etiquette', product: product, classe: 'qk-etiquette--grille' %}
-<a class="qk-carte-texte" href="{{ product.url }}">
+<a class="qk-carte-texte{% unless qk_dispo %} qk-carte--epuise{% endunless %}" href="{{ product.url }}">
   <span class="qk-carte__ligne">
     <span class="qk-carte__marque">{{ product.vendor }}</span>
-    <span class="qk-carte__prix">{% if product.price_varies %}{% if request.locale.iso_code == 'nl' %}vanaf {% elsif request.locale.iso_code == 'en' %}from {% else %}dès {% endif %}{% endif %}{{ product.price_min | money }}</span>
+    <span class="qk-carte__prix">{% if qk_varie %}{% if request.locale.iso_code == 'nl' %}vanaf {% elsif request.locale.iso_code == 'en' %}from {% else %}dès {% endif %}{% endif %}{{ qk_min | money }}</span>
   </span>
   <span class="qk-carte__nom">{{ qk_nom }}</span>
+  {%- unless qk_dispo -%}<span class="qk-carte__epuise">{{ qk_txt_ep }}</span>{%- endunless -%}
 </a>

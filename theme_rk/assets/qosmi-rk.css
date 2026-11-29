@@ -352,6 +352,14 @@ main[data-template="article"] .blog-post-content h3 { font-size: 1.05rem; text-t
 }
 /* le cœur des favoris occupe le coin haut droit des cartes : le badge (« Épuisé », promo) passe en haut à gauche */
 .product-badges--top-right { right: auto !important; left: 8px !important; }
+/* 30/11/2026 (audit disponibilité) : le badge « Épuisé » en haut de la photo se lisait comme l'étiquette du parfum de la rangée
+   du dessus (son nom est juste au-dessus, 24 px plus haut). Le badge passe en bas à gauche de sa propre photo, juste au-dessus
+   de son nom ; « Épuisé » est aussi écrit sous le nom et la photo est atténuée ; les rangées sont un peu plus espacées. */
+.product-badges--top-right { top: auto !important; bottom: 8px !important; }
+product-card:has(.color-custom-badge-sold-out) .card-gallery img, .qk-carte--epuise .qk-carte__img img { opacity: .5; }
+.qk-carte__epuise { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a8a8a; }
+.qk-carte--epuise .qk-carte__prix { color: #8a8a8a; }
+ul.product-grid { row-gap: clamp(32px, 3.2vw, 48px) !important; }
 @media (max-width: 989px) {
   .qk-entete-coll { padding-block: 16px 0; }
 }
