@@ -11,7 +11,7 @@ on:
       action:
         description: "catalogue (dépose dans Supabase) ou catalogue-essai (lecture seule)"
         type: choice
-        options: [catalogue-essai, catalogue, diagnostic, activer-essai, activer, stock-propre-essai, stock-propre-fusion, marques-candidates, b2b-essai, b2b, pros-essai, pros]
+        options: [catalogue-essai, catalogue, diagnostic, activer-essai, activer, stock-propre-essai, stock-propre-fusion, marques-candidates, b2b-essai, b2b, pros-essai, pros, supprimer-essai]
         default: catalogue-essai
 
 permissions:
@@ -45,6 +45,7 @@ jobs:
           elif [ "${{ inputs.action }}" = "diagnostic" ]; then python -u scripts/wholesale_shopify.py --diagnostic
           elif [ "${{ inputs.action }}" = "activer-essai" ]; then python -u scripts/wholesale_shopify.py --activer --essai
           elif [ "${{ inputs.action }}" = "activer" ]; then python -u scripts/wholesale_shopify.py --activer
+          elif [ "${{ inputs.action }}" = "supprimer-essai" ]; then python -u scripts/wholesale_essai_supprimer.py
           elif [ "${{ inputs.action }}" = "pros-essai" ]; then python -u scripts/wholesale_pros.py --essai
           elif [ "${{ inputs.action }}" = "pros" ]; then python -u scripts/wholesale_pros.py
           elif [ "${{ inputs.action }}" = "b2b-essai" ]; then python -u scripts/wholesale_b2b.py --essai
