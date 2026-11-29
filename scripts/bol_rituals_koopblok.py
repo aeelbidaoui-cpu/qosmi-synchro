@@ -34,6 +34,8 @@ def main():
     if "--sans-releve" not in sys.argv:
         ba.releve(cfg, refs, marche, None)  # ne relit que les produits disputés vieux de plus de 5 h (et les jamais relevés)
         marche = ba.lire_json(ba.MARCHE, {})
+    refus = ba.lire_json(os.path.join(ba.BASE, "bol_refus.json"), {})
+    trop_hauts = {x.lstrip("0") for x in (refus.get("_prix_trop_haut") or {}).get("eans", [])}
     stats, lignes = collections.Counter(), []
     for e, ref in refs.items():
         m = marche.get(e)
@@ -90,6 +92,10 @@ def main():
             "net_reel_sous_koopblok": reel(sous_kb, net_sous_kb),
             "prix_a_3_eur_net": pl3 or "", "prix_a_0_eur_net": pl0 or "",
             "baisse_necessaire_eur": round(notre_prix - sous_kb, 2) if notre_prix is not None else "",
+            "refus_bol": ("prix trop haut selon bol (offre retirée)" if e.lstrip("0") in trop_hauts else
+                          "%s (%s)" % ((refus.get(e) or {}).get("raison", "")[:160],
+                                       time.strftime("%d/%m", time.localtime((refus.get(e) or {}).get("t", 0))))
+                          if refus.get(e) else ""),
             "palier_ecart_pct": round(float(m.get("ecart") or 0) * 100, 1),
             "releve": time.strftime("%d/%m %H:%M", time.localtime(m.get("t", 0)))})
     lignes.sort(key=lambda r: (r["cas"], -(r["net_sous_koopblok"] or 0)))
