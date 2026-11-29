@@ -1,9 +1,11 @@
 name: Qosmi - wholesale
 
 # Espace pro Qosmi Wholesale (29/11/2026). Catalogue pro déposé dans Supabase par jeton OIDC (aucun secret partagé).
-# Les règles de prix pro sont dans Supabase, pas dans ce dépôt. Lancement à la main pour l'instant
-# (pas de tâche planifiée sans l'accord d'Amine).
+# Les règles de prix pro sont dans Supabase, pas dans ce dépôt.
+# Une fois par jour à 4 h 23 UTC (5 h 23 à Bruxelles en hiver) : accord d'Amine le 29/11/2026 (« 1x par jour »).
 on:
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -37,5 +39,6 @@ jobs:
           SOLELUNA_PASSWORD: ${{ secrets.SOLELUNA_PASSWORD }}
           TRISTA_URL: ${{ secrets.TRISTA_URL }}
         run: |
-          if [ "${{ inputs.action }}" = "catalogue" ]; then python -u scripts/wholesale_catalogue.py
-          else python -u scripts/wholesale_catalogue.py --essai; fi
+          # passage planifié : pas d'entrée, donc vrai chargement
+          if [ "${{ inputs.action }}" = "catalogue-essai" ]; then python -u scripts/wholesale_catalogue.py --essai
+          else python -u scripts/wholesale_catalogue.py; fi
