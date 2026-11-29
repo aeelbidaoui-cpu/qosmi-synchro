@@ -1,6 +1,25 @@
-{%- comment -%} Pied de page Qosmi (style Riklis Karto) : lettre d'info, colonnes de liens, mentions. {%- endcomment -%}
-{%- assign qk_nl = false -%}
-{%- if request.locale.iso_code == 'nl' -%}{%- assign qk_nl = true -%}{%- endif -%}{%- assign qk_en = false -%}{%- if request.locale.iso_code == 'en' -%}{%- assign qk_en = true -%}{%- endif -%}
+{%- comment -%} Pied de page Qosmi : lettre d'info + réseaux, quatre colonnes (Boutique, Découvrir, Aide, Qosmi), puis une barre
+  avec les pages légales et les moyens de paiement. 30/11/2026 (Amine : « structure tout ça bien correctement ») : les liens
+  « Service client » (13 liens mélangés) sont rangés par usage ; libellés en FR/NL/EN ; adresses des pages traduites par Shopify.
+  La colonne Boutique vient du menu principal (traduit), sans « Trouve ton parfum » ni le Magazine (rangés dans Découvrir). {%- endcomment -%}
+{%- liquid
+  assign qk_nl = false
+  assign qk_en = false
+  if request.locale.iso_code == 'nl'
+    assign qk_nl = true
+  elsif request.locale.iso_code == 'en'
+    assign qk_en = true
+  endif
+  if qk_nl
+    assign t = 'Shop|Ontdekken|Hulp|Qosmi|Vind je parfum|Zoeken op geur|Geurwoordenboek|Magazine|Levering|Retourneren en terugbetalen|Veelgestelde vragen|Contact|Over Qosmi|Echtheid|Professionele ruimte (B2B)|Algemene verkoopsvoorwaarden|Wettelijke vermeldingen|Privacy|Cookies|Gebruiksvoorwaarden|Toegankelijkheid|Cookievoorkeuren|Volg ons' | split: '|'
+  elsif qk_en
+    assign t = 'Shop|Discover|Help|Qosmi|Find your fragrance|Search by scent|Fragrance glossary|Magazine|Shipping|Returns and refunds|FAQ|Contact us|About Qosmi|Authenticity|Trade area (B2B)|Terms of sale|Legal notice|Privacy|Cookies|Terms of use|Accessibility|Cookie preferences|Follow us' | split: '|'
+  else
+    assign t = 'Boutique|Découvrir|Aide|Qosmi|Trouve ton parfum|Recherche par odeur|Lexique du parfum|Magazine|Livraison|Retours et remboursements|Questions fréquentes|Nous contacter|À propos|Authenticité|Espace pro (B2B)|Conditions générales de vente|Mentions légales|Confidentialité|Cookies|Conditions d’utilisation|Accessibilité|Préférences cookies|Suis-nous' | split: '|'
+  endif
+-%}
+{%- capture qk_ig -%}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>{%- endcapture -%}
+{%- capture qk_li -%}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-1.75 3.37-1.75 3.6 0 4.27 2.2 4.27 5.1v6.15h-4v-5.45c0-1.3-.02-2.98-1.82-2.98-1.82 0-2.1 1.42-2.1 2.88v5.55h-4z"/></svg>{%- endcapture -%}
 <footer class="qk-pied">
   <div class="qk-largeur qk-pied__haut">
     <div class="qk-pied__lettre">
@@ -18,20 +37,55 @@
           {%- if form.errors -%}<p class="qk-pied__erreur" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
         {%- endif -%}
       {%- endform -%}
+      <div class="qk-pied__reseaux">
+        <span>{{ t[22] }}</span>
+        <a href="https://www.instagram.com/qosmi.be" target="_blank" rel="me noopener" aria-label="Instagram">{{ qk_ig }}</a>
+        <a href="https://www.linkedin.com/company/qosmi/" target="_blank" rel="me noopener" aria-label="LinkedIn">{{ qk_li }}</a>
+      </div>
     </div>
-    <nav class="qk-pied__col" aria-label="{% if qk_nl %}Parfums{% elsif qk_en %}Fragrances{% else %}Parfums{% endif %}">
-      <p class="qk-pied__entete">{% if qk_nl %}Parfum{% elsif qk_en %}Fragrances{% else %}Parfums{% endif %}</p>
-      {%- for l in linklists[section.settings.menu_parfums].links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
+    <nav class="qk-pied__col" aria-label="{{ t[0] }}">
+      <p class="qk-pied__entete">{{ t[0] }}</p>
+      {%- for l in linklists[section.settings.menu_parfums].links -%}
+        {%- if l.url contains '/pages/quiz' or l.url contains '/blogs/' -%}{%- continue -%}{%- endif -%}
+        <a href="{{ l.url }}">{{ l.title }}</a>
+      {%- endfor -%}
     </nav>
-    <nav class="qk-pied__col" aria-label="Infos">
-      <p class="qk-pied__entete">{% if qk_nl %}Klantenservice{% elsif qk_en %}Customer service{% else %}Service client{% endif %}</p>
-      {%- for l in linklists[section.settings.menu_infos].links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
+    <nav class="qk-pied__col" aria-label="{{ t[1] }}">
+      <p class="qk-pied__entete">{{ t[1] }}</p>
+      <a href="{{ pages['quiz'].url | default: '/pages/quiz' }}">{{ t[4] }}</a>
+      <a href="{{ pages['odeurs'].url | default: '/pages/odeurs' }}">{{ t[5] }}</a>
+      <a href="{{ pages['lexique'].url | default: '/pages/lexique' }}">{{ t[6] }}</a>
+      <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}">{{ t[7] }}</a>
+    </nav>
+    <nav class="qk-pied__col" aria-label="{{ t[2] }}">
+      <p class="qk-pied__entete">{{ t[2] }}</p>
+      <a href="{{ pages['livraison'].url | default: '/pages/livraison' }}">{{ t[8] }}</a>
+      <a href="{{ pages['retours'].url | default: '/pages/retours' }}">{{ t[9] }}</a>
+      <a href="{{ pages['faq'].url | default: '/pages/faq' }}">{{ t[10] }}</a>
+      <a href="{{ pages['contact'].url | default: '/pages/contact' }}">{{ t[11] }}</a>
       <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+    </nav>
+    <nav class="qk-pied__col" aria-label="{{ t[3] }}">
+      <p class="qk-pied__entete">{{ t[3] }}</p>
+      <a href="{{ pages['a-propos'].url | default: '/pages/a-propos' }}">{{ t[12] }}</a>
+      <a href="{{ pages['authenticite'].url | default: '/pages/authenticite' }}">{{ t[13] }}</a>
+      <a href="{{ pages['wholesale'].url | default: '/pages/wholesale' }}">{{ t[14] }}</a>
     </nav>
   </div>
   <div class="qk-largeur qk-pied__bas">
     {%- comment -%} 21/11/2026 (Google Merchant Center, « Misrepresentation ») : identité de l'entreprise visible sur toutes les pages {%- endcomment -%}
-    <span>© {{ 'now' | date: '%Y' }} Qosmi · <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · <a href="#" class="qk-pied__cookies" onclick="if(window.privacyBanner){window.privacyBanner.showPreferences();}return false;">{% if qk_nl %}Cookievoorkeuren{% elsif qk_en %}Cookie preferences{% else %}Préférences cookies{% endif %}</a> · <a href="https://www.linkedin.com/company/qosmi/" target="_blank" rel="me noopener">LinkedIn</a> · <a href="https://www.instagram.com/qosmi.be" target="_blank" rel="me noopener">Instagram</a></span>
+    <div class="qk-pied__legal">
+      <span>© {{ 'now' | date: '%Y' }} Qosmi · <a href="mailto:contact@qosmi.be">contact@qosmi.be</a></span>
+      <nav class="qk-pied__liens-legaux" aria-label="{{ t[16] }}">
+        <a href="{{ pages['conditions-generales-de-vente'].url | default: '/pages/conditions-generales-de-vente' }}">{{ t[15] }}</a>
+        <a href="{{ pages['mentions-legales'].url | default: '/pages/mentions-legales' }}">{{ t[16] }}</a>
+        <a href="{{ pages['confidentialite'].url | default: '/pages/confidentialite' }}">{{ t[17] }}</a>
+        <a href="{{ pages['cookies'].url | default: '/pages/cookies' }}">{{ t[18] }}</a>
+        <a href="{{ pages['conditions-d-utilisation'].url | default: '/pages/conditions-d-utilisation' }}">{{ t[19] }}</a>
+        <a href="{{ pages['accessibilite'].url | default: '/pages/accessibilite' }}">{{ t[20] }}</a>
+        <a href="#" class="qk-pied__cookies" onclick="if(window.privacyBanner){window.privacyBanner.showPreferences();}return false;">{{ t[21] }}</a>
+      </nav>
+    </div>
     <span class="qk-pied__paiement">
       {%- for type in shop.enabled_payment_types -%}{%- if type == 'paypal' -%}{%- continue -%}{%- endif -%}{{ type | payment_type_svg_tag: class: 'qk-paiement' }}{%- endfor -%}
     </span>

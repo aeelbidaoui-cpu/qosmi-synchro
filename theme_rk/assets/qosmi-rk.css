@@ -191,8 +191,17 @@ video.qk-hero__video--mobile, .qk-hero__video--mobile video { object-position: c
 .qk-pied { background: var(--qk-noir); color: #fff; padding: 64px 0 28px; }
 .qk-pied a { color: rgba(255,255,255,0.85); text-decoration: none; }
 .qk-pied a:hover { color: #fff; }
-.qk-pied__haut { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
-@media (max-width: 749px) { .qk-pied__haut { grid-template-columns: 1fr; } }
+.qk-pied__haut { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
+@media (max-width: 1099px) { .qk-pied__haut { grid-template-columns: repeat(4, minmax(0, 1fr)); } .qk-pied__lettre { grid-column: 1 / -1; } }
+@media (max-width: 749px) { .qk-pied__haut { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; } }
+/* 30/11/2026 : réseaux sous la lettre d'info, pages légales regroupées dans la barre du bas */
+.qk-pied__reseaux { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.qk-pied__reseaux a { display: inline-flex; color: rgba(255,255,255,.85); }
+.qk-pied__reseaux a:hover { color: #fff; }
+.qk-pied__legal { display: flex; flex-direction: column; gap: 10px; }
+.qk-pied__liens-legaux { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.qk-pied .qk-pied__liens-legaux a { text-decoration: none; }
+.qk-pied .qk-pied__liens-legaux a:hover { text-decoration: underline; }
 .qk-pied__titre { font-size: clamp(1.375rem, 2.2vw, 1.875rem); text-transform: uppercase; font-weight: 500; margin: 0 0 8px; color: #fff; }
 .qk-pied__texte { margin: 0 0 18px; color: rgba(255,255,255,0.75); }
 .qk-pied__form { display: flex; max-width: 460px; border-bottom: 1px solid rgba(255,255,255,0.6); flex-wrap: wrap; }
