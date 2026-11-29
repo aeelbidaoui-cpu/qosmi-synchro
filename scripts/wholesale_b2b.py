@@ -2,7 +2,8 @@
 """Qosmi Wholesale sur Shopify B2B (29/11/2026, Amine : l'espace pro passe par Shopify).
 
 Crée (une fois) puis tient à jour :
-  - le catalogue B2B « Qosmi Wholesale » (pour les entreprises pros validées par Amine) ;
+  - le marché B2B « Qosmi Wholesale » (toutes les entreprises clientes ; formule Basic : pas de catalogue par entreprise)
+    et son catalogue (pour les entreprises pros validées par Amine) ;
   - sa publication : seulement les fiches du catalogue pro (actives sur le site) ;
   - sa liste de prix : prix fixe par format = prix pro HT calculé dans Supabase (règles privées).
 Prix saisis TVA comprise si la boutique affiche ses prix TTC (taxesIncluded) : HT × 1,21. Un pro belge paie ainsi le HT
@@ -31,14 +32,29 @@ def prix_pros():
 
 
 def trouver(s):
-    d = s.gql("""{ catalogs(first: 20, type: COMPANY_LOCATION) { nodes { id title status
+    d = s.gql("""{ catalogs(first: 50, type: MARKET) { nodes { id title status
         priceList { id currency } publication { id } } } }""")["catalogs"]["nodes"]
     return next((c for c in d if c["title"] == NOM), None)
 
 
+def marche_b2b(s):
+    """Sur la formule Basic, un catalogue B2B passe par un « marché B2B » (toutes les entreprises clientes)."""
+    d = s.gql("{ markets(first: 50) { nodes { id name status } } }")["markets"]["nodes"]
+    m = next((x for x in d if x["name"] == NOM), None)
+    if m:
+        return m["id"]
+    r = s.gql("""mutation($i: MarketCreateInput!) { marketCreate(input: $i) { market { id } userErrors { field message } } }""",
+              {"i": {"name": NOM, "status": "ACTIVE",
+                     "conditions": {"companyLocationsCondition": {"applicationLevel": "ALL"}}}})["marketCreate"]
+    if r["userErrors"]:
+        raise RuntimeError("marché B2B : %s" % r["userErrors"])
+    print("marché B2B créé", flush=True)
+    return r["market"]["id"]
+
+
 def creer(s):
     c = s.gql("""mutation($i: CatalogCreateInput!) { catalogCreate(input: $i) { catalog { id } userErrors { field message } } }""",
-              {"i": {"title": NOM, "status": "ACTIVE", "context": {"companyLocationIds": []}}})["catalogCreate"]
+              {"i": {"title": NOM, "status": "ACTIVE", "context": {"marketIds": [marche_b2b(s)]}}})["catalogCreate"]
     if c["userErrors"]:
         raise RuntimeError("catalogue : %s" % c["userErrors"])
     cid = c["catalog"]["id"]
