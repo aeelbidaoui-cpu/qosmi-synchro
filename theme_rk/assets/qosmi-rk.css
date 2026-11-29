@@ -1070,3 +1070,7 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
 .qk-b2b-bandeau { background: #111; color: #fff; text-align: center; font-size: .85rem; padding: 8px 12px; letter-spacing: .02em; }
 .qk-b2b-bandeau strong { font-weight: 600; }
 .qk-ht { font-size: .72em; font-weight: 400; margin-left: .2em; opacity: .8; }
+
+/* 29/11/2026 : code EAN du format choisi (fiche produit) */
+.qk-ean{font-size:12.5px;line-height:1.4;color:#6f6f6f;letter-spacing:.03em;margin:6px 0 0}
+.qk-ean span{font-variant-numeric:tabular-nums}

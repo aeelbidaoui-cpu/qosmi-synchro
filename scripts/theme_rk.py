@@ -695,6 +695,20 @@ def construire(fichiers, marques):
         "<span><a href=\"{{ pages['authenticite'].url | default: '/pages/authenticite' }}\">Parfum original, neuf, avec facture d'achat</a></span><span>14 jours pour changer d'avis (flacon non ouvert)</span>"
         "<span>Paiement Bancontact, carte ou Apple Pay</span>{% endif %}</div>")
     det["blocks"]["qk_gpsr"] = liquide("{% render 'qk-gpsr', product: closest.product %}")
+    # 29/11/2026 (Amine : « vasy affiche le ») : code EAN du format choisi, en petit sous les garanties (recherches par
+    # code-barres, preuve du produit exact). Il suit le format choisi : liste format → EAN dans la page, mise à jour au changement.
+    det["blocks"]["qk_ean"] = liquide(
+        "{%- assign qk_v = closest.product.selected_or_first_available_variant -%}"
+        "<p class=\"qk-ean\" data-qk-ean{% if qk_v.barcode == blank %} hidden{% endif %}>EAN : <span>{{ qk_v.barcode }}</span></p>"
+        "<script type=\"application/json\" data-qk-eans>{ {%- for v in closest.product.variants -%}{{ v.id | json }}:{{ v.barcode | json }}"
+        "{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }</script>"
+        "<script>(function(){var d=document.querySelector('[data-qk-eans]'),p=document.querySelector('[data-qk-ean]');if(!d||!p)return;"
+        "var m={};try{m=JSON.parse(d.textContent)}catch(e){return}var der='';"
+        "function maj(){var f=document.querySelector('form[action*=\"/cart/add\"] [name=id]');"
+        "var id=(f&&f.value)||new URLSearchParams(location.search).get('variant')||'';if(!id||id===der)return;der=id;var e=m[id];"
+        "var q=document.querySelector('[data-qk-ean]');if(!q)return;if(e){q.querySelector('span').textContent=e;q.hidden=false}else{q.hidden=true}}"
+        "document.addEventListener('variant:update',function(){setTimeout(maj,50)});document.addEventListener('change',function(){setTimeout(maj,80)});"
+        "window.addEventListener('popstate',maj);setInterval(maj,800);maj();})();</script>")
     # Profil du parfum (13/11/2026) : saison, tenue, sillage, occasions, pyramide (métachamp qosmi.profil)
     det["blocks"]["qk_profil"] = liquide("{% render 'qk-profil', product: closest.product %}")
     # « Acheter maintenant » (demande d'Amine du 08/11/2026) : remplace « Acheter avec Shop », qui demandait de se connecter.
@@ -713,7 +727,7 @@ def construire(fichiers, marques):
         "if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>")
     ordre = [k for k in det["block_order"] if k in det["blocks"] and not k.startswith("qk_")]
     i = ordre.index(next(k for k in ordre if det["blocks"][k]["type"] == "buy-buttons")) + 1
-    det["block_order"] = ordre[:i] + ["qk_acheter", "qk_livraison", "qk_rassurance", "qk_profil", "qk_gpsr"] + ordre[i:] + ["qk_sous_photo"]
+    det["block_order"] = ordre[:i] + ["qk_acheter", "qk_livraison", "qk_rassurance", "qk_ean", "qk_profil", "qk_gpsr"] + ordre[i:] + ["qk_sous_photo"]
     # 25/11/2026 (Amine) : bandeau fil d'Ariane tout en haut de la fiche, pour espacer l'en-tête et la photo
     d["sections"]["qk_fil"] = {"type": "qk-fil", "settings": {}}
     d["order"] = ["qk_fil"] + [k for k in d["order"] if k != "qk_fil"]
