@@ -80,19 +80,19 @@ BIENVENUE = {
     "fr": ("Votre compte Qosmi Wholesale est ouvert", "Bonjour %s,",
            "Le compte professionnel de <b>%s</b> est ouvert. Connectez-vous sur qosmi.be avec cette adresse e-mail : vous "
            "recevez un code de connexion, puis vous voyez nos prix professionnels sur tout le catalogue.",
-           "Minimum de commande 200 € HT. Livraison 15 € HT, offerte dès 500 € HT. Remise de 2 % dès 1 000 € HT et de 4 % dès "
-           "2 500 € HT. Votre commande nous arrive pour vérification ; vous recevez ensuite la facture, à régler par virement.",
+           "Minimum de commande 200 € HT. Livraison à Bruxelles 15 € HT, offerte dès 500 € HT ; ailleurs sur devis ; retrait "
+           "gratuit au dépôt sur rendez-vous. Remise de 2 % dès 1 000 € HT et de 4 % dès 2 500 € HT. Votre commande nous arrive pour vérification ; vous recevez ensuite la facture, à régler par virement.",
            "Se connecter", "https://qosmi.be/account/login"),
     "nl": ("Uw Qosmi Wholesale-account is open", "Beste %s,",
            "Het professionele account van <b>%s</b> is open. Log in op qosmi.nl met dit e-mailadres: u ontvangt een "
            "inlogcode en ziet daarna onze professionele prijzen in de hele catalogus.",
-           "Minimumbestelling 200 € excl. btw. Levering 15 € excl. btw, gratis vanaf 500 € excl. btw. Korting van 2 % vanaf "
+           "Minimumbestelling 200 € excl. btw. Levering in Brussel 15 € excl. btw, gratis vanaf 500 €; elders op offerte; gratis afhalen in ons depot op afspraak. Korting van 2 % vanaf "
            "1 000 € en 4 % vanaf 2 500 € excl. btw. Wij controleren uw bestelling en sturen u daarna de factuur, te betalen "
            "per overschrijving.", "Inloggen", "https://qosmi.nl/account/login"),
     "en": ("Your Qosmi Wholesale account is open", "Hello %s,",
            "The business account of <b>%s</b> is open. Log in on qosmi.be with this e-mail address: you receive a login code, "
            "then you see our trade prices across the whole catalogue.",
-           "Minimum order €200 excl. VAT. Delivery €15 excl. VAT, free from €500. 2% discount from €1,000 and 4% from "
+           "Minimum order €200 excl. VAT. Delivery in Brussels €15 excl. VAT, free from €500; elsewhere on quotation; free pick-up at our warehouse by appointment. 2% discount from €1,000 and 4% from "
            "€2,500 excl. VAT. We review your order, then send you the invoice, payable by bank transfer.",
            "Log in", "https://qosmi.be/account/login"),
 }
