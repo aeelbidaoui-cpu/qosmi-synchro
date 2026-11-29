@@ -4,7 +4,7 @@ TVA. 29/11/2026 : conditions de l'offre pro et formulaire de demande d'accès (f
 TVA vérifiée sur VIES) ; une fois validé, le pro voit les prix du catalogue B2B Shopify en se connectant.
 FR + NL + EN, liée depuis le menu du bas de page (qosmi.be et qosmi.nl). Jamais de nom de fournisseur ni de prix.
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 WA = "https://wa.me/32465436329"
@@ -90,7 +90,8 @@ INTERDITS = ["soleluna", "deloox", "qogita", "brasty", "trista", "marge", "margi
 
 def main():
     for loc, (_, _, b) in T.items():
-        bad = [w for w in INTERDITS if w in b.lower()]
+        texte = re.sub(r"<[^>]+>|<script.*?</script>", " ", b, flags=re.S).lower()  # le texte visible, pas le CSS
+        bad = [w for w in INTERDITS if w in texte]
         if bad:
             sys.exit("Mot interdit (%s) : %s" % (loc, bad))
     from shopify_api import Shopify
