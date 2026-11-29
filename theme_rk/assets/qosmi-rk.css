@@ -1066,3 +1066,7 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
   .product-information .product-details .group-block-content.layout-panel-flex--column { gap: 14px; }
   body.qk-barre-achat .sticky-add-to-cart__bar { padding-right: 112px; }
 }
+/* Qosmi Wholesale (29/11/2026) : pro connecté → prix HT + bandeau */
+.qk-b2b-bandeau { background: #111; color: #fff; text-align: center; font-size: .85rem; padding: 8px 12px; letter-spacing: .02em; }
+.qk-b2b-bandeau strong { font-weight: 600; }
+.qk-ht { font-size: .72em; font-weight: 400; margin-left: .2em; opacity: .8; }

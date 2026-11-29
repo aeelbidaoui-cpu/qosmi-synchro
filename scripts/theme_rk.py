@@ -454,6 +454,8 @@ def construire(fichiers, marques):
         lay = lay.replace("</head>", "    {%- if template.name == 'product' -%}{%- assign qk_bf_h = product.collections | map: 'handle' -%}{%- if qk_bf_h contains 'black-friday' -%}<script>window.QK_BF = {{ 'now' | date: '%Y%m%d' }};</script>{%- endif -%}{%- endif -%}\n  </head>", 1)
     if "qk-bf.js" not in lay:
         lay = lay.replace("</head>", "    <script type=\"module\" src=\"{{ 'qk-bf.js' | asset_url }}\"></script>\n  </head>", 1)
+    if "qk-b2b.js" not in lay:  # 29/11/2026 : Qosmi Wholesale, un pro connecté voit les prix HT
+        lay = lay.replace("</head>", "    {%- if customer and customer.b2b? -%}<script type=\"module\" src=\"{{ 'qk-b2b.js' | asset_url }}\"></script>{%- endif -%}\n  </head>", 1)
     if "qk-bonplan.js" not in lay:  # 14/11/2026 : option « Bon plan » (cachée si épuisée, délai expliqué)
         lay = lay.replace("</head>", "    <script type=\"module\" src=\"{{ 'qk-bonplan.js' | asset_url }}\"></script>\n  </head>", 1)
     if "qk-cadeau.js" not in lay:  # 13/11/2026 : message cadeau dans le panier
