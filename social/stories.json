@@ -273,5 +273,31 @@
   "zernio": "meta-11",
   "programme": "2026-11-30T18:00:00+01:00",
   "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-11-30-18h00.jpg"
+ },
+ "2026-12-01 11:00": {
+  "sorte": "bon_plan",
+  "langue": "nl",
+  "titre": "Jean Paul Gaultier Gaultier Divine Couture — Eau de Parfum voor dames",
+  "parfums": [
+   "jean-paul-gaultier-gaultier-divine-couture-refillable-eau-de-parfum-pour-femme"
+  ],
+  "date": "2026-12-01",
+  "creneau": "11:00",
+  "zernio": "meta-14",
+  "programme": "2026-12-01T11:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-01-11h00.jpg"
+ },
+ "2026-12-01 18:00": {
+  "sorte": "soir",
+  "langue": "nl",
+  "titre": "Tom Ford Noir de Noir — Eau de Parfum unisex",
+  "parfums": [
+   "tom-ford-noir-de-noir-eau-de-parfum-mixte"
+  ],
+  "date": "2026-12-01",
+  "creneau": "18:00",
+  "zernio": "meta-15",
+  "programme": "2026-12-01T18:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-01-18h00.jpg"
  }
 }

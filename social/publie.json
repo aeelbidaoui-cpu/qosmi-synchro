@@ -373,5 +373,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-27-conseil-peau-1.jpg"
   ]
+ },
+ "28-pdj-erba": {
+  "meta": 12,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-01T12:30:00+01:00",
+  "date": "2026-12-01",
+  "creneau": "12:30",
+  "n": 28,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-28-pdj-erba-1.jpg"
+  ]
+ },
+ "21-conseil-tester": {
+  "meta": 13,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-01T18:30:00+01:00",
+  "date": "2026-12-01",
+  "creneau": "18:30",
+  "n": 21,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-21-conseil-tester-1.jpg"
+  ]
  }
 }
