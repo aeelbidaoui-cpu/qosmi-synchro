@@ -54,8 +54,15 @@ def main():
     if "--titres" in sys.argv:
         return titres(produits)
     sel = ss.selection()
-    eans = sorted({v["ean"] for p in produits if ss.visible(p, sel) for v in p["variantes"] if v.get("ean")})
-    print("Formats affichés sur le site : %d EAN" % len(eans), flush=True)
+    deja = json.load(open(os.path.join(RACINE, "config", "photos_flaconi.json"), encoding="utf-8"))["par_ean"]
+    if "--masques" in sys.argv:
+        # 29/11/2026 (Amine : « fait 2 ») : fiches masquées faute de bonne photo, pour les remettre en ligne
+        eans = sorted({v["ean"] for p in produits if not p.get("photo_ok", True) for v in p["variantes"]
+                       if v.get("ean") and v["ean"].lstrip("0") not in deja})
+        print("Formats masqués faute de bonne photo : %d EAN" % len(eans), flush=True)
+    else:
+        eans = sorted({v["ean"] for p in produits if ss.visible(p, sel) for v in p["variantes"] if v.get("ean")})
+        print("Formats affichés sur le site : %d EAN" % len(eans), flush=True)
     trouves, verrou, n = {}, threading.Lock(), [0]
 
     def un(e):
@@ -74,10 +81,12 @@ def main():
                 if n[0] % 500 == 0:
                     print("  %d / %d, trouvés %d" % (n[0], len(eans), len(trouves)), flush=True)
     os.makedirs(os.path.join(RACINE, "rapports", "theme"), exist_ok=True)
+    if "--masques" in sys.argv:
+        trouves = dict(deja, **trouves)  # on ajoute aux photos déjà connues
     json.dump({"source": "Flaconi (autorisation d'Amine du 27/11/2026) : photo du flacon par EAN, 1600 px",
                "maj": time.strftime("%Y-%m-%d"), "par_ean": trouves},
               open(os.path.join(RACINE, "rapports", "theme", "photos_flaconi.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    print("Photos Flaconi trouvées : %d sur %d EAN" % (len(trouves), len(eans)))
+    print("Photos Flaconi trouvées : %d au total, recherche sur %d EAN" % (len(trouves), len(eans)))
 
 
 if __name__ == "__main__":
