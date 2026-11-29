@@ -29,6 +29,13 @@ const TEXTE_FICHE = NL
   ? '<strong>Koopje</strong> — speciaal voor jou besteld, ' + LIVRE + '. Origineel en nieuw parfum.'
   : '<strong>Bon plan</strong> — commandé spécialement pour toi, ' + LIVRE + '. Parfum authentique et neuf.';
 const estBonPlan = (v) => MOTS.some((m) => (v || '').includes(m));
+// 29/11/2026 (Amine : « mettre livraison en 24h sur ceux qu'on a au dépôt ») : format « 100 ml · En stock » = notre
+// stock propre. On écrit « expédié sous 24 h » (vrai) et pas « livré en 24 h » (l'envoi prend ensuite quelques jours).
+const MOTS_DEPOT = [' · En stock', ' · Op voorraad'];
+const estDepot = (v) => MOTS_DEPOT.some((m) => (v || '').includes(m));
+const TEXTE_DEPOT = NL
+  ? '<strong>Bij ons op voorraad</strong> — binnen 24 u verzonden (werkdagen). Afhalen mogelijk.'
+  : '<strong>En stock chez nous</strong> — expédié sous 24 h (jours ouvrables). Retrait possible.';
 
 function poserNote(apres, texte, genre) {
   const parent = apres.parentElement;
@@ -82,7 +89,12 @@ function traiter() {
     picker.querySelectorAll('select option').forEach((o) => {
       if (estBonPlan(o.value) && o.selected) choisi = true;
     });
-    if (fiche) {
+    let depot = false;
+    picker.querySelectorAll('input[type="radio"]').forEach((i) => { if (estDepot(i.value) && i.checked) depot = true; });
+    picker.querySelectorAll('select option').forEach((o) => { if (estDepot(o.value) && o.selected) depot = true; });
+    if (depot) {
+      poserNote(picker, TEXTE_DEPOT, 'd');
+    } else if (fiche) {
       poserNote(picker, TEXTE_FICHE, 'f');
     } else if (choisi) {
       poserNote(picker, TEXTE, 'b');
