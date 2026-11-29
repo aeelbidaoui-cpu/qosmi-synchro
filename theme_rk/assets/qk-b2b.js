@@ -6,9 +6,9 @@ const LANG = document.documentElement.lang.toLowerCase();
 const NL = LANG.startsWith('nl'), EN = LANG.startsWith('en');
 const HT = NL ? 'excl. btw' : (EN ? 'excl. VAT' : 'HT');
 const BANDEAU = NL
-  ? '<strong>Professionele ruimte</strong> — prijzen excl. btw. Btw berekend bij het afrekenen. Minimum 200 € excl. btw.'
-  : EN ? '<strong>Trade area</strong> — prices excl. VAT. VAT calculated at checkout. Minimum order €200 excl. VAT.'
-  : '<strong>Espace pro</strong> — prix HT. TVA calculée au paiement. Minimum de commande 200 € HT.';
+  ? '<strong>Professionele ruimte</strong> — prijzen excl. btw, minimum 200 €. Kies bij het afrekenen « later betalen »: u ontvangt de factuur, te betalen per overschrijving.'
+  : EN ? '<strong>Trade area</strong> — prices excl. VAT, minimum €200. At checkout, choose « pay later »: you receive the invoice, payable by bank transfer.'
+  : '<strong>Espace pro</strong> — prix HT, minimum 200 € HT. Au paiement, choisissez « moyen de paiement plus tard » : vous recevez la facture, à régler par virement.';
 const ZONES = '.price, .compare-at-price, [class*="price"], [class*="total"], [class*="subtotal"], .cart-items, cart-items-component';
 
 function versHT(texte) {
