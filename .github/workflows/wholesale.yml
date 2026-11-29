@@ -49,7 +49,7 @@ jobs:
           elif [ "${{ inputs.action }}" = "marques-candidates" ]; then python -u scripts/selection_candidats.py
           elif [ "${{ inputs.action }}" = "stock-propre-essai" ]; then python -u scripts/stock_propre_fusion.py --essai
           elif [ "${{ inputs.action }}" = "stock-propre-fusion" ]; then python -u scripts/stock_propre_fusion.py --appliquer
-          else python -u scripts/wholesale_catalogue.py; fi
+          else python -u scripts/wholesale_catalogue.py && python -u scripts/wholesale_b2b.py --appliquer; fi  # chaque matin : prix pros Supabase puis catalogue B2B Shopify
       - uses: actions/upload-artifact@v4
         if: always() && inputs.action == 'diagnostic'
         with:
