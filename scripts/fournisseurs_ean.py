@@ -37,6 +37,17 @@ if url:
     except Exception as ex:
         notes.append("WF : %s" % ex)
 
+# 29/11/2026 : 3e grossiste sans minimum (secrets G3_*), catalogue complet à chaque recherche
+if os.environ.get("G3_EMAIL"):
+    try:
+        import grossiste_g3 as g3
+        for x in g3.catalogue():
+            e = x["ean"].lstrip("0")
+            if e in res:
+                res[e].append({"source": "3e grossiste (sans minimum)", "ligne": json.dumps(x, ensure_ascii=False)[:600]})
+    except Exception as ex:
+        notes.append("3e grossiste : %s" % ex)
+
 # 27/11/2026 : catalogue Rituals en cache (prix public belge TTC, relu par bol.yml)
 rc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "base", "rituals_catalogue.json")
 if os.path.exists(rc):
