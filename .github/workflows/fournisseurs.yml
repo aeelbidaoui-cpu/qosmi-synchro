@@ -38,6 +38,7 @@ jobs:
           G3_SITE: ${{ secrets.G3_SITE }}
           G3_EMAIL: ${{ secrets.G3_EMAIL }}
           G3_PASSWORD: ${{ secrets.G3_PASSWORD }}
+          G3_FLUX: ${{ secrets.G3_FLUX }}
           EANS: ${{ inputs.eans }}
           CLE_PUBLIQUE: ${{ inputs.cle }}
         run: python -u scripts/fournisseurs_ean.py

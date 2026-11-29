@@ -97,6 +97,7 @@ jobs:
           G3_SITE: ${{ secrets.G3_SITE }}
           G3_EMAIL: ${{ secrets.G3_EMAIL }}
           G3_PASSWORD: ${{ secrets.G3_PASSWORD }}
+          G3_FLUX: ${{ secrets.G3_FLUX }}
           CLE_PUBLIQUE: ${{ inputs.cle }}
         run: |
           mkdir -p base; [ -f base/bol_refus.json ] || echo '{}' > base/bol_refus.json

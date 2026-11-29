@@ -7,7 +7,10 @@ EAN, marque, nom, stock, prix HT, prix promo, prix remisés par niveau de comman
 Dépôt public jusqu'au 01/12/2026 : le nom du grossiste n'apparaît pas ici, et le journal n'affiche que des nombres
 (jamais un prix, un nom de produit ni un identifiant).
 
-Usage : python scripts/grossiste_g3.py --essai   (connexion + téléchargement + lecture, affiche seulement des comptes)
+29/11/2026 (soir) : le grossiste a activé le « lien de données » (CSV du stock, sans connexion). S'il est enregistré dans le
+secret G3_FLUX, il est utilisé en priorité ; la connexion par mot de passe ne sert plus qu'en secours.
+
+Usage : python scripts/grossiste_g3.py --essai   (lien de données ou connexion + lecture, affiche seulement des comptes)
 Module : telecharger() -> octets du fichier ; lire(octets) -> liste de dicts ; catalogue() -> les deux enchaînés.
 Bibliothèque standard uniquement (même code sur le Mac et sur le serveur)."""
 import http.cookiejar, io, os, re, ssl, sys, urllib.parse, urllib.request, uuid, zipfile
@@ -149,7 +152,69 @@ def lire(octets):
     return lignes
 
 
+def _prix(v):
+    v = (v or "").strip().replace("\u20ac", "").replace(" ", "")
+    if not v:
+        return None
+    if "," in v:
+        v = v.replace(".", "").replace(",", ".")
+    try:
+        return round(float(v), 2)
+    except ValueError:
+        return None
+
+
+def lire_flux(octets):
+    """CSV du lien de données (séparateur « ; », décimales à virgule) : mêmes colonnes que le fichier Excel."""
+    import csv
+    texte = octets.decode("utf-8-sig", "replace").replace("\r\n", "\n").replace("\r", "\n")
+    lecteur = csv.reader(texte.split("\n"), delimiter=";")
+    tete = next(lecteur, None)
+    if not tete or "EAN" not in tete or "Stock" not in tete:
+        raise RuntimeError("lien de données : en-têtes inattendus (format changé ?)")
+    noms = [h.split("(")[0].strip() for h in tete]
+    lignes = []
+    for l in lecteur:
+        if not l or len(l) < len(noms):
+            continue
+        r = dict(zip(noms, l))
+        ean = re.sub(r"\D", "", r.get("EAN") or "")
+        if not ean:
+            continue
+        try:
+            stock = int(float((r.get("Stock") or "0").replace(",", ".")))
+        except ValueError:
+            stock = 0
+        d = {"ean": ean, "sku": r.get("SKU"), "marque": r.get("Brand"), "nom": (r.get("Product Name") or "").replace("\xa0", " ").strip(),
+             "nouveau": bool((r.get("New Item") or "").strip()), "stock": stock, "prix": _prix(r.get("Net Price")),
+             "promo": _prix(r.get("Promo Price")), "prix_a": _prix(r.get("Discount Level A")),
+             "prix_b": _prix(r.get("Discount Level B")), "prix_c": _prix(r.get("Discount Level C"))}
+        d["achat"] = d["promo"] or d["prix"]
+        lignes.append(d)
+    return lignes
+
+
+def telecharger_flux():
+    url = _secret("G3_FLUX")
+    if not url.startswith("https://"):
+        raise RuntimeError("secret G3_FLUX : lien attendu en https://…")
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        donnees = r.read()
+    if donnees.lstrip()[:15].lower().startswith((b"<!doctype", b"<html")):
+        raise RuntimeError("le lien de données a renvoyé une page web (lien remplacé ?)")
+    return donnees
+
+
 def catalogue():
+    if os.environ.get("G3_FLUX"):
+        try:
+            lignes = lire_flux(telecharger_flux())
+            if len(lignes) >= 500:
+                return lignes
+            print("lien de données anormalement court (%d lignes) : connexion de secours" % len(lignes), flush=True)
+        except Exception as e:
+            print("lien de données illisible (%s) : connexion de secours" % str(e)[:120], flush=True)
     lignes = lire(telecharger())
     if len(lignes) < 500:
         raise RuntimeError("catalogue anormalement court (%d lignes)" % len(lignes))
