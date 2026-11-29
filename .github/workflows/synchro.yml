@@ -96,6 +96,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -u scripts/tableau.py
 
+      - name: Comptes pros Qosmi Wholesale
+        # 29/11/2026 : demandes d'accès signalées à Amine ; pros validés créés dans Shopify B2B + e-mail de bienvenue
+        if: ${{ always() && inputs.essai != true }}
+        continue-on-error: true
+        env:
+          SHOPIFY_BOUTIQUE: ${{ secrets.SHOPIFY_BOUTIQUE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python -u scripts/wholesale_pros.py
+
       - name: Garder l'état pour le prochain passage
         if: always()
         uses: actions/cache/save@v4

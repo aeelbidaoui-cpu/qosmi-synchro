@@ -1,62 +1,91 @@
 #!/usr/bin/env python3
 """Page « Wholesale B2B » (26/11/2026, demande d'Amine) : Qosmi vend aussi en gros aux professionnels, avec un numéro de
-TVA ; l'offre est en cours de développement (comptes entreprise et catalogue B2B à venir sur le même Shopify).
+TVA. 29/11/2026 : conditions de l'offre pro et formulaire de demande d'accès (fonction Supabase wholesale-inscription,
+TVA vérifiée sur VIES) ; une fois validé, le pro voit les prix du catalogue B2B Shopify en se connectant.
 FR + NL + EN, liée depuis le menu du bas de page (qosmi.be et qosmi.nl). Jamais de nom de fournisseur ni de prix.
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 WA = "https://wa.me/32465436329"
-T = {
- "fr": ("wholesale", "Wholesale B2B : vente en gros aux professionnels", """
-<p><strong>Qosmi vend aussi en gros aux professionnels</strong> : parfumeries, boutiques, concept stores, instituts de beauté et revendeurs en ligne. Parfums de marque, de niche et arabes, originaux et neufs, toujours avec facture.</p>
-<h2>Conditions</h2>
-<ul>
-<li>Réservé aux entreprises disposant d'un <strong>numéro de TVA valide</strong>, en Belgique et dans l'Union européenne.</li>
-<li>Facture établie au nom de votre société, conforme aux règles de TVA belges et européennes.</li>
-<li>Tarifs et quantités communiqués sur demande, selon les produits.</li>
-</ul>
-<h2>Une offre en cours de développement</h2>
-<p>Notre espace professionnel est en cours de développement : comptes entreprise, catalogue et tarifs dédiés arriveront prochainement. En attendant, vous pouvez déjà nous contacter pour nous présenter votre activité et vos besoins.</p>
-<h2>Nous contacter</h2>
-<p>E-mail : <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp : <a href="{WA}">+32 465 43 63 29</a></p>
-<p>Merci d'indiquer le nom de votre société, votre numéro de TVA, votre pays et les produits ou marques qui vous intéressent.</p>
-""".replace("{WA}", WA)),
- "nl": ("wholesale", "Wholesale B2B: groothandel voor professionals", """
-<p><strong>Qosmi verkoopt ook in het groot aan professionals</strong>: parfumerieën, winkels, conceptstores, schoonheidsinstituten en onlineverkopers. Merk-, niche- en Arabische parfums, origineel en nieuw, altijd met factuur.</p>
-<h2>Voorwaarden</h2>
-<ul>
-<li>Enkel voor bedrijven met een <strong>geldig btw-nummer</strong>, in België en in de Europese Unie.</li>
-<li>Factuur op naam van uw bedrijf, volgens de Belgische en Europese btw-regels.</li>
-<li>Prijzen en hoeveelheden op aanvraag, afhankelijk van de producten.</li>
-</ul>
-<h2>Een aanbod in ontwikkeling</h2>
-<p>Onze professionele ruimte is in ontwikkeling: bedrijfsaccounts, een eigen catalogus en eigen tarieven volgen binnenkort. Ondertussen kunt u ons al contacteren om uw activiteit en uw noden voor te stellen.</p>
-<h2>Contact</h2>
-<p>E-mail: <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp: <a href="{WA}">+32 465 43 63 29</a></p>
-<p>Vermeld de naam van uw bedrijf, uw btw-nummer, uw land en de producten of merken die u interesseren.</p>
-""".replace("{WA}", WA)),
- "en": ("wholesale", "Wholesale B2B: trade sales for professionals", """
-<p><strong>Qosmi also sells wholesale to professionals</strong>: perfumeries, shops, concept stores, beauty salons and online resellers. Designer, niche and Arabian fragrances, original and brand-new, always with an invoice.</p>
-<h2>Conditions</h2>
-<ul>
-<li>Reserved for businesses with a <strong>valid VAT number</strong>, in Belgium and the European Union.</li>
-<li>Invoice issued in your company's name, in line with Belgian and European VAT rules.</li>
-<li>Prices and quantities on request, depending on the products.</li>
-</ul>
-<h2>An offer in development</h2>
-<p>Our professional area is in development: business accounts, a dedicated catalogue and dedicated prices are coming soon. In the meantime, you can already contact us to introduce your business and your needs.</p>
-<h2>Contact</h2>
-<p>Email: <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp: <a href="{WA}">+32 465 43 63 29</a></p>
-<p>Please include your company name, VAT number, country and the products or brands you are interested in.</p>
-""".replace("{WA}", WA)),
+INSCRIPTION = "https://kvmphxitsaaphkewnyxo.supabase.co/functions/v1/wholesale-inscription"
+TXT = {
+ "fr": dict(titre="Wholesale B2B : vente en gros aux professionnels",
+  intro="<p><strong>Qosmi vend aussi en gros aux professionnels</strong> : parfumeries, boutiques, concept stores, instituts de beauté et revendeurs en ligne. Parfums de marque, de niche et arabes, originaux et neufs, toujours avec facture.</p>",
+  cond_t="Conditions",
+  cond=["Réservé aux entreprises avec un <strong>numéro de TVA valide</strong>, en Belgique et dans l'Union européenne (vérifié automatiquement).",
+        "Une fois votre compte ouvert, vous voyez nos <strong>prix professionnels</strong> directement sur le site, en vous connectant avec votre e-mail.",
+        "Minimum de commande : <strong>200 € HT</strong>. Livraison : 15 € HT, <strong>offerte dès 500 € HT</strong>.",
+        "Remise de volume : <strong>−2 % dès 1 000 € HT</strong>, <strong>−4 % dès 2 500 € HT</strong>.",
+        "Chaque commande est vérifiée par notre équipe ; vous recevez ensuite la facture, à régler <strong>par virement</strong>.",
+        "Commandes regroupées chaque semaine : clôture le dimanche à minuit."],
+  form_t="Demander un accès professionnel",
+  champs=[("societe","Société",True),("tva","Numéro de TVA (ex. BE0123456789)",True),("adresse","Adresse",True),("code_postal","Code postal",True),("ville","Ville",True),("contact","Nom du contact",True),("email","E-mail professionnel",True),("telephone","Téléphone",False)],
+  bouton="Envoyer la demande", envoi="Vérification du numéro de TVA…", erreur="Envoi impossible. Réessayez ou écrivez à wholesale@qosmi.be.",
+  deja="Déjà client professionnel ?", connexion="Se connecter"),
+ "nl": dict(titre="Wholesale B2B: groothandel voor professionals",
+  intro="<p><strong>Qosmi verkoopt ook in het groot aan professionals</strong>: parfumerieën, winkels, conceptstores, schoonheidsinstituten en onlineverkopers. Merk-, niche- en Arabische parfums, origineel en nieuw, altijd met factuur.</p>",
+  cond_t="Voorwaarden",
+  cond=["Enkel voor bedrijven met een <strong>geldig btw-nummer</strong>, in België en in de Europese Unie (automatisch gecontroleerd).",
+        "Zodra uw account open is, ziet u onze <strong>professionele prijzen</strong> rechtstreeks op de site, na inloggen met uw e-mailadres.",
+        "Minimumbestelling: <strong>200 € excl. btw</strong>. Levering: 15 € excl. btw, <strong>gratis vanaf 500 € excl. btw</strong>.",
+        "Volumekorting: <strong>−2 % vanaf 1 000 €</strong>, <strong>−4 % vanaf 2 500 € excl. btw</strong>.",
+        "Elke bestelling wordt door ons team gecontroleerd; daarna ontvangt u de factuur, te betalen <strong>per overschrijving</strong>.",
+        "Bestellingen worden wekelijks gegroepeerd: afsluiting op zondag om middernacht."],
+  form_t="Professionele toegang aanvragen",
+  champs=[("societe","Bedrijf",True),("tva","Btw-nummer (bv. BE0123456789)",True),("adresse","Adres",True),("code_postal","Postcode",True),("ville","Gemeente",True),("contact","Naam contactpersoon",True),("email","Professioneel e-mailadres",True),("telephone","Telefoon",False)],
+  bouton="Aanvraag versturen", envoi="Btw-nummer wordt gecontroleerd…", erreur="Verzenden mislukt. Probeer opnieuw of mail naar wholesale@qosmi.be.",
+  deja="Al professionele klant?", connexion="Inloggen"),
+ "en": dict(titre="Wholesale B2B: trade sales for professionals",
+  intro="<p><strong>Qosmi also sells wholesale to professionals</strong>: perfumeries, shops, concept stores, beauty salons and online resellers. Designer, niche and Arabian fragrances, original and brand-new, always with an invoice.</p>",
+  cond_t="Conditions",
+  cond=["Reserved for businesses with a <strong>valid VAT number</strong>, in Belgium and the European Union (checked automatically).",
+        "Once your account is open, you see our <strong>trade prices</strong> directly on the site after logging in with your e-mail.",
+        "Minimum order: <strong>€200 excl. VAT</strong>. Delivery: €15 excl. VAT, <strong>free from €500</strong>.",
+        "Volume discount: <strong>−2% from €1,000</strong>, <strong>−4% from €2,500 excl. VAT</strong>.",
+        "Each order is reviewed by our team; you then receive the invoice, payable <strong>by bank transfer</strong>.",
+        "Orders are grouped every week: cut-off on Sunday at midnight."],
+  form_t="Request trade access",
+  champs=[("societe","Company",True),("tva","VAT number (e.g. BE0123456789)",True),("adresse","Address",True),("code_postal","Postcode",True),("ville","City",True),("contact","Contact name",True),("email","Business e-mail",True),("telephone","Phone",False)],
+  bouton="Send request", envoi="Checking the VAT number…", erreur="Sending failed. Try again or e-mail wholesale@qosmi.be.",
+  deja="Already a trade customer?", connexion="Log in"),
 }
+
+
+def corps(loc):
+    t = TXT[loc]
+    champs = "".join(
+        '<p style="margin:0 0 12px"><label for="qw-%s" style="display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">%s%s</label>'
+        '<input id="qw-%s" name="%s" type="%s" %s autocomplete="%s" style="width:100%%;padding:12px;border:1px solid #bbb;font:inherit;box-sizing:border-box"></p>'
+        % (k, l, " *" if req else "", k, k, "email" if k == "email" else ("tel" if k == "telephone" else "text"), "required" if req else "",
+           {"societe": "organization", "adresse": "street-address", "code_postal": "postal-code", "ville": "address-level2",
+            "contact": "name", "email": "email", "telephone": "tel"}.get(k, "off"))
+        for k, l, req in t["champs"])
+    script = ("<script>(function(){var f=document.getElementById('qw-form'),m=document.getElementById('qw-msg');if(!f)return;"
+              "f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;m.style.color='#111';"
+              "m.textContent=%s;var d={langue:%s};new FormData(f).forEach(function(v,k){d[k]=v;});"
+              "fetch(%s,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})"
+              ".then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})"
+              ".then(function(x){if(x.ok){f.reset();f.style.display='none';m.textContent=x.j.ok;}else{m.style.color='#b42318';m.textContent=x.j.erreur||%s;b.disabled=false;}})"
+              ".catch(function(){m.style.color='#b42318';m.textContent=%s;b.disabled=false;});});})();</script>"
+              % (json.dumps(t["envoi"]), json.dumps(loc), json.dumps(INSCRIPTION), json.dumps(t["erreur"]), json.dumps(t["erreur"])))
+    return ("%s<h2>%s</h2><ul>%s</ul><h2>%s</h2>"
+            '<form id="qw-form" novalidate style="max-width:520px">%s'
+            '<p style="position:absolute;left:-9999px" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></p>'
+            '<button type="submit" style="background:#111;color:#fff;border:0;padding:14px 24px;font:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">%s</button></form>'
+            '<p id="qw-msg" role="status" style="margin-top:14px;font-weight:500"></p>'
+            '<p>%s <a href="/account/login">%s</a></p>%s'
+            % (t["intro"], t["cond_t"], "".join("<li>%s</li>" % c for c in t["cond"]), t["form_t"], champs, t["bouton"],
+               t["deja"], t["connexion"], script))
+
+
+T = {loc: ("wholesale", TXT[loc]["titre"], corps(loc)) for loc in TXT}
 
 SEO = {"fr": "Qosmi vend aussi en gros aux professionnels avec un numéro de TVA : parfums de marque, de niche et arabes, originaux et neufs, avec facture.",
        "nl": "Qosmi verkoopt ook in het groot aan professionals met een btw-nummer: merk-, niche- en Arabische parfums, origineel en nieuw, met factuur.",
        "en": "Qosmi also sells wholesale to professionals with a VAT number: designer, niche and Arabian fragrances, original and brand-new, with an invoice."}
 
-INTERDITS = ["soleluna", "deloox", "qogita", "brasty", "trista", "marge", "margin", "ijsbergstraat", "dilbeek", "dupe", "€"]
+INTERDITS = ["soleluna", "deloox", "qogita", "brasty", "trista", "marge", "margin", "ijsbergstraat", "dilbeek", "dupe"]  # 29/11 : montants des conditions pros permis
 
 
 def main():
