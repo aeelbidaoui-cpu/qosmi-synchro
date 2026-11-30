@@ -213,10 +213,27 @@ function aRepondre(contenu: string): boolean {
   return true;
 }
 
-async function gemini(historique: string, nom: string): Promise<string> {
+// Le modèle « flash » le plus récent que cette clé peut utiliser (les noms changent souvent chez Google) :
+// mémorisé dans qosmi_wa_reglages.gemini_modele, recherché de nouveau si Google le retire.
+async function trouverModele(cle: string): Promise<string> {
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000", { headers: { "x-goog-api-key": cle } });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`Gemini liste ${r.status} ${JSON.stringify(j).slice(0, 200)}`);
+  const ok = (j.models || [])
+    .filter((m: any) => (m.supportedGenerationMethods || []).includes("generateContent"))
+    .map((m: any) => String(m.name).replace(/^models\//, ""))
+    .filter((n: string) => /^gemini-\d+(\.\d+)?-flash$/.test(n));
+  const num = (n: string) => parseFloat(n.split("-")[1]);
+  ok.sort((a: string, b: string) => num(b) - num(a));
+  if (!ok.length) throw new Error("Gemini : aucun modèle flash disponible pour cette clé");
+  await ecrireReglage("gemini_modele", ok[0]);
+  return ok[0];
+}
+
+async function gemini(historique: string, nom: string, essai = 0): Promise<string> {
   const cle = (Deno.env.get("GEMINI_API_KEY") || "").trim();
   if (!cle) throw new Error("GEMINI_API_KEY absent");
-  const modele = (await reglage("gemini_modele")) || "gemini-2.5-flash";
+  const modele = (await reglage("gemini_modele")) || (await trouverModele(cle));
   const auj = new Date().toLocaleDateString("fr-BE", { timeZone: "Europe/Brussels", weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: "POST",
@@ -228,7 +245,11 @@ async function gemini(historique: string, nom: string): Promise<string> {
     }),
   });
   const j = await r.json();
-  if (!r.ok) throw new Error(`Gemini ${r.status} ${JSON.stringify(j).slice(0, 200)}`);
+  if ((r.status === 404 || r.status === 400) && essai === 0 && /model/i.test(JSON.stringify(j))) {
+    await trouverModele(cle); // modèle retiré : on prend le plus récent disponible et on réessaie une fois
+    return gemini(historique, nom, 1);
+  }
+  if (!r.ok) throw new Error(`Gemini ${modele} ${r.status} ${JSON.stringify(j).slice(0, 200)}`);
   const txt = (j?.candidates?.[0]?.content?.parts || []).map((x: any) => x.text || "").join("").trim();
   if (!txt) throw new Error("Gemini : réponse vide " + JSON.stringify(j).slice(0, 200));
   return txt.replace(/^["«]\s*|\s*["»]$/g, "");
@@ -433,6 +454,17 @@ Deno.serve(async (req) => {
     const base = `https://${url.host}${url.pathname}`.replace("http://", "https://");
     const r = await tg("setWebhook", { url: `${base}?source=telegram`, secret_token: secret, allowed_updates: ["message", "callback_query"] });
     return new Response(JSON.stringify({ ok: r?.ok, description: r?.description }), { headers: { "content-type": "application/json" } });
+  }
+
+  // 2 bis. Essai de Gemini (avec le secret Telegram) : modèle choisi + une proposition fictive, rien n'est envoyé
+  if (req.method === "GET" && url.searchParams.get("tester") === "gemini") {
+    if (url.searchParams.get("cle") !== (await reglage("tg_secret"))) return new Response("refusé", { status: 403 });
+    try {
+      const p = await gemini("CLIENT : Bonjour, vous livrez en France et c'est combien ?", "Test");
+      return new Response(JSON.stringify({ modele: await reglage("gemini_modele"), proposition: p }), { headers: { "content-type": "application/json" } });
+    } catch (e) {
+      return new Response(JSON.stringify({ erreur: String(e).slice(0, 500) }), { status: 500, headers: { "content-type": "application/json" } });
+    }
   }
 
   if (req.method !== "POST") return new Response("ok");
