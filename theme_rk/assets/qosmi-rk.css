@@ -1135,8 +1135,8 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
    sur ordinateur. Le titre ne touche plus le 1er parfum, parfums sur cartes blanches. Uniquement du CSS : aucune image de fond. */
 @media (min-width: 750px) {
   .qk-neuf { background: radial-gradient(60% 80% at 78% 45%, #fbf9f5 0%, rgba(251,249,245,0) 70%), linear-gradient(180deg, #f6f2eb 0%, #ebe4d9 100%); }
-  .qk-neuf__cadre { grid-template-columns: minmax(300px, 0.8fr) 2.6fr; gap: clamp(40px, 4.5vw, 80px); padding-top: 40px; padding-bottom: 72px; }
-  .qk-neuf__titre { white-space: normal; font-size: clamp(2.2rem, 3.2vw, 3.4rem); overflow-wrap: anywhere; }
+  .qk-neuf__cadre { grid-template-columns: minmax(330px, 0.9fr) 2.5fr; gap: clamp(40px, 4.5vw, 80px); padding-top: 40px; padding-bottom: 72px; }
+  .qk-neuf__titre { white-space: nowrap; font-size: clamp(2rem, 2.7vw, 3.2rem); }
   .qk-neuf__etagere { gap: clamp(12px, 1.4vw, 22px); border-bottom: 0; padding-bottom: 0; align-items: stretch; }
   .qk-neuf__img { background: #fff; border-radius: 14px; padding: 12% 8% 10%; box-sizing: border-box; align-items: center; margin-bottom: 12px;
     box-shadow: 0 24px 44px -28px rgba(90,66,30,0.45), 0 2px 6px rgba(90,66,30,0.06); transition: box-shadow .3s ease; }
