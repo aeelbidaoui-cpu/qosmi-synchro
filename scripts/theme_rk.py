@@ -580,15 +580,20 @@ def construire(fichiers, marques):
             "titre": "Ton parfum,", "titre_doux": "au juste prix.",
             "texte": "Parfums de marque et de niche, 100 % authentiques.", "bouton": "Découvrir",
             "lien": "shopify://collections/parfums", "hauteur": 85,
-            "image": "shopify://shop_images/qosmi-hero-ingredients.jpg",
+            # 30/11/2026 (Amine : « enlève la vidéo avec les notes… fais une image comme ICI Paris XL avec un parfum qu'on vend ») :
+            # photo de flacons en vente sur Qosmi (Sauvage, Libre, La Vie est Belle, Good Girl, Eros), fond blanc papier + paillettes,
+            # texte foncé. Ancienne vidéo : décommenter les lignes « video » ci-dessous.
+            "image": "shopify://shop_images/qosmi-hero-flacons.jpg",
+            "image_mobile": "shopify://shop_images/qosmi-hero-flacons-mobile.jpg",
+            "texte_sombre": True,
             # 29/11/2026 (demande d'Amine) : nouvelle vidéo « notes de parfum » faite à partir de photos d'ingrédients (Pixabay),
             # 4K pour ordinateur, 1080x1920 native pour téléphone. RETOUR ARRIÈRE si Amine n'aime pas : remettre
             # video = qosmi-hero-ingredients-4k.mp4, video_mobile = qosmi-hero-mobile.mp4 et video_mobile_leger =
             # https://cdn.shopify.com/videos/c/vp/41c5006435394219a269968ed0394031/41c5006435394219a269968ed0394031.HD-720p-1.6Mbps-102877473.mp4
-            "video": "shopify://files/videos/qosmi-hero-ocean.mp4",  # 30/11 v4 mer turquoise, 1920x1080 2,2 Mo (v3 anthracite : qosmi-hero-notes-v3.mp4 ; v2 : qosmi-hero-notes-v2.mp4)
-            "video_mobile": "shopify://files/videos/qosmi-hero-ocean-mobile.mp4",  # v3 : qosmi-hero-notes-v3-mobile.mp4
+            # "video": "shopify://files/videos/qosmi-hero-ocean.mp4",  # 30/11 v4 mer turquoise, 1920x1080 2,2 Mo (v3 anthracite : qosmi-hero-notes-v3.mp4 ; v2 : qosmi-hero-notes-v2.mp4)
+            # "video_mobile": "shopify://files/videos/qosmi-hero-ocean-mobile.mp4",  # v3 : qosmi-hero-notes-v3-mobile.mp4
             # Shopify ramène la vidéo portrait à 606x1080 : la version 1080x1920 d'origine est servie comme fichier simple (action video-brute)
-            "video_mobile_leger": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-hero-ocean-mobile-hd.mp4?v=1795995892",  # 720x1280 1,2 Mo ; v3 : …/qosmi-hero-notes-v3-mobile-hd.mp4?v=1795924023
+            # "video_mobile_leger": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-hero-ocean-mobile-hd.mp4?v=1795995892",  # 720x1280 1,2 Mo ; v3 : …/qosmi-hero-notes-v3-mobile-hd.mp4?v=1795924023
             # carrousel : 2e image = « Le parfum du jour » (08/11/2026)
             "dujour_titre": "Le parfum du jour", "dujour_compte": "Prochain parfum dans", "produits": DU_JOUR, "duree": 7}},
         "qk_favoris": {"type": "qk-onglets", "settings": {

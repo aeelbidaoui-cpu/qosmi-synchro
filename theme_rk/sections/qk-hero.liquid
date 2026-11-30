@@ -11,7 +11,7 @@
          style="--qk-hero-h: {{ section.settings.hauteur }}vh;" data-qk-duree="{{ section.settings.duree }}">
   <div class="qk-carrousel__piste">
     {%- render 'qk-slide-bf' -%}
-    <div class="qk-hero qk-carrousel__slide{% if section.settings.image == blank and section.settings.video == blank %} qk-hero--uni{% endif %}"
+    <div class="qk-hero qk-carrousel__slide{% if section.settings.image == blank and section.settings.video == blank %} qk-hero--uni{% endif %}{% if section.settings.texte_sombre and section.settings.video == blank %} qk-hero--clair{% endif %}"
          role="group" aria-roledescription="{% if qk_nl %}dia{% elsif qk_en %}slide{% else %}diapositive{% endif %}" aria-label="Qosmi">
       {%- if section.settings.video != blank -%}
         {%- comment -%} vidéo d'ambiance : muette, en boucle, lancée seule (aussi sur iPhone grâce à playsinline) {%- endcomment -%}
@@ -27,7 +27,14 @@
           {{ section.settings.video_mobile | video_tag: loop: true, muted: true, playsinline: true, controls: false, preload: 'none', class: 'qk-hero__img qk-hero__video qk-hero__video--mobile', image_size: '1080x', data-qk-differe: '1', data-qk-mobile: qk_vmm }}
         {%- endif -%}
       {%- elsif section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'qk-hero__img', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2400', alt: section.settings.image.alt }}
+        {%- comment -%} 30/11/2026 : image d'accueil (flacons) avec une version portrait pour téléphone {%- endcomment -%}
+        <picture>
+          {%- if section.settings.image_mobile != blank -%}
+            <source media="(max-width: 749px)" sizes="100vw"
+                    srcset="{{ section.settings.image_mobile | image_url: width: 540 }} 540w, {{ section.settings.image_mobile | image_url: width: 810 }} 810w, {{ section.settings.image_mobile | image_url: width: 1080 }} 1080w">
+          {%- endif -%}
+          {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'qk-hero__img', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2400', alt: section.settings.image.alt }}
+        </picture>
       {%- endif -%}
       <div class="qk-hero__voile"></div>
       <div class="qk-hero__contenu qk-largeur">
@@ -104,6 +111,8 @@
     { "type": "video", "id": "video_mobile", "label": "Vidéo pour téléphone (portrait, facultatif)" },
     { "type": "text", "id": "video_mobile_leger", "label": "Adresse de la version 720p de la vidéo pour téléphone (facultatif)", "info": "Shopify ne donne au thème que la version 1080p ; celle-ci est plus légère." },
     { "type": "image_picker", "id": "image", "label": "Photo d'ambiance (si pas de vidéo)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo d'ambiance pour téléphone (portrait, facultatif)" },
+    { "type": "checkbox", "id": "texte_sombre", "label": "Texte foncé (photo claire)", "default": false },
     { "type": "text", "id": "titre", "label": "Titre", "default": "Ton parfum," },
     { "type": "text", "id": "titre_doux", "label": "Fin du titre (en gris)", "default": "au juste prix." },
     { "type": "text", "id": "texte", "label": "Sous-titre", "default": "Parfums de marque et de niche, 100 % authentiques." },

@@ -1091,3 +1091,18 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
 /* 29/11/2026 : code EAN du format choisi (fiche produit) */
 .qk-ean{font-size:12.5px;line-height:1.4;color:#6f6f6f;letter-spacing:.03em;margin:6px 0 0}
 .qk-ean span{font-variant-numeric:tabular-nums}
+
+/* 30/11/2026 (Amine : « enlève la vidéo… fais une image comme ICI Paris XL ») : bandeau photo claire avec texte foncé */
+.qk-hero--clair img.qk-hero__img { animation: none; object-position: 72% 60%; }
+.qk-hero--clair .qk-hero__voile { background: linear-gradient(90deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.35) 32%, rgba(255,255,255,0) 50%); }
+.qk-hero--clair .qk-hero__titre { color: #111; }
+.qk-hero--clair .qk-hero__titre span { color: rgba(17,17,17,0.42); }
+.qk-hero--clair .qk-hero__texte { color: #3a3a3a; }
+.qk-hero--clair .qk-lien--clair { color: #111; }
+.qk-carrousel:has(.qk-hero--clair[aria-hidden="false"]) .qk-carrousel__point { background: rgba(20,20,20,0.22); }
+.qk-carrousel:has(.qk-hero--clair[aria-hidden="false"]) .qk-carrousel__point[aria-current="true"] { background: #141414; }
+.qk-carrousel:has(.qk-hero--clair[aria-hidden="false"]) .qk-carrousel__fleche { border-color: rgba(20,20,20,0.25); background: rgba(255,255,255,0.6); color: #141414; }
+@media (max-width: 749px) {
+  .qk-hero--clair img.qk-hero__img { object-position: center 30%; }
+  .qk-hero--clair .qk-hero__voile { background: linear-gradient(180deg, rgba(255,255,255,0) 52%, rgba(255,255,255,0.88) 78%); }
+}
