@@ -185,7 +185,12 @@ def main():
                 continue
             # 30/11/2026 : Zernio refuse un contenu identique dans les 24 h (ex. : le brouillon de test) → légende à peine différente
             corps["tiktokSettings"]["description"] += " #parfumtiktok"
-            r = sp.zernio("POST", "/posts", cle, corps)
+            corps["content"] = (corps["content"][:88] + " ✨")
+            try:
+                r = sp.zernio("POST", "/posts", cle, corps)
+            except RuntimeError as ex2:
+                print("TikTok %s : ÉCHEC %s" % (jour, ex2), flush=True)
+                continue
         post = r.get("post", r) if isinstance(r, dict) else {}
         etat[jour] = {"source": p["id"], "zernio": post.get("_id") or post.get("id"),
                       "programme": cible.isoformat(timespec="seconds"), "statut": post.get("status")}
