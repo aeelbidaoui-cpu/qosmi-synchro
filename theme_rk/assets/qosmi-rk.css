@@ -1093,6 +1093,7 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
 .qk-ean span{font-variant-numeric:tabular-nums}
 
 /* 30/11/2026 (Amine : « enlève la vidéo… fais une image comme ICI Paris XL ») : bandeau photo claire avec texte foncé */
+.qk-hero--clair { background: radial-gradient(80% 90% at 70% 40%, #ffffff 0%, #f1f0ee 55%, #e3e2df 100%); color: #111; } /* fond clair tant que la photo charge (sinon noir avec texte foncé) */
 .qk-hero--clair img.qk-hero__img { animation: none; object-position: 72% 60%; }
 .qk-hero--clair .qk-hero__voile { background: linear-gradient(90deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.35) 32%, rgba(255,255,255,0) 50%); }
 .qk-hero--clair .qk-hero__titre { color: #111; }
