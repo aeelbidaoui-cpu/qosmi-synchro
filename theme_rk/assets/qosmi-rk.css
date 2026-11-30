@@ -1133,3 +1133,7 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
   .qk-neuf.qk-decor { background-image: var(--qk-decor-m); }
   .qk-neuf .qk-neuf__img { border-radius: 10px; }
 }
+/* Magazine : même décor champagne, ruban qui encadre la photo de l'article (30/11/2026) */
+.qk-mag.qk-decor { background-image: var(--qk-decor-d); background-color: #f3ece2; }
+.qk-mag.qk-decor .qk-mag__photo { box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 34px 60px -30px rgba(90,66,30,0.5), 0 2px 8px rgba(90,66,30,0.08); }
+@media (max-width: 749px) { .qk-mag.qk-decor { background-image: var(--qk-decor-m); } }
