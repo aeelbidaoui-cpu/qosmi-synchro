@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # code → (ancien nom éventuel, titre dans l'admin)
 CODES = {"DOUNIA": ("AMISQOSMI", "DOUNIA — livraison offerte dès 1 article (abonnés de Dounia)"),
          "NASSIM": (None, "NASSIM — livraison offerte dès 1 article"),  # 20/11/2026 (Amine) : même avantage que DOUNIA
-         "YANIS": (None, "YANIS — livraison offerte dès 1 article")}  # 21/11/2026 (Amine) : même avantage
+         "YANIS": (None, "YANIS — livraison offerte dès 1 article"),
+         "WHATSAPP": (None, "WHATSAPP — livraison offerte dès 1 article (clients qui écrivent sur WhatsApp)")}  # 30/11/2026 (Amine)  # 21/11/2026 (Amine) : même avantage
 
 
 def creer(s, code, ancien, titre):
