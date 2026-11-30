@@ -217,6 +217,10 @@ def fiche(l, r, photos):
     titre = propre(l.get("TITLE"))
     if titre.lower().startswith(marque.lower() + " "):
         titre = titre[len(marque) + 1:]
+    # 30/11/2026 (Amine : « 19 chez SoleLuna et 14 sur mon site ») : SoleLuna écrit certains noms deux fois
+    # (« Radical Rose Radical Rose », « Bois d'Ébène Bois d'Ébène ») → fiche à part, restée masquée, au lieu d'un format
+    # de la fiche en ligne. Nom répété d'au moins 2 mots ramené à une fois (« Bang Bang » reste tel quel).
+    titre = re.sub(r"^((?:\S+ )+\S+) \1$", r"\1", titre)
     t = propre(l.get("TYPE"))
     cont = contenance(l.get("VOLUME"))
     g_fr, g_nl, g_cle = GENRES.get((l.get("SEX") or "").upper(), ("", "", ""))
