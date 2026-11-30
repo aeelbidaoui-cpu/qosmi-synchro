@@ -14,7 +14,7 @@ sys.path.insert(0, ICI)
 RACINE = os.path.dirname(ICI)
 
 Q_V = """query($q: String!) { productVariants(first: 20, query: $q) { nodes { barcode product { handle title status
-  media(first: 10) { nodes { ... on MediaImage { image { url } } } } } } } }"""
+  media(first: 10) { nodes { ... on MediaImage { image { url width height } } } } } } } }"""
 
 
 def main():
@@ -47,7 +47,10 @@ def main():
         for n in sorted(r, key=lambda n: {"ACTIVE": 0, "DRAFT": 1}.get(n["product"]["status"], 2)):
             if (n.get("barcode") or "").lstrip("0") != e:
                 continue
-            urls = [m["image"]["url"] for m in n["product"]["media"]["nodes"] if m.get("image") and "/pyramide-" not in m["image"]["url"]]
+            # règle d'Amine du 07/11 : pas de photo de mauvaise qualité → seulement les vraies photos d'au moins 600 px
+            # (les photos du grossiste, 220-350 px, sont justement la raison du masquage)
+            urls = [m["image"]["url"] for m in n["product"]["media"]["nodes"] if m.get("image") and "/pyramide-" not in m["image"]["url"]
+                    and min(m["image"].get("width") or 0, m["image"].get("height") or 0) >= 600]
             if urls:
                 trouves[e] = urls[0]
                 print("TROUVE %s|%s|%s [%s]" % (e, nom, n["product"]["title"], n["product"]["status"]))
