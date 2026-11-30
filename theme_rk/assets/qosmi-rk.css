@@ -1127,3 +1127,7 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
   /* allège Safari iPhone : pas de grand texte animé en filigrane sur la diapositive No Black Friday */
   .qk-bf__fond { display: none; }
 }
+/* 30/11/2026 (Amine : sur la photo des flacons, le glissement du doigt ne passe pas à la diapositive suivante sur iPhone) :
+   la grande photo ne capte plus le doigt (Safari iPhone la prenait pour une image à glisser/retenir) ; le carrousel reçoit le geste */
+.qk-hero picture, .qk-hero__img, .qk-hero__voile { pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+.qk-carrousel__piste { touch-action: pan-x pan-y; }
