@@ -459,7 +459,8 @@ Deno.serve(async (req) => {
   if (req.method === "GET" && url.searchParams.get("installer") === "telegram") {
     const secret = await reglage("tg_secret");
     if (url.searchParams.get("cle") !== secret) return new Response("refusé", { status: 403 });
-    const base = `https://${url.host}${url.pathname}`.replace("http://", "https://");
+    // 30/11/2026 : l'adresse vue de l'intérieur (req.url) n'a pas /functions/v1 → adresse publique écrite en dur
+    const base = `${Deno.env.get("SUPABASE_URL")}/functions/v1/qosmi-whatsapp`;
     const r = await tg("setWebhook", { url: `${base}?source=telegram`, secret_token: secret, allowed_updates: ["message", "callback_query"] });
     return new Response(JSON.stringify({ ok: r?.ok, description: r?.description }), { headers: { "content-type": "application/json" } });
   }
