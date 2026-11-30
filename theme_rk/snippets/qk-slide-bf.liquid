@@ -7,7 +7,8 @@
 {%- if request.locale.iso_code == 'nl' -%}{%- assign qk_nl = true -%}{%- endif -%}{%- assign qk_en = false -%}{%- if request.locale.iso_code == 'en' -%}{%- assign qk_en = true -%}{%- endif -%}
 {%- assign qk_bf = collections['no-black-friday'] -%}
 {%- assign qk_jour = 'now' | date: '%Y%m%d' | plus: 0 -%}
-{%- if qk_bf and qk_bf.products_count > 0 and qk_jour <= 20261206 -%}
+{%- comment -%} 30/11/2026 05:05 : diapositive retirée (écran noir sur l'iPhone d'Amine, 1re diapositive) ; pour la remettre : 20261206 {%- endcomment -%}
+{%- if qk_bf and qk_bf.products_count > 0 and qk_jour <= 20261129 -%}
 <div class="qk-hero qk-carrousel__slide qk-bf" role="group" aria-roledescription="{% if qk_nl %}dia{% elsif qk_en %}slide{% else %}diapositive{% endif %}" aria-label="No Black Friday">
   <span class="qk-bf__fond" aria-hidden="true">NO BLACK FRIDAY · NO BLACK FRIDAY · NO BLACK FRIDAY</span>
   <div class="qk-largeur qk-bf__cadre">

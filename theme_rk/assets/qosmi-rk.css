@@ -1138,3 +1138,4 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
 .qk-mag.qk-decor { background-image: var(--qk-decor-d); background-color: #f3ece2; }
 .qk-mag.qk-decor .qk-mag__photo { box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 34px 60px -30px rgba(90,66,30,0.5), 0 2px 8px rgba(90,66,30,0.08); }
 @media (max-width: 749px) { .qk-mag.qk-decor { background-image: var(--qk-decor-m); } }
+@media (max-width: 749px) { .qk-bf__fond { display: none; } } /* 30/11/2026 : grand texte animé en filigrane retiré sur téléphone (suspect de l'écran noir sur iPhone) */
