@@ -26,7 +26,10 @@
   {%- if qk_choix < 0 -%}{%- assign qk_choix = qk_premier -%}{%- endif -%}
 {%- endif -%}
 {%- if qk_n > 0 -%}
-<div class="qk-hero qk-hero--uni qk-carrousel__slide qk-dujour" id="qk-dujour-{{ uid }}" data-qk-total="{{ qk_total }}"
+{%- comment -%} 30/11/2026 (Amine) : décor ruban de papier + paillettes derrière le parfum du jour. Version prudente pour Safari iPhone
+  (après un écran noir au 1er essai) : image légère (720 px sur téléphone), aucun mode de fusion, simple voile teinté par-dessus. {%- endcomment -%}
+<div class="qk-hero qk-hero--uni qk-carrousel__slide qk-dujour qk-dj-decor" id="qk-dujour-{{ uid }}" data-qk-total="{{ qk_total }}"
+     style="--qk-decor-d: url('{{ 'qosmi-decor-dj-desk.jpg' | file_url }}&width=1600'); --qk-decor-m: url('{{ 'qosmi-decor-dj-mob.jpg' | file_url }}&width=720');"
      role="group" aria-roledescription="{% if qk_nl %}dia{% elsif qk_en %}slide{% else %}diapositive{% endif %}" aria-label="{% if qk_nl %}Parfum van de dag{% elsif qk_en %}{{ titre }}{% else %}{{ titre }}{% endif %}">
   <div class="qk-largeur qk-dujour__cadre">
     {%- for p in produits -%}

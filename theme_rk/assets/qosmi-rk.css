@@ -1107,3 +1107,23 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
   .qk-hero--clair img.qk-hero__img { object-position: center 30%; }
   .qk-hero--clair .qk-hero__voile { background: linear-gradient(180deg, rgba(255,255,255,0) 52%, rgba(255,255,255,0.88) 78%); }
 }
+
+/* 30/11/2026 (Amine : « applique le design du parfum du jour sans que le noir apparaisse ») : décor derrière le parfum du jour.
+   Pas de background-blend-mode ni de grosse image (soupçonnés de l'écran noir de Safari sur iPhone) : voile teinté semi-transparent
+   par-dessus la photo de décor, couleur de secours claire si l'image ne charge pas. */
+.qk-hero--uni.qk-dujour.qk-dj-decor {
+  background-color: #f2f2f1;
+  background-image:
+    radial-gradient(42vmax 38vmax at 24% 52%, hsla(var(--qk-dj-h), var(--qk-dj-s), 78%, 0.40), transparent 62%),
+    linear-gradient(160deg, hsla(var(--qk-dj-h), var(--qk-dj-s), 86%, 0.42), hsla(var(--qk-dj-h), var(--qk-dj-s), 76%, 0.42)),
+    var(--qk-decor-d);
+  background-size: auto, auto, cover; background-position: center, center, center; background-repeat: no-repeat; }
+@media (max-width: 749px) {
+  .qk-hero--uni.qk-dujour.qk-dj-decor {
+    background-image:
+      radial-gradient(70vmax 50vmax at 22% 55%, hsla(var(--qk-dj-h), var(--qk-dj-s), 78%, 0.38), transparent 62%),
+      linear-gradient(160deg, hsla(var(--qk-dj-h), var(--qk-dj-s), 86%, 0.42), hsla(var(--qk-dj-h), var(--qk-dj-s), 76%, 0.42)),
+      var(--qk-decor-m); }
+  /* allège Safari iPhone : pas de grand texte animé en filigrane sur la diapositive No Black Friday */
+  .qk-bf__fond { display: none; }
+}
