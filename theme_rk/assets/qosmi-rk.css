@@ -1096,6 +1096,7 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
 .qk-hero--clair img.qk-hero__img { animation: none; object-position: 72% 60%; }
 .qk-hero--clair .qk-hero__voile { background: linear-gradient(90deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.35) 32%, rgba(255,255,255,0) 50%); }
 .qk-hero--clair .qk-hero__titre { color: #111; }
+@media (min-width: 750px) { .qk-hero--clair .qk-hero__titre { max-width: min(42vw, 640px); } .qk-hero--clair img.qk-hero__img { object-position: 85% 60%; } }
 .qk-hero--clair .qk-hero__titre span { color: rgba(17,17,17,0.42); }
 .qk-hero--clair .qk-hero__texte { color: #3a3a3a; }
 .qk-hero--clair .qk-lien--clair { color: #111; }
