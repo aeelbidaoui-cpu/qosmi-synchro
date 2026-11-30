@@ -23,7 +23,7 @@ import site_synchro as ss  # noqa: E402
 from shopify_api import Shopify  # noqa: E402
 
 Q = """{ products(query: "status:active OR status:draft OR status:archived") { edges { node { id handle title vendor productType
-  status tags variants { edges { node { id sku barcode inventoryQuantity selectedOptions { name value } } } } } } } }"""
+  status tags featuredMedia { status } variants { edges { node { id sku barcode inventoryQuantity selectedOptions { name value } } } } } } } }"""
 
 
 def ean_n(e):
@@ -74,7 +74,8 @@ def main():
     par_sku, par_ean = {}, collections.defaultdict(list)
     for p in prods.values():
         for v in p["variantes"]:
-            if v.get("sku"):
+            # même code sur une vieille fiche archivée et sur la fiche actuelle : on garde la fiche non archivée
+            if v.get("sku") and (v["sku"] not in par_sku or par_sku[v["sku"]][0]["status"] == "ARCHIVED"):
                 par_sku[v["sku"]] = (p, v)
             if ean_n(v.get("barcode")):
                 par_ean[ean_n(v["barcode"])].append((p, v))
@@ -96,7 +97,8 @@ def main():
             fp, fv = x
             if stock > 0 and vis and fp["status"] != "ACTIVE":
                 R["1b. en stock chez le grossiste, fiche masquée (%s)" % fp["status"]].append(
-                    "%s · fiche « %s » /%s · stock %d" % (nom, fp["title"], fp["handle"], stock))
+                    "%s · fiche « %s » /%s · stock %d · photo %s" % (nom, fp["title"], fp["handle"], stock,
+                                                                   (fp.get("featuredMedia") or {}).get("status") or "AUCUNE"))
             if stock > 0 and fp["status"] == "ACTIVE" and int(fv.get("inventoryQuantity") or 0) <= 0:
                 R["1c. en stock chez le grossiste, stock 0 sur le site"].append("%s · stock grossiste %d" % (nom, stock))
             if ean_n(v.get("ean")) and ean_n(fv.get("barcode")) != ean_n(v.get("ean")):
