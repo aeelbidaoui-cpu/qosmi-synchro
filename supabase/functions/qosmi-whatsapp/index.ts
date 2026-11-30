@@ -4,8 +4,12 @@
 // - « Parler à quelqu'un » ou une question qu'il ne comprend pas : le message part chez Amine sur Telegram ;
 //   Amine répond en « répondant » au message Telegram, et sa réponse repart vers le client sur WhatsApp.
 // Secrets (tableau de bord Supabase > Edge Functions > Secrets) : WA_TOKEN, META_APP_SECRET, TELEGRAM_TOKEN.
+// 30/11/2026 (Amine : « je veux recevoir un mail aussi sur contact@qosmi.be quand quelqu'un envoie un message ») :
+// chaque message transmis sur Telegram part aussi par e-mail à MAIL_A (contact@qosmi.be), envoyé par Gmail (SMTP 465)
+// avec le compte MAIL_COMPTE et son mot de passe d'application MAIL_MOT_DE_PASSE (secret saisi par Amine). Sans ce secret : pas d'e-mail.
 // Réglages non secrets (table qosmi_wa_reglages) : verify_token, tg_secret, code_appairage, tg_chat, wa_phone_id.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const GRAPH = "https://graph.facebook.com/v23.0";
@@ -173,6 +177,26 @@ async function versAmine(wa_id: string, nom: string, contenu: string) {
   const mid = r?.result?.message_id;
   if (mid) await db.from("qosmi_wa_relais").insert({ tg_message_id: mid, wa_id });
   await journal("relais", wa_id, contenu);
+  await mailAmine(wa_id, nom, contenu);
+}
+
+async function mailAmine(wa_id: string, nom: string, contenu: string) {
+  const compte = (Deno.env.get("MAIL_COMPTE") || "").trim();
+  const mdp = (Deno.env.get("MAIL_MOT_DE_PASSE") || "").replace(/\s+/g, "");
+  if (!compte || !mdp) return;
+  try {
+    const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: compte, pass: mdp } });
+    await t.sendMail({
+      from: `"Bot WhatsApp Qosmi" <${compte}>`,
+      to: (Deno.env.get("MAIL_A") || "contact@qosmi.be").trim(),
+      subject: `WhatsApp Qosmi · ${nom || "client"} (+${wa_id})`,
+      text: `Nouveau message WhatsApp de ${nom || "client"} (+${wa_id}) :\n\n${contenu}\n\n` +
+        `Pour répondre : ouvre Telegram, conversation « QOSMI bot », et utilise « Répondre » sur ce message.\n` +
+        `(WhatsApp n'accepte une réponse libre que dans les 24 h qui suivent le dernier message du client.)`,
+    });
+  } catch (e) {
+    await journal("erreur", wa_id, "e-mail : " + String(e).slice(0, 300));
+  }
 }
 
 // ------------------------------------------------------------------ messages WhatsApp
