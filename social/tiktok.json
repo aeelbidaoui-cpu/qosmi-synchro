@@ -16,5 +16,11 @@
   "source": "29-mat-bergamote",
   "statut": "scheduled",
   "zernio": "6b0d5f708a21a98426a58b51"
+ },
+ "2026-12-03": {
+  "programme": "2026-12-03T19:00:00+01:00",
+  "source": "03-pdj-prn",
+  "statut": "scheduled",
+  "zernio": "6b0e09fcec959f7b21ba49ca"
  }
 }

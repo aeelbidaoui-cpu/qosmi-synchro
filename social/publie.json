@@ -433,5 +433,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-29-mat-bergamote-1.jpg"
   ]
+ },
+ "02-conseil-hiver": {
+  "meta": 20,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-03T12:30:00+01:00",
+  "date": "2026-12-03",
+  "creneau": "12:30",
+  "n": 32,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-02-conseil-hiver-1.jpg"
+  ]
+ },
+ "03-pdj-prn": {
+  "meta": 21,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-03T18:30:00+01:00",
+  "date": "2026-12-03",
+  "creneau": "18:30",
+  "n": 33,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-03-pdj-prn-1.jpg"
+  ]
  }
 }
