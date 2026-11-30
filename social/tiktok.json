@@ -1,0 +1,20 @@
+{
+ "2026-11-30": {
+  "programme": "2026-11-30T19:00:00+01:00",
+  "source": "27-conseil-peau",
+  "statut": "scheduled",
+  "zernio": "6b0d5f698a21a98426a58b37"
+ },
+ "2026-12-01": {
+  "programme": "2026-12-01T19:00:00+01:00",
+  "source": "21-conseil-tester",
+  "statut": "scheduled",
+  "zernio": "6b0d5f6e75f88fe61fb6d17e"
+ },
+ "2026-12-02": {
+  "programme": "2026-12-02T19:00:00+01:00",
+  "source": "29-mat-bergamote",
+  "statut": "scheduled",
+  "zernio": "6b0d5f708a21a98426a58b51"
+ }
+}
