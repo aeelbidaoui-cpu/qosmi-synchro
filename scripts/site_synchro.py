@@ -941,7 +941,7 @@ def photos_marques():
     boutique, variantes = etat_boutique(s, sc)
     vs_qs = {v["sku"]: v for v in variantes.values() if (v.get("sku") or "").startswith("QS-")}
     officielles = set()
-    for nom in ("photos_corrections.json", "photos_flaconi.json", "photos_deparfumeur.json", "photos_fi.json", "photos_hd.json", "photos_notino_hd.json", "photos_coffrets.json", "photos_aos.json", "photos_nose.json", "photos_marques.json", "photos_riklis.json", "photos_skins.json", "photos_parfumerie.json", "photos_acquadiparma.json", "photos_parfuma.json", "photos_bijenkorf.json", "photos_ici.json", "photos_elo.json", "photos_creed.json", "photos_ch.json", "photos_puig.json", "photos_notino.json", "photos_dg.json", "photos_jm.json", "photos_mm.json", "photos_tfi.json", "photos_ck.json", "photos_tt.json", "photos_lvmh.json", "photos_m2.json", "photos_m3.json", "photos_rosendo.json", "photos_retirees.json", "photos_manque.json", "photos_trouvees.json", "photos_fragrantica.json"):
+    for nom in ("photos_corrections.json", "photos_flaconi.json", "photos_deparfumeur.json", "photos_fi.json", "photos_hd.json", "photos_notino_hd.json", "photos_coffrets.json", "photos_aos.json", "photos_nose.json", "photos_marques.json", "photos_riklis.json", "photos_skins.json", "photos_parfumerie.json", "photos_acquadiparma.json", "photos_parfuma.json", "photos_bijenkorf.json", "photos_ici.json", "photos_elo.json", "photos_creed.json", "photos_ch.json", "photos_puig.json", "photos_notino.json", "photos_dg.json", "photos_jm.json", "photos_mm.json", "photos_tfi.json", "photos_ck.json", "photos_tt.json", "photos_lvmh.json", "photos_m2.json", "photos_m3.json", "photos_rosendo.json", "photos_retirees.json", "photos_manque.json", "photos_trouvees.json", "photos_fragrantica.json", "photos_fiches.json"):
         chemin = os.path.join(os.path.dirname(sl.SITE), nom)
         if os.path.exists(chemin):
             ph = json.load(open(chemin, encoding="utf-8"))
@@ -963,9 +963,27 @@ def photos_marques():
     chemin_cibles = os.path.join(os.path.dirname(sl.SITE), "photos_a_poser.json")
     if os.path.exists(chemin_cibles):
         cibles = set(json.load(open(chemin_cibles, encoding="utf-8")).get("urls") or [])
+    # 01/12/2026 (Amine : « les fiches sans photos tu vas commencer à chercher les photos ») : PHOTOS_SANS_MEDIA=1 → seulement
+    # les fiches affichables (marque sélectionnée, photo autorisée) dont la fiche Shopify n'a AUCUNE photo prête : la synchro
+    # les laisse en brouillon tant que la photo n'est pas chargée (ex. Philipp Plein No Limit$ Platinum, 1 500 en stock).
+    sans_media = bool(os.environ.get("PHOTOS_SANS_MEDIA"))
+    sel = selection() if sans_media else None
+    n_sans = 0
     for p in produits:
         photos = sorted({v["photo_source"] for v in p["variantes"] if v["photo_source"] in officielles})
-        if cibles and not seule and not (set(photos) & cibles):
+        if sans_media:
+            ids = [vs_qs[v["sku"]]["produit"] for v in p["variantes"] if v["sku"] in vs_qs]
+            if not ids or not visible(p, sel):
+                continue
+            ex = boutique.get(collections.Counter(ids).most_common(1)[0][0]) or {}
+            if (ex.get("featuredMedia") or {}).get("status") == "READY":
+                continue
+            photos = photos or sorted({v["photo_source"] for v in p["variantes"] if v.get("photo_source")})
+            if not photos:
+                continue
+            n_sans += 1
+            ligne_journal("  sans photo → %s" % p["handle"])
+        elif cibles and not seule and not (set(photos) & cibles):
             continue
         if seule:
             if p["handle"] != seule or essai_pid:
@@ -973,7 +991,7 @@ def photos_marques():
             ligne_journal("  fiche %s : %s" % (seule, json.dumps([(v.get("ean"), v.get("photo_brute"), v.get("photo_source")) for v in p["variantes"]])[:600]))
             photos = photos or sorted({v["photo_source"] for v in p["variantes"] if v["photo_source"]})
             essai = essai or "http"
-        elif not photos or deja.get(p["handle"]) == photos:
+        elif not photos or (deja.get(p["handle"]) == photos and not sans_media):
             continue
         if essai and (essai_pid or not any(essai in u for u in photos)):
             continue
