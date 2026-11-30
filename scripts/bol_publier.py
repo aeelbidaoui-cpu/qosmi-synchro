@@ -117,11 +117,12 @@ def operateurs(bol, essai=False):
         if ref in existants:
             ids[cle], statuts[cle] = existants[ref]["id"], existants[ref].get("status")
             # 24/11/2026 (Amine : numéro de Deway +32 465 43 63 29) : contact mis à jour chez bol s'il a changé dans la config
+            # 30/11/2026 : chemin de mise à jour au singulier (/retailer/economic-operator/{id}, spécification bol v1) ; le pluriel renvoyait 406
             ci = existants[ref].get("contactInformation") or {}
             if not essai and (ci or cle == "DEWAY") and o.get("phoneNumber") and o.get("emailAddress") and \
                     (ci.get("phoneNumber"), ci.get("emailAddress")) != (o["phoneNumber"], o["emailAddress"]):
                 try:
-                    bol.appel("PUT", "/retailer/economic-operators/%s" % existants[ref]["id"], corps={
+                    bol.appel("PUT", "/retailer/economic-operator/%s" % existants[ref]["id"], corps={
                         "externalReference": ref, "name": o["name"][:100],
                         "address": {k: o[k] for k in ("street", "houseNumber", "postalCode", "city", "country")},
                         "contactInformation": {"emailAddress": o["emailAddress"], "phoneNumber": o["phoneNumber"]}}, accept=EO)
