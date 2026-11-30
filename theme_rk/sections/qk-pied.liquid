@@ -19,6 +19,8 @@
   endif
 -%}
 {%- capture qk_ig -%}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>{%- endcapture -%}
+{%- capture qk_fb -%}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.45A20.7 20.7 0 0 0 14.3 4.3c-2.2 0-3.7 1.34-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg>{%- endcapture -%}
+{%- capture qk_tt -%}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16.6 3h-3.1v12.2a2.7 2.7 0 1 1-2.7-2.7c.28 0 .55.04.8.12V9.5a5.9 5.9 0 1 0 5 5.83V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4z"/></svg>{%- endcapture -%}
 {%- capture qk_li -%}<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-1.75 3.37-1.75 3.6 0 4.27 2.2 4.27 5.1v6.15h-4v-5.45c0-1.3-.02-2.98-1.82-2.98-1.82 0-2.1 1.42-2.1 2.88v5.55h-4z"/></svg>{%- endcapture -%}
 <footer class="qk-pied">
   <div class="qk-largeur qk-pied__haut">
@@ -40,6 +42,8 @@
       <div class="qk-pied__reseaux">
         <span>{{ t[22] }}</span>
         <a href="https://www.instagram.com/qosmi.be" target="_blank" rel="me noopener" aria-label="Instagram">{{ qk_ig }}</a>
+        <a href="https://www.facebook.com/profile.php?id=1431220653407419" target="_blank" rel="me noopener" aria-label="Facebook">{{ qk_fb }}</a>
+        <a href="https://www.tiktok.com/@qosmi.be" target="_blank" rel="me noopener" aria-label="TikTok">{{ qk_tt }}</a>
         <a href="https://www.linkedin.com/company/qosmi/" target="_blank" rel="me noopener" aria-label="LinkedIn">{{ qk_li }}</a>
       </div>
     </div>
