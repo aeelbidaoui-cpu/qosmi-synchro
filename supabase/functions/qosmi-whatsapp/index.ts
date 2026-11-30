@@ -9,7 +9,6 @@
 // avec le compte MAIL_COMPTE et son mot de passe d'application MAIL_MOT_DE_PASSE (secret saisi par Amine). Sans ce secret : pas d'e-mail.
 // Réglages non secrets (table qosmi_wa_reglages) : verify_token, tg_secret, code_appairage, tg_chat, wa_phone_id.
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import nodemailer from "npm:nodemailer@6.9.16";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const GRAPH = "https://graph.facebook.com/v23.0";
@@ -185,6 +184,8 @@ async function mailAmine(wa_id: string, nom: string, contenu: string) {
   const mdp = (Deno.env.get("MAIL_MOT_DE_PASSE") || "").replace(/\s+/g, "");
   if (!compte || !mdp) return;
   try {
+    // import au moment de l'envoi : si le module ne charge pas, le bot continue de marcher (seul l'e-mail échoue)
+    const nodemailer = (await import("npm:nodemailer@6.9.16")).default;
     const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: compte, pass: mdp } });
     await t.sendMail({
       from: `"Bot WhatsApp Qosmi" <${compte}>`,
