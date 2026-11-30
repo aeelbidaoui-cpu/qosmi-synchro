@@ -7,6 +7,11 @@
 // 30/11/2026 (Amine : « je veux recevoir un mail aussi sur contact@qosmi.be quand quelqu'un envoie un message ») :
 // chaque message reçu par le bot WhatsApp part aussi par e-mail à MAIL_A (contact@qosmi.be), envoyé par Gmail (SMTP 465)
 // avec le compte MAIL_COMPTE et son mot de passe d'application MAIL_MOT_DE_PASSE (secret saisi par Amine). Sans ce secret : pas d'e-mail.
+// 30/11/2026 (Amine : « des réponses générées par rapport à la question du client, je check et si c'est bon j'envoie ») :
+// pour chaque message transmis sur Telegram, Gemini (clé GEMINI_API_KEY, offre gratuite choisie par Amine) rédige une
+// proposition de réponse, envoyée sur Telegram avec deux boutons : « ✅ Envoyer » (part tel quel au client sur WhatsApp)
+// et « 🔄 Autre » (nouvelle proposition). Pour écrire soi-même : « Répondre » sur le message, comme avant.
+// Rien ne part au client sans le clic d'Amine. Propositions : table qosmi_wa_brouillons.
 // Réglages non secrets (table qosmi_wa_reglages) : verify_token, tg_secret, code_appairage, tg_chat, wa_phone_id.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -176,6 +181,114 @@ async function versAmine(wa_id: string, nom: string, contenu: string) {
   const mid = r?.result?.message_id;
   if (mid) await db.from("qosmi_wa_relais").insert({ tg_message_id: mid, wa_id });
   await journal("relais", wa_id, contenu);
+  // proposition de réponse en arrière-plan (Meta attend une réponse rapide du webhook)
+  const p = proposer(wa_id, nom, contenu, chat).catch((e) => journal("erreur", wa_id, "proposition : " + String(e).slice(0, 300)));
+  const er = (globalThis as any).EdgeRuntime;
+  if (er?.waitUntil) er.waitUntil(p); else await p;
+}
+
+// ------------------------------------------------------------------ propositions de réponse (Gemini)
+const CONSIGNES = `Tu rédiges, pour l'équipe de Qosmi, une PROPOSITION de réponse WhatsApp à un client. Un humain la relit avant l'envoi.
+Qosmi : parfumerie en ligne belge (qosmi.be, qosmi.nl, qosmi.fr). Parfums 100 % authentiques, achetés auprès de distributeurs officiels européens.
+Ce que tu peux dire :
+- Livraison Mondial Relay. Belgique : 2,95 € en point relais pour 1 article, offerte dès 2 articles. Pays-Bas : 3,95 €, offerte dès 2 articles. France : 4,95 € en point relais. Autres pays et domicile : prix affiché au paiement.
+- Dès que le colis part, le client reçoit un e-mail avec le lien de suivi. Ses commandes : qosmi.be/account.
+- Retours : 14 jours après réception pour changer d'avis, frais de retour à la charge du client ; il envoie son numéro de commande et on lui explique.
+- Testeurs : parfums 100 % authentiques, avec leur bouchon ; seul l'emballage change (boîte simple au lieu de la boîte de vente), c'est pour ça qu'ils sont moins chers.
+- Paiement : Bancontact, Visa, Mastercard, Apple Pay, Google Pay, sécurisé par Shopify.
+- Horaires de réponse WhatsApp : semaine 18 h-22 h, week-end 10 h-20 h.
+Règles strictes :
+- Réponds dans la langue du client (français : vouvoiement ; néerlandais : « je » ; anglais).
+- Court, chaleureux, style WhatsApp : 1 à 5 phrases, au plus 1 ou 2 emojis. Signe « L'équipe Qosmi » (NL : « Team Qosmi »).
+- N'invente JAMAIS un prix, un stock, une date de livraison, un délai, un numéro de suivi ou un code promo. Si l'info n'est pas ci-dessus ni dans la conversation, dis qu'on vérifie et qu'on revient très vite vers lui.
+- Jamais « livraison 24/48 h », jamais « dupe », « clone », « inspiré de », « testé », « notre avis », aucune allégation santé, aucun concurrent ni fournisseur nommé.
+- Ne promets pas de remboursement ni de geste commercial : dis que l'équipe regarde.
+- Si le message n'appelle pas de réponse (merci, emoji, ok), propose un court remerciement.
+Réponds UNIQUEMENT par le texte du message à envoyer, sans guillemets ni commentaire.`;
+
+function aRepondre(contenu: string): boolean {
+  const t = contenu.replace(/^\(demande à parler à quelqu'un\)\s*/, "").trim();
+  if (/^\[(reaction|sticker)\]/.test(t)) return false;
+  if (/^(Parler à quelqu'un|Iemand spreken|Talk to someone)$/i.test(t)) return false;
+  return true;
+}
+
+async function gemini(historique: string, nom: string): Promise<string> {
+  const cle = (Deno.env.get("GEMINI_API_KEY") || "").trim();
+  if (!cle) throw new Error("GEMINI_API_KEY absent");
+  const modele = (await reglage("gemini_modele")) || "gemini-2.5-flash";
+  const auj = new Date().toLocaleDateString("fr-BE", { timeZone: "Europe/Brussels", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": cle },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: CONSIGNES }] },
+      contents: [{ role: "user", parts: [{ text: `Date du jour : ${auj}.\nClient : ${nom || "inconnu"}.\n\nConversation WhatsApp (du plus ancien au plus récent) :\n${historique}\n\nRédige la réponse au dernier message du client.` }] }],
+      generationConfig: { temperature: 0.5, maxOutputTokens: 2048 },
+    }),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`Gemini ${r.status} ${JSON.stringify(j).slice(0, 200)}`);
+  const txt = (j?.candidates?.[0]?.content?.parts || []).map((x: any) => x.text || "").join("").trim();
+  if (!txt) throw new Error("Gemini : réponse vide " + JSON.stringify(j).slice(0, 200));
+  return txt.replace(/^["«]\s*|\s*["»]$/g, "");
+}
+
+async function historiqueDe(wa_id: string): Promise<string> {
+  const { data } = await db.from("qosmi_wa_journal").select("sens, contenu, cree_le").eq("wa_id", wa_id)
+    .in("sens", ["entrant", "sortant"]).order("id", { ascending: false }).limit(14);
+  return (data || []).reverse().map((l: any) => `${l.sens === "entrant" ? "CLIENT" : "QOSMI"} : ${l.contenu}`).join("\n");
+}
+
+const BOUTONS = (id: number) => ({ inline_keyboard: [[{ text: "✅ Envoyer", callback_data: `env:${id}` }, { text: "🔄 Autre", callback_data: `reg:${id}` }]] });
+const PROPOSITION = (nom: string, wa_id: string, texte: string) =>
+  `✍️ Proposition pour ${nom || "client"} (+${wa_id}) :\n\n${texte}\n\n✅ = envoyer tel quel · 🔄 = autre proposition · ou « Répondre » à ce message avec ton propre texte.`;
+
+async function proposer(wa_id: string, nom: string, contenu: string, chat: string) {
+  if (!aRepondre(contenu)) return;
+  if (!(Deno.env.get("GEMINI_API_KEY") || "").trim()) return;
+  const texte = await gemini(await historiqueDe(wa_id), nom);
+  const { data: b } = await db.from("qosmi_wa_brouillons").insert({ wa_id, question: contenu.slice(0, 2000), texte }).select("id").single();
+  const r = await tg("sendMessage", { chat_id: chat, text: PROPOSITION(nom, wa_id, texte), reply_markup: BOUTONS(b!.id) });
+  const mid = r?.result?.message_id;
+  if (mid) {
+    await db.from("qosmi_wa_brouillons").update({ tg_message_id: mid }).eq("id", b!.id);
+    await db.from("qosmi_wa_relais").insert({ tg_message_id: mid, wa_id }); // « Répondre » sur la proposition marche aussi
+  }
+}
+
+async function surBouton(q: any) {
+  const chat = String(q.message?.chat?.id || "");
+  if (chat !== (await reglage("tg_chat"))) return tg("answerCallbackQuery", { callback_query_id: q.id });
+  const [action, idTxt] = String(q.data || "").split(":");
+  const { data: b } = await db.from("qosmi_wa_brouillons").select("*").eq("id", Number(idTxt)).maybeSingle();
+  if (!b) return tg("answerCallbackQuery", { callback_query_id: q.id, text: "Proposition introuvable." });
+  const { data: client } = await db.from("qosmi_wa_clients").select("nom").eq("wa_id", b.wa_id).maybeSingle();
+  const nom = client?.nom || "";
+  const maintenant = new Date().toISOString();
+
+  if (action === "env") {
+    if (b.statut === "envoye") return tg("answerCallbackQuery", { callback_query_id: q.id, text: "Déjà envoyé." });
+    const r = await texte(b.wa_id, b.texte);
+    const ok = r?.messages?.[0]?.id;
+    if (ok) {
+      await db.from("qosmi_wa_brouillons").update({ statut: "envoye", mis_a_jour: maintenant }).eq("id", b.id);
+      await db.from("qosmi_wa_clients").update({ mode: "humain", mis_a_jour: maintenant }).eq("wa_id", b.wa_id);
+      await journal("sortant", b.wa_id, b.texte);
+      await tg("editMessageText", { chat_id: chat, message_id: q.message.message_id, text: `✓ Envoyé à ${nom || "client"} (+${b.wa_id}) :\n\n${b.texte}` });
+    }
+    return tg("answerCallbackQuery", {
+      callback_query_id: q.id, show_alert: !ok,
+      text: ok ? "✓ envoyé" : "Pas envoyé : le client a écrit il y a plus de 24 h, WhatsApp bloque les messages libres.",
+    });
+  }
+  if (action === "reg") {
+    await tg("answerCallbackQuery", { callback_query_id: q.id, text: "Nouvelle proposition…" });
+    const nouveau = await gemini(await historiqueDe(b.wa_id), nom);
+    await db.from("qosmi_wa_brouillons").update({ texte: nouveau, mis_a_jour: maintenant }).eq("id", b.id);
+    return tg("editMessageText", { chat_id: chat, message_id: q.message.message_id, text: PROPOSITION(nom, b.wa_id, nouveau), reply_markup: BOUTONS(b.id) });
+  }
+  return tg("answerCallbackQuery", { callback_query_id: q.id });
 }
 
 async function mailAmine(wa_id: string, nom: string, contenu: string) {
@@ -258,6 +371,7 @@ async function surMessageWhatsApp(m: any, contacts: any[]) {
 
 // ------------------------------------------------------------------ messages Telegram (Amine)
 async function surMessageTelegram(u: any) {
+  if (u.callback_query) { await surBouton(u.callback_query); return; }
   const m = u.message;
   if (!m?.chat) return;
   const chat = String(m.chat.id);
@@ -317,7 +431,7 @@ Deno.serve(async (req) => {
     const secret = await reglage("tg_secret");
     if (url.searchParams.get("cle") !== secret) return new Response("refusé", { status: 403 });
     const base = `https://${url.host}${url.pathname}`.replace("http://", "https://");
-    const r = await tg("setWebhook", { url: `${base}?source=telegram`, secret_token: secret, allowed_updates: ["message"] });
+    const r = await tg("setWebhook", { url: `${base}?source=telegram`, secret_token: secret, allowed_updates: ["message", "callback_query"] });
     return new Response(JSON.stringify({ ok: r?.ok, description: r?.description }), { headers: { "content-type": "application/json" } });
   }
 
