@@ -179,7 +179,7 @@ async function versAmine(wa_id: string, nom: string, contenu: string) {
 }
 
 async function mailAmine(wa_id: string, nom: string, contenu: string) {
-  const compte = (Deno.env.get("MAIL_COMPTE") || "").trim();
+  const compte = (Deno.env.get("MAIL_COMPTE") || "contact@deway.be").trim();
   const mdp = (Deno.env.get("MAIL_MOT_DE_PASSE") || "").replace(/\s+/g, "");
   if (!compte || !mdp) return;
   try {
