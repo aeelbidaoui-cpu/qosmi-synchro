@@ -176,7 +176,16 @@ def main():
     for jour, cible, p in prochains(etat, insta, lot, tz, maintenant, int(CFG.get("jours_avance", 2)) + 1):
         if cible > maintenant + dt.timedelta(days=int(CFG.get("jours_avance", 2)) + 1):
             break
-        r = sp.zernio("POST", "/posts", cle, corps_post(p, sp.urls_publiques(p), compte, prof, cible, maintenant))
+        corps = corps_post(p, sp.urls_publiques(p), compte, prof, cible, maintenant)
+        try:
+            r = sp.zernio("POST", "/posts", cle, corps)
+        except RuntimeError as ex:
+            if " 409 " not in str(ex):
+                print("TikTok %s : ÉCHEC %s" % (jour, ex), flush=True)
+                continue
+            # 30/11/2026 : Zernio refuse un contenu identique dans les 24 h (ex. : le brouillon de test) → légende à peine différente
+            corps["tiktokSettings"]["description"] += " #parfumtiktok"
+            r = sp.zernio("POST", "/posts", cle, corps)
         post = r.get("post", r) if isinstance(r, dict) else {}
         etat[jour] = {"source": p["id"], "zernio": post.get("_id") or post.get("id"),
                       "programme": cible.isoformat(timespec="seconds"), "statut": post.get("status")}
