@@ -222,18 +222,30 @@ async function trouverModele(cle: string): Promise<string> {
   const ok = (j.models || [])
     .filter((m: any) => (m.supportedGenerationMethods || []).includes("generateContent"))
     .map((m: any) => String(m.name).replace(/^models\//, ""))
-    .filter((n: string) => /^gemini-\d+(\.\d+)?-flash$/.test(n));
+    .filter((n: string) => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n));
   const num = (n: string) => parseFloat(n.split("-")[1]);
   ok.sort((a: string, b: string) => num(b) - num(a));
   if (!ok.length) throw new Error("Gemini : aucun modèle flash disponible pour cette clé");
-  await ecrireReglage("gemini_modele", ok[0]);
+  await ecrireReglage("gemini_modeles", ok.join(","));
   return ok[0];
 }
 
-async function gemini(historique: string, nom: string, essai = 0): Promise<string> {
+// 30/11/2026 : les modèles gratuits sont souvent « surchargés » (503) → on essaie le modèle réglé, puis les autres
+async function gemini(historique: string, nom: string): Promise<string> {
   const cle = (Deno.env.get("GEMINI_API_KEY") || "").trim();
   if (!cle) throw new Error("GEMINI_API_KEY absent");
-  const modele = (await reglage("gemini_modele")) || (await trouverModele(cle));
+  if (!(await reglage("gemini_modeles"))) await trouverModele(cle);
+  const liste = [await reglage("gemini_modele"), ...String(await reglage("gemini_modeles")).split(",")]
+    .filter((m, i, a) => m && a.indexOf(m) === i) as string[];
+  let derniere = "";
+  for (const modele of liste.slice(0, 5)) {
+    try { return await geminiModele(cle, modele, historique, nom); }
+    catch (e) { derniere = String(e); if (!/ (404|400|429|500|503) /.test(derniere)) throw e; }
+  }
+  throw new Error(derniere || "Gemini : aucun modèle");
+}
+
+async function geminiModele(cle: string, modele: string, historique: string, nom: string): Promise<string> {
   const auj = new Date().toLocaleDateString("fr-BE", { timeZone: "Europe/Brussels", weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
     method: "POST",
@@ -245,10 +257,6 @@ async function gemini(historique: string, nom: string, essai = 0): Promise<strin
     }),
   });
   const j = await r.json();
-  if ((r.status === 404 || r.status === 400) && essai === 0 && /model/i.test(JSON.stringify(j))) {
-    await trouverModele(cle); // modèle retiré : on prend le plus récent disponible et on réessaie une fois
-    return gemini(historique, nom, 1);
-  }
   if (!r.ok) throw new Error(`Gemini ${modele} ${r.status} ${JSON.stringify(j).slice(0, 200)}`);
   const txt = (j?.candidates?.[0]?.content?.parts || []).map((x: any) => x.text || "").join("").trim();
   if (!txt) throw new Error("Gemini : réponse vide " + JSON.stringify(j).slice(0, 200));
