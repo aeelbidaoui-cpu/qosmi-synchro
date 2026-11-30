@@ -5,7 +5,7 @@
 //   Amine répond en « répondant » au message Telegram, et sa réponse repart vers le client sur WhatsApp.
 // Secrets (tableau de bord Supabase > Edge Functions > Secrets) : WA_TOKEN, META_APP_SECRET, TELEGRAM_TOKEN.
 // 30/11/2026 (Amine : « je veux recevoir un mail aussi sur contact@qosmi.be quand quelqu'un envoie un message ») :
-// chaque message transmis sur Telegram part aussi par e-mail à MAIL_A (contact@qosmi.be), envoyé par Gmail (SMTP 465)
+// chaque message reçu par le bot WhatsApp part aussi par e-mail à MAIL_A (contact@qosmi.be), envoyé par Gmail (SMTP 465)
 // avec le compte MAIL_COMPTE et son mot de passe d'application MAIL_MOT_DE_PASSE (secret saisi par Amine). Sans ce secret : pas d'e-mail.
 // Réglages non secrets (table qosmi_wa_reglages) : verify_token, tg_secret, code_appairage, tg_chat, wa_phone_id.
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -176,7 +176,6 @@ async function versAmine(wa_id: string, nom: string, contenu: string) {
   const mid = r?.result?.message_id;
   if (mid) await db.from("qosmi_wa_relais").insert({ tg_message_id: mid, wa_id });
   await journal("relais", wa_id, contenu);
-  await mailAmine(wa_id, nom, contenu);
 }
 
 async function mailAmine(wa_id: string, nom: string, contenu: string) {
@@ -192,7 +191,7 @@ async function mailAmine(wa_id: string, nom: string, contenu: string) {
       to: (Deno.env.get("MAIL_A") || "contact@qosmi.be").trim(),
       subject: `WhatsApp Qosmi · ${nom || "client"} (+${wa_id})`,
       text: `Nouveau message WhatsApp de ${nom || "client"} (+${wa_id}) :\n\n${contenu}\n\n` +
-        `Pour répondre : ouvre Telegram, conversation « QOSMI bot », et utilise « Répondre » sur ce message.\n` +
+        `Si le bot ne sait pas répondre, ce message est aussi sur Telegram (conversation « QOSMI bot ») : utilise « Répondre » dessus pour répondre au client.\n` +
         `(WhatsApp n'accepte une réponse libre que dans les 24 h qui suivent le dernier message du client.)`,
     });
   } catch (e) {
@@ -222,6 +221,7 @@ async function surMessageWhatsApp(m: any, contacts: any[]) {
     dernier_message_client: maintenant, mis_a_jour: client?.mis_a_jour || maintenant,
   });
   await journal("entrant", wa_id, contenu);
+  await mailAmine(wa_id, nom, contenu); // 30/11/2026 (Amine) : un e-mail pour CHAQUE message reçu par le bot
   await wa({ status: "read", message_id: m.id });
 
   const t = contenu.trim().toLowerCase();
