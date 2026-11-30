@@ -26,9 +26,7 @@
   {%- if qk_choix < 0 -%}{%- assign qk_choix = qk_premier -%}{%- endif -%}
 {%- endif -%}
 {%- if qk_n > 0 -%}
-{%- comment -%} 30/11/2026 (Amine : « trop vide, rajoute un fond, un design ») : décor ruban de papier + paillettes, teinté par la couleur du flacon (CSS) {%- endcomment -%}
-<div class="qk-hero qk-hero--uni qk-carrousel__slide qk-dujour qk-decor" id="qk-dujour-{{ uid }}" data-qk-total="{{ qk_total }}"
-     style="--qk-decor-d: url('{{ 'qosmi-decor-dj-desk.jpg' | file_url }}&width=1800'); --qk-decor-m: url('{{ 'qosmi-decor-dj-mob.jpg' | file_url }}&width=900');"
+<div class="qk-hero qk-hero--uni qk-carrousel__slide qk-dujour" id="qk-dujour-{{ uid }}" data-qk-total="{{ qk_total }}"
      role="group" aria-roledescription="{% if qk_nl %}dia{% elsif qk_en %}slide{% else %}diapositive{% endif %}" aria-label="{% if qk_nl %}Parfum van de dag{% elsif qk_en %}{{ titre }}{% else %}{{ titre }}{% endif %}">
   <div class="qk-largeur qk-dujour__cadre">
     {%- for p in produits -%}
