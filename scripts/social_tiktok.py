@@ -108,7 +108,7 @@ def corps_post(p, urls, compte, prof, cible, maintenant, brouillon=False):
     reglages = {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "media_type": "photo",
                 "photo_cover_index": 0, "description": legende(p), "auto_add_music": True,
                 "content_preview_confirmed": True, "express_consent_given": True,
-                "commercialContentType": "brand_organic"}
+                "commercialContentType": "brand_organic", "isBrandOrganicPost": True}
     if brouillon:
         reglages["draft"] = True
     corps = {"content": titre(p), "platforms": [{"platform": "tiktok", "accountId": compte}],
