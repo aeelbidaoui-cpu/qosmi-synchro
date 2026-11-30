@@ -299,5 +299,34 @@
   "zernio": "meta-15",
   "programme": "2026-12-01T18:00:00+01:00",
   "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-01-18h00.jpg"
+ },
+ "2026-12-02 11:00": {
+  "sorte": "duel",
+  "langue": "fr",
+  "titre": "Assala Prime Ameer — Eau de Parfum mixte / Arabiyat Sugar Mango Affogato — Eau de Parfum mixte",
+  "parfums": [
+   "assala-prime-ameer-eau-de-parfum-mixte",
+   "arabiyat-sugar-mango-affogato-eau-de-parfum-mixte"
+  ],
+  "date": "2026-12-02",
+  "creneau": "11:00",
+  "zernio": "meta-18",
+  "programme": "2026-12-02T11:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-02-11h00.jpg"
+ },
+ "2026-12-02 18:00": {
+  "sorte": "famille",
+  "langue": "fr",
+  "titre": "musc",
+  "parfums": [
+   "acqua-di-parma-signatures-of-the-sun-magnolia-infinita-eau-de-parfum-pour-femme",
+   "calvin-klein-ck-in2u-men-eau-de-toilette-pour-homme",
+   "lattafa-habik-eau-de-parfum-pour-femme"
+  ],
+  "date": "2026-12-02",
+  "creneau": "18:00",
+  "zernio": "meta-19",
+  "programme": "2026-12-02T18:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-02-18h00.jpg"
  }
 }

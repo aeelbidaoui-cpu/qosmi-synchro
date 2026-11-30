@@ -403,5 +403,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-21-conseil-tester-1.jpg"
   ]
+ },
+ "23-mat-santal": {
+  "meta": 16,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-02T12:30:00+01:00",
+  "date": "2026-12-02",
+  "creneau": "12:30",
+  "n": 23,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-23-mat-santal-1.jpg"
+  ]
+ },
+ "29-mat-bergamote": {
+  "meta": 17,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-02T18:30:00+01:00",
+  "date": "2026-12-02",
+  "creneau": "18:30",
+  "n": 29,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-29-mat-bergamote-1.jpg"
+  ]
  }
 }
