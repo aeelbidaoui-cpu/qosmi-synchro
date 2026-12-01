@@ -26,6 +26,7 @@ import site_soleluna as sl  # noqa: E402
 PRODUITS = os.path.join(sl.BASE, "site_produits.json")
 BILAN_BONS_PLANS = None
 BILAN_SUR_COMMANDE = None
+BILAN_G4 = None
 V1 = os.path.join(sl.BASE, "site_catalogue_soleluna_v1.csv")  # fiches « un format = une fiche » du 03/11
 COLONNES = sl.COLONNES + ["groupe", "format_fr", "format_nl", "teinte"]
 
@@ -278,7 +279,10 @@ def ajouter_bons_plans(produits, r):
     t = liste_trista() if rb["actif"] else {}
     if t is None:
         return None
-    bilan = {"bons_plans": 0, "fiches": 0, "trop_proches": 0, "sans_stock": 0, "gains": []}
+    # 01/12/2026 : 4e grossiste en concurrence avec le 2e, format par format (le moins cher en stock l'emporte)
+    rg = reglages_g4()
+    t4 = (liste_trista(G4) or {}) if (G4_ACTIF and rg["actif"] and os.path.exists(G4)) else {}
+    bilan = {"bons_plans": 0, "fiches": 0, "trop_proches": 0, "sans_stock": 0, "gains": [], "g4": 0}
     for p in produits:
         if p["teintes"]:
             continue
@@ -288,13 +292,18 @@ def ajouter_bons_plans(produits, r):
                 nouvelles.append(v)
                 continue
             nouvelles.append(v)
-            x = t.get((v.get("ean") or "").lstrip("0"))
-            if not x:
+            e0 = (v.get("ean") or "").lstrip("0")
+            cands = []
+            if t.get(e0) and t[e0][1] >= rb["stock_min"]:
+                cands.append((t[e0][0] * (1 + rb["majoration_pct"]), t[e0][1], PREFIXE_BON_PLAN))
+            if t4.get(e0) and t4[e0][1] >= rb["stock_min"]:
+                cands.append((t4[e0][0] * (1 + rg["majoration_pct"]), t4[e0][1], PREFIXE_G4_BON_PLAN))
+            if not cands:
+                if t.get(e0) or t4.get(e0):
+                    bilan["sans_stock"] += 1
                 continue
-            achat, stock = x
-            if stock < rb["stock_min"]:
-                bilan["sans_stock"] += 1
-                continue
+            achat_maj, stock, prefixe = min(cands)
+            achat = achat_maj  # majoration déjà comprise
             # Règle d'Amine du 14/11/2026 : (prix + 2 %) + 3 € d'envoi + 10 € de bénéfice (plus d'argent bloqué), + 21 % TVA,
             # arrondi au ,90 supérieur. Pas d'alignement sur le concurrent pour cette option.
             # Règle d'Amine du 14/11/2026 : (prix + 2 %) + 3 € d'envoi + frais Shopify Payments + 10 € de bénéfice, + 21 % TVA,
@@ -303,7 +312,7 @@ def ajouter_bons_plans(produits, r):
             # 20/11/2026 (Amine) : + emballage (0,60 €) + part d'envoi client Mondial Relay (1,75 €), pour garder 5 € net
             port = rb["envoi_eur"] + r.get("emballage_eur", 0) + r.get("envoi_client_eur", 0)
             k = 1 / (1 + r["tva"]) - r.get("paiement_pct", 0)
-            base = achat * (1 + rb["majoration_pct"]) + port + r.get("paiement_fixe", 0)
+            base = achat + port + r.get("paiement_fixe", 0)
             normal = float(v["prix"])
             prix = sl.arrondi_90_haut((base + rb["benefice_eur"]) / k)
             if prix > normal - rb["gain_min_eur"] + 1e-6:
@@ -316,12 +325,13 @@ def ajouter_bons_plans(produits, r):
                     continue
                 bilan["normal_epuise"] = bilan.get("normal_epuise", 0) + (int(sl.nombre(v.get("stock") or 0)) <= 0)
                 bilan["benefice_reduit"] = bilan.get("benefice_reduit", 0) + 1
-            b = dict(v, sku=PREFIXE_BON_PLAN + v["ean"].lstrip("0"), format_fr=v["format_fr"] + BON_PLAN_FR,
+            b = dict(v, sku=prefixe + v["ean"].lstrip("0"), format_fr=v["format_fr"] + BON_PLAN_FR,
                      format_nl=v["format_nl"] + BON_PLAN_NL, prix="%.2f" % prix, stock=str(stock),
-                     cout_ht="%.2f" % (achat * (1 + rb["majoration_pct"]) + port), bon_plan=True,
-                     _net="%.2f" % (prix * k - base), _achat=str(achat))
+                     cout_ht="%.2f" % (achat + port), bon_plan=True,
+                     _net="%.2f" % (prix * k - base), _achat="%.2f" % achat)
             nouvelles.append(b)
             bilan["bons_plans"] += 1
+            bilan["g4"] += prefixe == PREFIXE_G4_BON_PLAN
             bilan["gains"].append((float(v["prix"]) - prix, p["titre_fr"], v["format_fr"], float(v["prix"]), prix))
         if len(nouvelles) > len(p["variantes"]):
             p["variantes"] = nouvelles
@@ -423,15 +433,105 @@ def marque_trista(nom, marques):
     return None, None
 
 
-def lignes_trista_seules(eans_soleluna):
-    """Lignes « façon SoleLuna » pour les parfums du 2e grossiste absents de SoleLuna (marques de la sélection)."""
-    if not os.path.exists(TRISTA):
+# ------------------------------------------------------------------ 4e grossiste (01/12/2026, accord d'Amine)
+# Flux CSV du compte (secret G4_URL côté serveur, voir site_synchro.liste_g4), converti au format de la liste « bons plans »
+# (ean;product;stock;incoming;eta_date;price) dans base/g4_liste.csv. Mêmes règles que les bons plans (prix, libellés,
+# délai plus long, sélection de marques), références propres pour savoir chez qui commander. Pas sur bol (stock au dépôt
+# seulement). Tant que config/site.json → g4.en_ligne est faux, il n'est utilisé qu'en essai.
+G4 = os.path.join(sl.BASE, "g4_liste.csv")
+PREFIXE_G4_BON_PLAN, PREFIXE_G4_SUR_COMMANDE, PREFIXE_G4_FUSION = "QS-E", "QS-F", "QS-G"
+PREFIXES_G4 = (PREFIXE_G4_BON_PLAN, PREFIXE_G4_SUR_COMMANDE, PREFIXE_G4_FUSION)
+G4_ACTIF = False  # mis à True par site_synchro (essai, ou g4.en_ligne)
+G4_CATEGORIES = {"SELECTIVO", "PERFUMERIA CONSUMO"}  # coffrets : plus tard (photo par EAN obligatoire)
+G4_EXCLUS_MARQUES = {"saphir"}  # parfums « équivalents » : jamais (règle Qosmi)
+G4_ALIAS = {"bulgari": "Bvlgari", "e armani": "Giorgio Armani", "g armani": "Giorgio Armani", "c h": "Carolina Herrera",
+            "ch": "Carolina Herrera", "a d": "Adolfo Dominguez", "j p gaultier": "Jean Paul Gaultier", "jp gaultier": "Jean Paul Gaultier",
+            "victoria s secret": "Victoria's Secret", "juicy": "Juicy Couture", "tous": "Tous"}
+G4_MOTS_VIDES = {"spray", "vapo", "vaporizador", "recargable", "refillable", "rechargeable"}
+
+
+def reglages_g4():
+    d = (json.load(open(sl.SITE, encoding="utf-8")) if os.path.exists(sl.SITE) else {}).get("g4") or {}
+    return {"actif": bool(d.get("actif", True)), "en_ligne": bool(d.get("en_ligne", False)),
+            "majoration_pct": float(d.get("majoration_pct", 0.0))}
+
+
+def convertir_g4(octets, marques, noms_wf=None):
+    """Flux du 4e grossiste → lignes au format « bons plans ». Seuls les parfums (pas les soins, coffrets, déodorants)
+    des marques de la sélection ; le nom vient de la liste Wholesale-Fragrances quand l'EAN y est (plus propre),
+    sinon de la description du grossiste remise en forme."""
+    noms_wf = noms_wf or {}
+    texte = octets.decode("utf-8-sig", "replace")
+    lignes = list(csv.DictReader(texte.splitlines(), delimiter=";"))
+    norm = {_norm(m): m for m in marques}
+    sortie, vus = [], set()
+    for l in lignes:
+        ean = re.sub(r"\D", "", l.get("Código EAN") or "")
+        if len(ean) < 8 or (l.get("Categoría") or "").strip() not in G4_CATEGORIES:
+            continue
+        marque_brute = _norm(l.get("Marca") or "").replace(".", " ").strip()
+        marque_brute = re.sub(r"\s+", " ", marque_brute)
+        if marque_brute in G4_EXCLUS_MARQUES:
+            continue
+        marque = norm.get(marque_brute) or ALIAS_MARQUES.get(marque_brute) or G4_ALIAS.get(marque_brute)
+        if marque not in marques:
+            continue
+        desc = re.sub(r"\s+", " ", (l.get("Descripción") or "")).strip()
+        if EXCLUS_TRISTA.search(re.sub(r"\btester\b", " ", desc, flags=re.I)) or re.search(r"\b(a-s|after ?shave|estuche)\b", desc, re.I):
+            continue
+        vm = re.search(r"(\d+(?:[.,]\d+)?)\s*ml\b", desc, re.I)
+        tm = re.search(r"\b(EXTRAIT(?: DE PARFUM)?|EDP|EDT|EDC|EAU DE PARFUM|EAU DE TOILETTE|EAU DE COLOGNE|PARFUM)\b", desc, re.I)
+        if not vm or not tm or tm.start() > vm.start():
+            continue
+        avant = desc[:tm.start()]
+        testeur = bool(re.search(r"\btester\b", desc, re.I))
+        mots = [m for m in avant.split() if m.lower() not in G4_MOTS_VIDES and m.lower() != "tester"]
+        mb = _norm(marque).replace("&", " & ").split()
+        mb_brut = marque_brute.split()
+        while mots and (re.fullmatch(r"(?:[A-Za-z]\.)+[A-Za-z]?\.?", mots[0]) or _norm(mots[0]) in mb or _norm(mots[0]) in mb_brut
+                        or _norm(mots[0]) in ("ck", "ysl", "d&g", "jpg", "&")):
+            mots = mots[1:]
+        g = noms_wf.get(ean.lstrip("0"))
+        while mots and mots[-1].lower() in ("le", "la", "l'", "eau", "de"):  # « LE PARFUM », « EAU DE PARFUM » coupés
+            mots = mots[:-1]
+        if g and g[0]:
+            titre = g[0]
+        else:
+            titre = " ".join(w if any(c.isdigit() for c in w) else w.capitalize() for w in mots)
+            titre = re.sub(r"\bPor\b", "Pour", titre)
+            titre = re.sub(r"\s+(?:For\s+)?(?:Men|Man|Woman|Women|Mujer|Hombre)$", "", titre) or titre  # le genre est à part
+        if not titre:
+            continue
+        bas = desc.lower()
+        if re.search(r"\b(woman|women|femme|her|mujer|donna|pour elle)\b", bas):
+            sexe = "L"
+        elif re.search(r"\b(men|man|homme|him|hombre|uomo|pour lui)\b", bas):
+            sexe = "M"
+        elif g and g[1] in ("W", "M", "U"):
+            sexe = {"W": "L", "M": "M", "U": "U"}[g[1]]
+        else:
+            sexe = {"PERFUMES MUJER": "L", "MUJER": "L", "PERFUMES HOMBRE": "M", "HOMBRE": "M"}.get((l.get("Subcategoría") or "").strip(), "U")
+        typ = tm.group(1).upper().replace("EAU DE PARFUM", "EDP").replace("EAU DE TOILETTE", "EDT").replace("EAU DE COLOGNE", "EDC")
+        vol = vm.group(1).replace(",", ".")
+        produit_ = "%s %s (%s) %s %sml%s" % (marque, titre, sexe, typ, vol, " Tester" if testeur else "")
+        prix, stock = sl.nombre(l.get("Precio")), int(sl.nombre(l.get("Stock")))
+        if prix <= 0 or ean in vus:
+            continue
+        vus.add(ean)
+        sortie.append({"ean": ean, "product": produit_, "stock": str(max(0, stock)), "incoming": "", "eta_date": "", "price": "%.2f" % prix})
+    return sortie
+
+
+def lignes_trista_seules(eans_soleluna, chemin=TRISTA, prefixe_id="T"):
+    """Lignes « façon SoleLuna » pour les parfums du 2e grossiste absents de SoleLuna (marques de la sélection).
+    01/12/2026 : sert aussi au 4e grossiste (chemin=G4, même format de liste)."""
+    if not os.path.exists(chemin):
         return None
     sel = os.path.join(os.path.dirname(sl.SITE), "selection.json")
     marques = json.load(open(sel, encoding="utf-8"))["marques"] if os.path.exists(sel) else []
-    with open(TRISTA, encoding="utf-8-sig", newline="") as f:
+    with open(chemin, encoding="utf-8-sig", newline="") as f:
         brut = list(csv.DictReader(f, delimiter=";"))
-    if len(brut) < 200:
+    if len(brut) < (200 if chemin == TRISTA else 20):
         return None
     lignes = []
     for l in brut:
@@ -463,7 +563,7 @@ def lignes_trista_seules(eans_soleluna):
             continue
         if not titre:
             continue
-        lignes.append({"ID": "T" + ean, "BRAND": marque, "TITLE": nom_propre(titre), "TYPE": type_sl,
+        lignes.append({"ID": prefixe_id + ean, "BRAND": marque, "TITLE": nom_propre(titre), "TYPE": type_sl,
                        "SEX": {"U": "UNI", "M": "M", "L": "W", "W": "W"}[sexe], "VOLUME": "%s ml" % vol.rstrip("0").rstrip(".") if "." in vol else "%s ml" % vol,
                        "SET": "", "STOCK": l.get("stock") or "0", "PRICE": l.get("price"), "EAN": ean,
                        "TESTER": "1" if testeur else "0", "DAMAGED": "", "SHADE": ""})
@@ -510,13 +610,16 @@ def cle_fiche(p):
     return (_cle_titre(t), typ)
 
 
-def ajouter_sur_commande(produits, lignes_sl, r, photos):
-    """Crée (ou complète) les fiches des parfums du 2e grossiste absents de SoleLuna. Renvoie un bilan ou None."""
+def ajouter_sur_commande(produits, lignes_sl, r, photos, chemin=TRISTA, prefixes=None, majoration=None, exclure=()):
+    """Crée (ou complète) les fiches des parfums du 2e grossiste absents de SoleLuna. Renvoie un bilan ou None.
+    01/12/2026 : aussi pour le 4e grossiste (chemin=G4, ses références, EAN déjà chez SoleLuna ou au 2e grossiste exclus)."""
     rb = reglages_bons_plans()
     if not rb["actif"]:
         return {"fiches": 0, "formats": 0, "completees": 0}
-    eans = {re.sub(r"\D", "", l.get("EAN") or "").lstrip("0") for l in lignes_sl}
-    lignes = lignes_trista_seules(eans)
+    p_sc, p_fusion = prefixes or (PREFIXE_SUR_COMMANDE, PREFIXE_SUR_COMMANDE_FUSION)
+    maj = rb["majoration_pct"] if majoration is None else majoration
+    eans = {re.sub(r"\D", "", l.get("EAN") or "").lstrip("0") for l in lignes_sl} | set(exclure)
+    lignes = lignes_trista_seules(eans, chemin, "T" if chemin == TRISTA else "G")
     if lignes is None:
         return None
     groupes = defaultdict(list)
@@ -535,12 +638,12 @@ def ajouter_sur_commande(produits, lignes_sl, r, photos):
         for v in p["variantes"]:
             achat, stock = sl.nombre(v["_achat"]), max(0, int(sl.nombre(v["stock"])))
             frais = rb["envoi_eur"] + r.get("emballage_eur", 0) + r.get("envoi_client_eur", 0)  # 20/11/2026 : + emballage + envoi client
-            base = achat * (1 + rb["majoration_pct"]) + frais + r.get("paiement_fixe", 0)
+            base = achat * (1 + maj) + frais + r.get("paiement_fixe", 0)
             prix = sl.arrondi_90_haut((base + rb["benefice_eur"]) / k)
             # 14/11/2026 (Amine) : sur ses propres fiches, format normal (« 100 ml ») et la fiche dit « Bon plan » (étiquette
             # sur-commande → note du thème) ; ajouté à une fiche SoleLuna, le format porte « · Bon plan » (voir plus bas)
-            v.update(sku=PREFIXE_SUR_COMMANDE + v["ean"].lstrip("0"), prix="%.2f" % prix, stock=str(stock),
-                     cout_ht="%.2f" % (achat * (1 + rb["majoration_pct"]) + frais), bon_plan=True,
+            v.update(sku=p_sc + v["ean"].lstrip("0"), prix="%.2f" % prix, stock=str(stock),
+                     cout_ht="%.2f" % (achat * (1 + maj) + frais), bon_plan=True,
                      sur_commande=True, _net="%.2f" % (prix * k - base))
         existante = par_handle.get(p["handle"])
         fusion = False
@@ -560,7 +663,7 @@ def ajouter_sur_commande(produits, lignes_sl, r, photos):
                 ref = normaux.get(v["format_fr"][:-len(" – testeur")])
                 return not ref or float(v["prix"]) < ref
             ajout = [dict(v, format_fr=v["format_fr"] + BON_PLAN_FR, format_nl=v["format_nl"] + BON_PLAN_NL,
-                          sku=(PREFIXE_SUR_COMMANDE_FUSION if fusion else PREFIXE_SUR_COMMANDE) + v["ean"].lstrip("0"))
+                          sku=(p_fusion if fusion else p_sc) + v["ean"].lstrip("0"))
                      for v in p["variantes"] if v["format_fr"].split(" · ")[0] not in formats and utile(v)]
             if ajout:
                 existante["variantes"] += ajout
@@ -792,6 +895,12 @@ def preparer(exemples=True):
     produits = [produit(g, r, photos) for g in groupes.values()]
     global BILAN_SUR_COMMANDE
     BILAN_SUR_COMMANDE = ajouter_sur_commande(produits, lignes, r, photos)
+    global BILAN_G4
+    BILAN_G4 = None
+    if G4_ACTIF and reglages_g4()["actif"] and os.path.exists(G4):  # 01/12/2026 : 4e grossiste, après le 2e
+        t2 = liste_trista() or {}
+        BILAN_G4 = ajouter_sur_commande(produits, lignes, r, photos, chemin=G4, prefixes=(PREFIXE_G4_SUR_COMMANDE, PREFIXE_G4_FUSION),
+                                        majoration=reglages_g4()["majoration_pct"], exclure={e for e, (a, st) in t2.items() if st > 0})
     n_off = photos_officielles(produits)
     global BILAN_BONS_PLANS
     BILAN_BONS_PLANS = ajouter_bons_plans(produits, r)

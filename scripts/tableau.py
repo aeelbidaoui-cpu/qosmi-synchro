@@ -53,6 +53,8 @@ def fournisseur(sku):
         return "Stock propre"
     if s.startswith(("QS-B", "QS-C", "QS-D")):
         return "Trista"
+    if s.startswith(("QS-E", "QS-F", "QS-G")):  # 01/12/2026
+        return "4e grossiste"
     if s.startswith("QS-"):
         return "SoleLuna"
     return "?"

@@ -53,5 +53,11 @@
   "delai_livraison_lointain_nl": "9 tot 11 werkdagen",
   "delai_livraison_en": "6 to 7 working days",
   "delai_livraison_etranger_en": "8 to 9 working days",
-  "delai_livraison_lointain_en": "9 to 11 working days"
+  "delai_livraison_lointain_en": "9 to 11 working days",
+  "g4": {
+    "actif": true,
+    "en_ligne": false,
+    "majoration_pct": 0.0,
+    "_note": "01/12/2026 : 4e grossiste (flux CSV, secret G4_URL). en_ligne=false : calculé seulement en essai (feu vert d'Amine attendu). Parfums des marques de la sélection, options « Bon plan » quand il est moins cher que le 2e grossiste, fiches « sur commande » pour les formats absents de nos autres grossistes. Pas sur bol. Coffrets : plus tard (photo par EAN)."
+  }
 }

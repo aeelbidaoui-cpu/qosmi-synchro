@@ -20,7 +20,7 @@ Journal : rapports/site_synchro.log (une ligne par passage) et rapports/site_syn
   python3 scripts/site_synchro.py --essai      → calcule et affiche les changements, n'envoie RIEN
   python3 scripts/site_synchro.py --retirer-depot → archive sur Shopify les fiches du stock du dépôt (une fois)
 """
-import collections, fcntl, json, os, re, subprocess, sys, time, urllib.request, uuid
+import collections, csv, fcntl, glob, json, os, re, subprocess, sys, time, urllib.request, uuid
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -183,6 +183,41 @@ def listes_serveur():
                         f.write(wf)
             except Exception as e:  # sans photos à jour, les nouveaux produits arrivent sans photo : pas bloquant
                 ligne_journal("  liste photos non lue (%s)" % str(e)[:120])
+    liste_g4()
+
+
+def liste_g4():
+    """01/12/2026 : flux du 4e grossiste (secret G4_URL, lien propre au compte), converti au format de la liste
+    « bons plans » dans base/g4_liste.csv (parfums des marques de la sélection). Absent ou illisible : pas de fichier,
+    et ses options déjà sur le site restent telles quelles. Le journal ne montre que des nombres."""
+    url = os.environ.get("G4_URL", "").strip()
+    if os.path.exists(sv.G4):
+        os.remove(sv.G4)
+    if not url:
+        return
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=180) as r:
+            donnees = r.read()
+        if donnees.count(b"\n") < 500 or "EAN" not in donnees[:400].decode("utf-8-sig", "replace"):
+            raise RuntimeError("liste inattendue ou trop courte")
+        noms_wf = {}
+        for chemin in sorted(glob.glob(os.path.join(sl.RACINE, "stocklists", "WHOLESALEFRAGRANCES", "*.csv")))[-1:]:
+            with open(chemin, encoding="utf-8", errors="replace") as f:
+                for l in csv.DictReader(f, delimiter=";"):
+                    for k in ("EAN", "EAN2"):
+                        e = re.sub(r"\D", "", l.get(k) or "").lstrip("0")
+                        if e and (l.get("LINE") or "").strip():
+                            noms_wf.setdefault(e, ((l.get("LINE") or "").strip(), (l.get("SEX") or "").strip().upper()))
+        marques = json.load(open(os.path.join(os.path.dirname(sl.SITE), "selection.json"), encoding="utf-8"))["marques"]
+        lignes = sv.convertir_g4(donnees, marques, noms_wf)
+        os.makedirs(sl.BASE, exist_ok=True)
+        with open(sv.G4, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["ean", "product", "stock", "incoming", "eta_date", "price"], delimiter=";")
+            w.writeheader()
+            w.writerows(lignes)
+        ligne_journal("  4e grossiste : %d formats de parfum retenus (marques de la sélection)" % len(lignes))
+    except Exception as e:
+        ligne_journal("  liste du 4e grossiste non lue (%s) : options laissées telles quelles" % str(e)[:120])
 
 
 def liste_bons_plans():
@@ -390,6 +425,7 @@ def synchro(essai=False):
         if r.returncode != 0:
             ligne_journal("ÉCHEC liste SoleLuna — rien n'est modifié sur le site : %s" % (r.stdout + r.stderr).strip()[-300:])
             return 1
+    sv.G4_ACTIF = bool((essai or sv.reglages_g4()["en_ligne"]) and os.path.exists(sv.G4))  # 01/12/2026 : essai d'abord
     produits = sv.preparer(exemples=False)
     if not essai and not sv.reglages_bons_plans()["en_ligne"] and sv.BILAN_BONS_PLANS is not None:
         # 14/11/2026 : options « Bon plan » calculées en essai seulement, tant qu'Amine n'a pas donné son feu vert
@@ -536,6 +572,8 @@ def synchro(essai=False):
                 stocks.append((a["inventoryItem"]["id"], int(v["stock"])))
     if not bp_lu:  # liste « bons plans » non lue : on ne touche pas aux options déjà en ligne
         vus |= {sku for sku in vs_qs if sku.startswith((sv.PREFIXE_BON_PLAN, sv.PREFIXE_SUR_COMMANDE, sv.PREFIXE_SUR_COMMANDE_FUSION))}
+    if not sv.G4_ACTIF:  # 01/12/2026 : 4e grossiste non lu (ou pas encore en ligne) : ses options restent telles quelles
+        vus |= {sku for sku in vs_qs if sku.startswith(sv.PREFIXES_G4)}
     if bp_lu:  # 15/11/2026 : fiche du 2e grossiste devenue un doublon (même parfum regroupé ailleurs) : masquée, pas supprimée
         for pid, ex in boutique.items():
             if ("sur-commande" in (ex.get("tags") or []) and ex["status"] == "ACTIVE" and GARDER not in (ex.get("tags") or [])
@@ -585,6 +623,10 @@ def synchro(essai=False):
         if sv.BILAN_SUR_COMMANDE:
             resume += " · sur commande : %d fiches propres, %d fiches complétées, %d formats" % (
                 sv.BILAN_SUR_COMMANDE["fiches"], sv.BILAN_SUR_COMMANDE["completees"], sv.BILAN_SUR_COMMANDE["formats"])
+        if sv.G4_ACTIF:
+            g4 = sv.BILAN_G4 or {}
+            resume += " · 4e grossiste : %d options bon plan, %d fiches propres, %d fiches complétées, %d formats" % (
+                sv.BILAN_BONS_PLANS.get("g4", 0), g4.get("fiches", 0), g4.get("completees", 0), g4.get("formats", 0))
     else:
         resume += " · bons plans : liste non lue, options laissées telles quelles"
     if essai:
