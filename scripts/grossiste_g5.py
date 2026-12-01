@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Catalogue parfums de Kauffritz (grossiste B2B, Berlin), relevé sur leur site public (01/12/2026).
-Amine (01/12) : Kauffritz l'autorise à reprendre les infos de leur site (photos, ingrédients…) pour compléter nos fiches,
+"""Catalogue parfums du 5e grossiste (G5), relevé sur son site public (01/12/2026). Adresse du site : secret G5_SITE.
+Amine (01/12) : le grossiste autorise à reprendre les infos de leur site (photos, ingrédients…) pour compléter nos fiches,
 si la qualité est bonne. Photos du site : 1122 px (« large2x »), au-dessus du seuil de 600 px.
 
 Chaque fiche produit contient la liste de ses formats (JSON dans la page) : EAN, contenance, quantité disponible, prix.
 Sorties :
-  rapports/theme/photos_kauffritz.json  {"par_ean": {EAN: photo 1122 px}}  → à recopier dans config/ (source de photos)
+  rapports/theme/photos_g5.json  {"par_ean": {EAN: photo 1122 px}}  → à recopier dans config/ (source de photos)
   lignes CLE / DATA…                    catalogue complet CHIFFRÉ (prix et stocks d'un fournisseur : jamais en clair)
 Lecture seule, 4 pages à la fois, pour ne pas charger leur site."""
 import base64, concurrent.futures as cf, gzip, html, json, os, re, subprocess, sys, tempfile, threading, time, urllib.request
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AGENT = "Mozilla/5.0 (compatible; QosmiCatalogue/1.0; +https://qosmi.be)"
+AGENT = "Mozilla/5.0 (compatible; QosmiCatalogue/1.0)"
 PARFUM = re.compile(r"perfume|parfum|eau-de|edp|edt|cologne|fragrance|extrait|toilette", re.I)
 
 
@@ -27,7 +27,7 @@ def lire(u, essais=3):
 
 
 def urls_produits():
-    idx = lire("https://kauffritz.de/sitemap.xml") or ""
+    idx = lire(os.environ.get("G5_SITE", "").rstrip("/") + "/sitemap.xml") or ""
     sms = [u for u in re.findall(r"<loc>([^<]+)</loc>", idx) if "en_products" in u]
     out = []
     for sm in sms:
@@ -112,9 +112,9 @@ def main():
         if f["ean"] and f["photo"] and f["ean"] not in par_ean:
             par_ean[f["ean"]] = f["photo"]
     os.makedirs(os.path.join(RACINE, "rapports", "theme"), exist_ok=True)
-    json.dump({"source": "Kauffritz (autorisation du 01/12/2026, via Amine) : photo du produit par EAN, 1122 px",
+    json.dump({"source": "5e grossiste (autorisation du 01/12/2026, via Amine) : photo du produit par EAN, 1122 px",
                "maj": time.strftime("%Y-%m-%d"), "par_ean": par_ean},
-              open(os.path.join(RACINE, "rapports", "theme", "photos_kauffritz.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+              open(os.path.join(RACINE, "rapports", "theme", "photos_g5.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("Formats : %d (avec EAN %d, en stock %d) · photos par EAN : %d"
           % (len(tout), sum(1 for f in tout if f["ean"]), sum(1 for f in tout if (f["qte"] or 0) > 0), len(par_ean)))
     if os.environ.get("CLE_PUBLIQUE"):
