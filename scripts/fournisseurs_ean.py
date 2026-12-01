@@ -67,4 +67,7 @@ ck = subprocess.run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", pub, 
 os.remove(data + ".json")
 print("EANS %d · trouvés %d" % (len(eans), sum(1 for v in res.values() if v)))
 print("CLE " + base64.b64encode(ck).decode())
-print("DATA " + base64.b64encode(open(data, "rb").read()).decode())
+# 01/12/2026 : une très longue ligne disparaît du journal GitHub → DATA en morceaux (base64 -d accepte la concaténation)
+b64 = base64.b64encode(open(data, "rb").read()).decode()
+for i in range(0, len(b64), 8000):
+    print("DATA " + b64[i:i + 8000])
