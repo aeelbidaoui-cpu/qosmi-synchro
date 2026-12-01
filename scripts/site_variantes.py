@@ -442,9 +442,15 @@ G4 = os.path.join(sl.BASE, "g4_liste.csv")
 PREFIXE_G4_BON_PLAN, PREFIXE_G4_SUR_COMMANDE, PREFIXE_G4_FUSION = "QS-E", "QS-F", "QS-G"
 PREFIXES_G4 = (PREFIXE_G4_BON_PLAN, PREFIXE_G4_SUR_COMMANDE, PREFIXE_G4_FUSION)
 G4_ACTIF = False  # mis à True par site_synchro (essai, ou g4.en_ligne)
-G4_CATEGORIES = {"SELECTIVO", "PERFUMERIA CONSUMO"}  # coffrets : plus tard (photo par EAN obligatoire)
+G4_CATEGORIES = {"SELECTIVO", "PERFUMERIA CONSUMO"}
+G4_COFFRETS = {"ESTUCHES PERFUMERIA", "ESTUCHES CONSUMO"}  # 01/12/2026 (Amine : « je veux les coffrets ») ; photo par EAN autorisée
+G4_CONTENU = [(r"\bS/G\b|\bGEL\b|SHOWER GEL", "shower gel"), (r"\bBODY(?: LOTION)?\b|\bLOCION\b", "body lotion"),
+              (r"\bNECESER\b", "pouch"), (r"\bDEO(?: SPRAY| STICK)?\b|\bDESODORANTE\b", "deodorant"),
+              (r"\bA-S\b|AFTER ?SHAVE", "after shave"), (r"\bBARRA LABIOS\b", "lipstick"), (r"\bMASC\b", "mascara"),
+              (r"\bMINI\b", "mini"), (r"\bBALSAMO\b", "balm"), (r"\bCREMA\b", "cream"), (r"\bLLAVERO\b", "keyring")]
 G4_EXCLUS_MARQUES = {"saphir"}  # parfums « équivalents » : jamais (règle Qosmi)
-G4_ALIAS = {"bulgari": "Bvlgari", "e armani": "Giorgio Armani", "g armani": "Giorgio Armani", "c h": "Carolina Herrera",
+G4_ALIAS = {"ysl": "Yves Saint Laurent", "e arden": "Elizabeth Arden", "j p gaultier": "Jean Paul Gaultier",
+            "bulgari": "Bvlgari", "e armani": "Giorgio Armani", "g armani": "Giorgio Armani", "c h": "Carolina Herrera",
             "ch": "Carolina Herrera", "a d": "Adolfo Dominguez", "j p gaultier": "Jean Paul Gaultier", "jp gaultier": "Jean Paul Gaultier",
             "victoria s secret": "Victoria's Secret", "juicy": "Juicy Couture", "tous": "Tous"}
 G4_MOTS_VIDES = {"spray", "vapo", "vaporizador", "recargable", "refillable", "rechargeable"}
@@ -467,17 +473,39 @@ def convertir_g4(octets, marques, noms_wf=None):
     sortie, vus = [], set()
     for l in lignes:
         ean = re.sub(r"\D", "", l.get("Código EAN") or "")
-        if len(ean) < 8 or (l.get("Categoría") or "").strip() not in G4_CATEGORIES:
+        cat = (l.get("Categoría") or "").strip()
+        coffret = cat in G4_COFFRETS
+        if len(ean) < 8 or (cat not in G4_CATEGORIES and not coffret):
             continue
         marque_brute = _norm(l.get("Marca") or "").replace(".", " ").strip()
         marque_brute = re.sub(r"\s+", " ", marque_brute)
         if marque_brute in G4_EXCLUS_MARQUES:
             continue
-        marque = norm.get(marque_brute) or ALIAS_MARQUES.get(marque_brute) or G4_ALIAS.get(marque_brute)
+        desc = re.sub(r"\s+", " ", (l.get("Descripción") or "")).strip()
+        # la marque écrite en tête de la description l'emporte (le grossiste range parfois YSL sous « ARMANI »)
+        tete = re.sub(r"\s+", " ", _norm(desc).replace(".", " ")).strip()
+        marque = next((m for c, m in sorted([(k, v) for k, v in norm.items()] + list(ALIAS_MARQUES.items()) + list(G4_ALIAS.items()),
+                                             key=lambda x: -len(x[0])) if tete.startswith(c + " ") and m in marques), None)
+        marque = marque or norm.get(marque_brute) or ALIAS_MARQUES.get(marque_brute) or G4_ALIAS.get(marque_brute)
         if marque not in marques:
             continue
-        desc = re.sub(r"\s+", " ", (l.get("Descripción") or "")).strip()
-        if EXCLUS_TRISTA.search(re.sub(r"\btester\b", " ", desc, flags=re.I)) or re.search(r"\b(a-s|after ?shave|estuche)\b", desc, re.I):
+        contenu = ""
+        if coffret:
+            if not re.search(r"\bSETS?\b", desc, re.I):
+                continue
+            extra = re.sub(r"\s+", " ", " + ".join(x for x in [desc[re.search(r"\bSETS?\b", desc, re.I).end():].strip(" +"),
+                                                              (l.get("Descripción adicional") or "").strip(" +")] if x))
+            desc = desc[:re.search(r"\bSETS?\b", desc, re.I).start()].strip()
+            if len(extra) > 160:
+                continue
+            contenu = extra
+            if not contenu:  # contenu du coffret inconnu : pas de fiche (on n'invente pas la composition)
+                continue
+            for motif, rempl in G4_CONTENU:
+                contenu = re.sub(motif, rempl, contenu, flags=re.I)
+            contenu = re.sub(r"(\d+)\s*'\s*(\d+)", r"\1.\2", contenu)  # 4'5 ML → 4.5 ml
+            contenu = re.sub(r"\bML\b", "ml", contenu).lower().replace("edp", "EDP").replace("edt", "EDT").replace("edc", "EDC")
+        elif EXCLUS_TRISTA.search(re.sub(r"\btester\b", " ", desc, flags=re.I)) or re.search(r"\b(a-s|after ?shave|estuche)\b", desc, re.I):
             continue
         vm = re.search(r"(\d+(?:[.,]\d+)?)\s*ml\b", desc, re.I)
         tm = re.search(r"\b(EXTRAIT(?: DE PARFUM)?|EDP|EDT|EDC|EAU DE PARFUM|EAU DE TOILETTE|EAU DE COLOGNE|PARFUM)\b", desc, re.I)
@@ -514,11 +542,43 @@ def convertir_g4(octets, marques, noms_wf=None):
         typ = tm.group(1).upper().replace("EAU DE PARFUM", "EDP").replace("EAU DE TOILETTE", "EDT").replace("EAU DE COLOGNE", "EDC")
         vol = vm.group(1).replace(",", ".")
         produit_ = "%s %s (%s) %s %sml%s" % (marque, titre, sexe, typ, vol, " Tester" if testeur else "")
+        if coffret:  # « Set: » : lu par lignes_g4_coffrets (exclu des parfums seuls par EXCLUS_TRISTA)
+            produit_ += " Set: " + (typ + " " + vol + " ml" + (" + " + contenu if contenu else ""))
         prix, stock = sl.nombre(l.get("Precio")), int(sl.nombre(l.get("Stock")))
         if prix <= 0 or ean in vus:
             continue
         vus.add(ean)
         sortie.append({"ean": ean, "product": produit_, "stock": str(max(0, stock)), "incoming": "", "eta_date": "", "price": "%.2f" % prix})
+    return sortie
+
+
+def lignes_g4_coffrets(eans_exclus):
+    """01/12/2026 : coffrets du 4e grossiste (lignes « Set: » de base/g4_liste.csv) → lignes façon SoleLuna avec SET,
+    chacun sa fiche (titre « Marque Nom — coffret », contenu dans la description). Photo par EAN obligatoire (règle du 10/11)."""
+    if not os.path.exists(G4):
+        return []
+    sortie = []
+    with open(G4, encoding="utf-8-sig", newline="") as f:
+        for l in csv.DictReader(f, delimiter=";"):
+            prod = l.get("product") or ""
+            ean = re.sub(r"\D", "", l.get("ean") or "")
+            if " Set: " not in prod or len(ean) < 8 or ean.lstrip("0") in eans_exclus:
+                continue
+            tete, contenu = prod.split(" Set: ", 1)
+            m = re.match(r"(.+?) \((U|M|L|W)\) (\S+) ([\d.]+)ml", tete)
+            if not m:
+                continue
+            avant, sexe, typ, vol = m.groups()
+            sel = os.path.join(os.path.dirname(sl.SITE), "selection.json")
+            marques = json.load(open(sel, encoding="utf-8"))["marques"] if os.path.exists(sel) else []
+            marque, titre = marque_trista(avant, marques)
+            if not marque or not titre:
+                continue
+            type_sl = next((t for motif, t in TYPES_TRISTA if re.search(motif, typ, re.I)), "eau de parfum")
+            sortie.append({"ID": "GC" + ean, "BRAND": marque, "TITLE": nom_propre(titre), "TYPE": type_sl,
+                           "SEX": {"U": "UNI", "M": "M", "L": "W", "W": "W"}[sexe], "VOLUME": "%s ml" % vol,
+                           "SET": contenu, "STOCK": l.get("stock") or "0", "PRICE": l.get("price"), "EAN": ean,
+                           "TESTER": "0", "DAMAGED": "", "SHADE": ""})
     return sortie
 
 
@@ -622,6 +682,8 @@ def ajouter_sur_commande(produits, lignes_sl, r, photos, chemin=TRISTA, prefixes
     lignes = lignes_trista_seules(eans, chemin, "T" if chemin == TRISTA else "G")
     if lignes is None:
         return None
+    if chemin == G4:
+        lignes += lignes_g4_coffrets(eans)
     groupes = defaultdict(list)
     for l in lignes:
         groupes[cle_groupe(l)].append(l)
@@ -828,6 +890,11 @@ def photos_officielles(produits):
         marques = {m.lower() for m in ph["marques"]} if "marques" in ph else None
         sources.append((qualite, ph.get("par_ean", {}), ph.get("par_nom", {}), marques, ph.get("par_fiche", {}),
                         bool(ph.get("par_fiche_prioritaire"))))
+    # 01/12/2026 : photos du 4e grossiste (autorisation d'Amine), tirées de son flux à chaque passage (base/, hors dépôt)
+    chemin_g4 = os.path.join(sl.BASE, "photos_g4.json")
+    if os.path.exists(chemin_g4):
+        ph = json.load(open(chemin_g4, encoding="utf-8"))
+        sources.append((2.6, ph.get("par_ean", {}), {}, None, {}, False))
     if not sources:
         return 0
     # photos recadrées (même taille de flacon sur toutes les cartes, 07/11/2026) : config/photos_cadrees.json

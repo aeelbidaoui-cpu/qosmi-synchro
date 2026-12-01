@@ -215,7 +215,16 @@ def liste_g4():
             w = csv.DictWriter(f, fieldnames=["ean", "product", "stock", "incoming", "eta_date", "price"], delimiter=";")
             w.writeheader()
             w.writerows(lignes)
-        ligne_journal("  4e grossiste : %d formats de parfum retenus (marques de la sélection)" % len(lignes))
+        # photos de son site (autorisation d'Amine du 01/12/2026), par EAN : gardées hors du dépôt public (base/)
+        photos = {}
+        for l in csv.DictReader(donnees.decode("utf-8-sig", "replace").splitlines(), delimiter=";"):
+            e = re.sub(r"\D", "", l.get("Código EAN") or "").lstrip("0")
+            u = (l.get("Url Imagen") or "").strip().replace("http://", "https://")
+            if len(e) >= 8 and u.startswith("https://") and os.path.splitext(u)[1].lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                photos[e] = u
+        with open(os.path.join(sl.BASE, "photos_g4.json"), "w", encoding="utf-8") as f:
+            json.dump({"par_ean": photos}, f)
+        ligne_journal("  4e grossiste : %d formats retenus (marques de la sélection, coffrets compris), %d photos" % (len(lignes), len(photos)))
     except Exception as e:
         ligne_journal("  liste du 4e grossiste non lue (%s) : options laissées telles quelles" % str(e)[:120])
 
