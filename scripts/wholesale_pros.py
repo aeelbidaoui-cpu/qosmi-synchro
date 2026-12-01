@@ -105,8 +105,10 @@ def creer_entreprise(s, p):
     if p.get("telephone"):
         adresse["phone"] = p["telephone"]
     lieu = {"name": p["societe"], "shippingAddress": adresse, "billingSameAsShipping": True,
-            "taxRegistrationId": p["tva"], "locale": p.get("langue") or "fr",
+            "locale": p.get("langue") or "fr",
             "buyerExperienceConfiguration": {"checkoutToDraft": True, "editableShippingAddress": False}}
+    if (p.get("tva") or "").strip():  # 01/12/2026 : un pro peut être ouvert par Amine avant d'avoir son n° de TVA
+        lieu["taxRegistrationId"] = p["tva"].strip()
     contact = {"email": p["email"], "firstName": prenom or p["contact"], "lastName": nom or "",
                "locale": p.get("langue") or "fr"}
     M = """mutation($i: CompanyCreateInput!) { companyCreate(input: $i) {
