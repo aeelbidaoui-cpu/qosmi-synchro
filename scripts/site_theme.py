@@ -153,6 +153,13 @@ def page_marques(s):
     mf = s.gql('{ shop { metafield(namespace: "qosmi", key: "marques") { value } } }')["shop"]["metafield"]
     pages_m = json.loads(mf["value"]) if mf else {}
     lien = lambda m: ("/collections/%s" % pages_m[m]) if m in pages_m else "/collections/vendors?q=%s" % _u.quote(m)
+    # 01/12/2026 (Amine : « pourquoi cette liste n'est pas à jour ») : seulement les marques qui ont des parfums en ligne
+    # (= une page marque créée par seo_marques.py) ; plus de marque vide ni de doublon technique (« Jeroboam_»).
+    if pages_m:
+        marques = [m for m in marques if m in pages_m]
+        groupes = {}
+        for m in marques:
+            groupes.setdefault(m[0].upper() if m[0].isalpha() else "#", []).append(m)
     corps = ["<p>Toutes les maisons que nous proposons, des grands classiques aux créateurs de niche.</p>"]
     for l in sorted(groupes):
         liens = " · ".join('<a href="%s">%s</a>' % (lien(m), _h.escape(m)) for m in groupes[l])
