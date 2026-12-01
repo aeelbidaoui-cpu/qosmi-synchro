@@ -465,6 +465,9 @@ def synchro(essai=False):
                       and noms_fiche[v["sku"]] != v["format_fr"] for v in p["variantes"])  # 14/11/2026 : libellé du format changé
         # 15/11/2026 (point 3) : nom d'une fiche du 2e grossiste remis en forme (accents, apostrophes) : titre FR + NL repris
         renomme = renomme or (p.get("sur_commande") and existante.get("title") and existante["title"] != p["titre_fr"])
+        # 01/12/2026 : nom écrit deux fois par SoleLuna (« Radical Rose Radical Rose ») → titre remis au propre
+        renomme = renomme or bool(existante.get("title") and existante["title"] != p["titre_fr"]
+                                  and re.search(r"^(?:\S+ )*?((?:\S+ )+\S+) \1(?= — |$)", existante["title"]))
         if p.get("sur_commande") and "sur-commande" not in (existante.get("tags") or []):
             sc_plus.append(pid)
         if renomme or any(v["sku"] not in skus_fiche for v in p["variantes"]):  # nouveau format
