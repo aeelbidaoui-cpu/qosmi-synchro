@@ -44,7 +44,7 @@ def main():
         ss.listes_serveur()
     sel = json.load(open(os.path.join(RACINE, "config", "selection.json"), encoding="utf-8"))["marques"]
     connues = set()
-    for f in ("photos_trista.json", "photos_g5.json", "photos_flaconi.json", "photos_fiches.json", "photos_corrections.json"):
+    for f in ("photos_trista.json", "photos_g5.json", "photos_flaconi.json", "photos_fiches.json", "photos_corrections.json", "photos_sites.json"):
         c = os.path.join(RACINE, "config", f)
         if os.path.exists(c):
             connues |= {k.lstrip("0") for k in (json.load(open(c, encoding="utf-8")).get("par_ean") or {})}
