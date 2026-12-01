@@ -342,6 +342,10 @@ def jeton_github():
 
 def ajouter_file(item):
     """Dépose une publication ou une story dans la file Meta ; renvoie son numéro dans la file."""
+    # 01/12/2026 : le CDN Shopify renvoie du WebP quand le robot de Meta l'accepte, et Instagram refuse le WebP
+    # (« Only photo or video can be accepted », 30/11 et 01/12) : on force le JPEG avec ?format=pjpg
+    item = dict(item, images=[u if "cdn.shopify.com" not in u and "/cdn/shop/" not in u or "format=" in u
+                              else u + ("&" if "?" in u else "?") + "format=pjpg" for u in item.get("images") or []])
     req = urllib.request.Request(FILE_URL, data=json.dumps({"items": [item]}).encode(), method="POST",
                                  headers={"Authorization": "Bearer " + jeton_github(), "Content-Type": "application/json"})
     try:
