@@ -467,8 +467,16 @@ def synchro(essai=False):
     except Exception:
         bfm, bf_gel, bf_pct = None, False, 10
     bf_sortie, n_gel = [], 0
+    # 01/12/2026 : une fiche « sur commande » dont l'adresse existe déjà sur le site (ancienne fiche du même parfum, épuisée)
+    # reprend cette fiche (même adresse, formats épuisés gardés) au lieu d'en créer une « -2 » qui ferait archiver l'ancienne
+    pid_par_handle = {ex["handle"]: pid for pid, ex in boutique.items() if ex.get("status") != "ARCHIVED"}
+    pids_pris = {vs_qs[v["sku"]]["produit"] for q in produits for v in q["variantes"] if v["sku"] in vs_qs}
     for p in produits:
         ids = [vs_qs[v["sku"]]["produit"] for v in p["variantes"] if v["sku"] in vs_qs]
+        if not ids and p.get("sur_commande") and pid_par_handle.get(p["handle"]) and pid_par_handle[p["handle"]] not in pids_pris:
+            ids = [pid_par_handle[p["handle"]]]
+            p["_pid"] = ids[0]
+            pids_pris.add(ids[0])
         if not ids:  # nouveau parfum
             h, i = p["handle"], 2
             while p["handle"] in handles:
