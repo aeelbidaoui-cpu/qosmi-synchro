@@ -345,7 +345,10 @@ ALIAS_MARQUES = {"jpg": "Jean Paul Gaultier", "ysl": "Yves Saint Laurent", "d&g"
                  "marc antoine barrois": "Marc-Antoine Barrois", "maison margiela": "Maison Margiela Paris",
                  "mfk": "Maison Francis Kurkdjian", "penhaligons": "Penhaligon´s", "penhaligon's": "Penhaligon´s",
                  "kilian": "By Kilian", "dolce & gabbana": "Dolce&Gabbana", "dolce gabbana": "Dolce&Gabbana",
-                 "boss": "Hugo Boss", "viktor&rolf": "Viktor & Rolf", "viktor and rolf": "Viktor & Rolf"}
+                 "boss": "Hugo Boss", "viktor&rolf": "Viktor & Rolf", "viktor and rolf": "Viktor & Rolf",
+                 # 01/12/2026 : noms du 2e grossiste non reconnus (SHL 777 et V&R étaient dans la sélection mais jamais rattachés)
+                 "v&r": "Viktor & Rolf", "stephane humbert lucas": "Stéphane Humbert Lucas 777", "hfc": "Haute Fragrance Company",
+                 "antonio banderas": "Banderas", "joop": "Joop!", "perris monte carlo": "Perris Monte Carlo"}
 TYPES_TRISTA = [(r"\bextrait(?: de parfum)?\b", "extrait de parfum"), (r"\bedp\b|\beau de parfum\b", "eau de parfum"),
                 (r"\bedt\b|\beau de toilette\b", "eau de toilette"), (r"\bedc\b|\bcologne\b", "eau de cologne"),
                 (r"\bparfum\b", "perfume")]
