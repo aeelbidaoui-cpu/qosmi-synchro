@@ -1,0 +1,48 @@
+name: Qosmi - vente hors site
+
+# 01/12/2026 : vente en main propre payée par virement → commande Shopify « paiement en attente ».
+# Les entrées sont lues par le script dans l'événement (pas de variable d'environnement : le journal est public).
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Prénom Nom du client"
+        type: string
+      ean:
+        description: "EAN du produit"
+        type: string
+      prix:
+        description: "Prix TTC total par pièce (vide = prix de la fiche)"
+        type: string
+        default: ""
+      quantite:
+        description: "Quantité"
+        type: string
+        default: "1"
+      note:
+        description: "Note de la commande (facultatif)"
+        type: string
+        default: ""
+      essai:
+        description: "Essai sans rien créer"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  vente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Commande
+        env:
+          SHOPIFY_BOUTIQUE: ${{ secrets.SHOPIFY_BOUTIQUE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: python -u scripts/vente_manuelle.py
