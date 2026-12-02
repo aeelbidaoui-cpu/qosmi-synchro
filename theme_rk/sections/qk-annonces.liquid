@@ -11,20 +11,20 @@
 {%- comment -%} 02/12/2026 (Amine) : fêtes de fin d'année. Barre fixe : date limite « livré avant Noël » jusqu'au 13/12,
   puis « livraison avant Noël non garantie » du 14 au 20/12, puis « livraison début janvier » du 21/12 au 03/01.
   (Grossiste principal fermé 23-27/12, 31/12, 01/01 ; date limite = commande grossiste du lundi 14/12 + 2 jours de marge.) {%- endcomment -%}
-{%- assign qk_nl = request.locale.iso_code == 'nl' -%}{%- assign qk_en = request.locale.iso_code == 'en' -%}
+{%- assign qk_lg = request.locale.iso_code -%}
 {%- if qk_jb >= 20261202 and qk_jb <= 20270103 -%}
 <div class="qk-noel-barre" style="display:block;background:#111;color:#fff;text-align:center;padding:9px 16px;font-size:14px;letter-spacing:.02em;line-height:1.35">
 {%- if qk_jb <= 20261213 -%}
-  {%- if qk_nl -%}<strong>Levering vóór Kerstmis</strong> – bestel uiterlijk zondag 13 december
-  {%- elsif qk_en -%}<strong>Delivery before Christmas</strong> – order by Sunday 13 December
+  {%- if qk_lg == 'nl' -%}<strong>Levering vóór Kerstmis</strong> – bestel uiterlijk zondag 13 december
+  {%- elsif qk_lg == 'en' -%}<strong>Delivery before Christmas</strong> – order by Sunday 13 December
   {%- else -%}<strong>Livré avant Noël</strong> – commandez au plus tard le dimanche 13 décembre{%- endif -%}
 {%- elsif qk_jb <= 20261220 -%}
-  {%- if qk_nl -%}<strong>Kerstmis</strong> – levering vóór 25 december niet meer gegarandeerd: zie de datum op elke productpagina
-  {%- elsif qk_en -%}<strong>Christmas</strong> – delivery before 25 December no longer guaranteed: see the date on each product page
+  {%- if qk_lg == 'nl' -%}<strong>Kerstmis</strong> – levering vóór 25 december niet meer gegarandeerd: zie de datum op elke productpagina
+  {%- elsif qk_lg == 'en' -%}<strong>Christmas</strong> – delivery before 25 December no longer guaranteed: see the date on each product page
   {%- else -%}<strong>Noël</strong> – livraison avant le 25 décembre plus garantie : voir la date indiquée sur chaque fiche{%- endif -%}
 {%- else -%}
-  {%- if qk_nl -%}<strong>Feestdagen</strong> – bestellingen tot 3 januari worden begin januari geleverd
-  {%- elsif qk_en -%}<strong>Holidays</strong> – orders placed until 3 January are delivered in early January
+  {%- if qk_lg == 'nl' -%}<strong>Feestdagen</strong> – bestellingen tot 3 januari worden begin januari geleverd
+  {%- elsif qk_lg == 'en' -%}<strong>Holidays</strong> – orders placed until 3 January are delivered in early January
   {%- else -%}<strong>Fêtes</strong> – les commandes passées jusqu'au 3 janvier sont livrées début janvier{%- endif -%}
 {%- endif -%}
 </div>
