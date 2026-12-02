@@ -1,0 +1,38 @@
+name: Qosmi - code promo client
+
+# 02/12/2026 : code personnel qui ramène un format à un prix convenu (1 utilisation). Entrées lues dans l'événement, code masqué.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code (8 caractères min.)"
+        type: string
+      ean:
+        description: "EAN du format"
+        type: string
+      prix_final:
+        description: "Prix final TTC convenu"
+        type: string
+      jours:
+        description: "Validité en jours"
+        type: string
+        default: "7"
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Code
+        env:
+          SHOPIFY_BOUTIQUE: ${{ secrets.SHOPIFY_BOUTIQUE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: python -u scripts/code_client.py
