@@ -58,8 +58,12 @@ jobs:
         continue-on-error: true
         run: python -u scripts/fi_profils.py
       - name: 3. Pyramide (2e image) des fiches nouvelles ou changées
+        # 02/12 : le 1er passage (tout redessiner en anglais) a dépassé la limite du job ; la pyramide s'arrête à 4 h
+        # pour laisser passer les descriptions, et reprend la nuit suivante là où elle s'est arrêtée (empreinte).
         continue-on-error: true
+        timeout-minutes: 240
         run: python -u scripts/pyramides.py --poser
       - name: 4. Descriptions FR / NL / EN
         continue-on-error: true
+        timeout-minutes: 80
         run: python -u scripts/site_synchro.py --textes
