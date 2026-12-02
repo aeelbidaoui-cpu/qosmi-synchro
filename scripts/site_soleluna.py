@@ -79,7 +79,7 @@ def reglages():
             "marge_sans_concurrent_eur": float(p.get("marge_sans_concurrent_eur", p.get("marge_eur", 5))),
             "marge_max_concurrent_eur": float(p.get("marge_max_concurrent_eur", 0)),
             "marge_arabes_eur": float(p.get("marge_arabes_eur", p.get("marge_eur", 5))), "arabes": marques_arabes(),
-            "concurrent": concurrent(),
+            "concurrent": concurrent(), "prix_publics": prix_publics(),
             "paiement_pct": float(p.get("paiement_pct", 0)), "paiement_fixe": float(p.get("paiement_fixe", 0)),
             "tva": float(p.get("tva", 0.21)), "delai_fr": s.get("delai_dropship_fr", "4 à 7 jours ouvrables"),
             "delai_nl": s.get("delai_dropship_nl", "4 tot 7 werkdagen")}
@@ -143,6 +143,24 @@ def concurrent():
     return {k: v for k, v in (d.get("par_ean") or {}).items() if v and v[0] and v[1] == "InStock"}
 
 
+def prix_publics():
+    """02/12/2026 (Amine : « on dépasse jamais le prix public de la marque ») : prix public TTC conseillé par la marque,
+    par EAN (config/prix_publics.json, {EAN sans zéros de tête: prix TTC}). Sert de plafond à tous les prix du site."""
+    try:
+        d = json.load(open(os.path.join(RACINE, "config", "prix_publics.json"), encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
+    return {k.lstrip("0"): float(v) for k, v in (d.get("par_ean") or {}).items() if v}
+
+
+def plafond_public(prix, r, ean):
+    """Jamais au-dessus du prix public de la marque : le ,90 le plus proche en dessous (ou égal)."""
+    pp = (r.get("prix_publics") or {}).get((ean or "").lstrip("0"))
+    if not pp:
+        return prix
+    return min(prix, math.floor(pp - 0.90 + 1e-9) + 0.90)
+
+
 def arrondi_90_haut(ttc):
     cents = math.ceil(ttc * 100 - 1e-6)
     euros = cents // 100
@@ -163,7 +181,9 @@ def prix_provisoire(achat, r, ean=""):
     - si le concurrent de référence vend ce même EAN (en stock) : le prix en ,90 juste sous le sien, jamais sous le plancher,
       et (choix d'Amine du 08/11/2026) jamais au-dessus du prix à marge_max_concurrent_eur (10 €) : si on est déjà nettement
       moins cher que lui, on le reste ;
-    - sinon : coût + frais + marge_sans_concurrent_eur (7 €)."""
+    - sinon : coût + frais + marge_sans_concurrent_eur (7 €) ;
+    - 02/12/2026 (Amine) : jamais au-dessus du prix public de la marque (config/prix_publics.json), même si le
+      concurrent est plus cher."""
     k = 1 / (1 + r["tva"]) - r.get("paiement_pct", 0)
     # 20/11/2026 (Amine) : + part d'envoi client Mondial Relay (envoi_client_eur, 1,75 € HT par article)
     base = achat + cout_frais(r) + r.get("paiement_fixe", 0)
@@ -176,8 +196,8 @@ def prix_provisoire(achat, r, ean=""):
             cible -= 1
         if r.get("marge_max_concurrent_eur"):
             cible = min(cible, arrondi_90_haut((base + r["marge_max_concurrent_eur"]) / k))
-        return max(round(cible, 2), plancher)
-    return arrondi_90_haut((base + r.get("marge_sans_concurrent_eur", r["marge_eur"])) / k)
+        return plafond_public(max(round(cible, 2), plancher), r, ean)
+    return plafond_public(arrondi_90_haut((base + r.get("marge_sans_concurrent_eur", r["marge_eur"])) / k), r, ean)
 
 
 def photos_wf():
