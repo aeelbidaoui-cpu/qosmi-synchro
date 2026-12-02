@@ -463,5 +463,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-03-pdj-prn-1.jpg"
   ]
+ },
+ "04-sel-elle": {
+  "meta": 24,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-04T12:30:00+01:00",
+  "date": "2026-12-04",
+  "creneau": "12:30",
+  "n": 34,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-04-sel-elle-1.jpg"
+  ]
+ },
+ "05-bio-ropion": {
+  "meta": 25,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-04T18:30:00+01:00",
+  "date": "2026-12-04",
+  "creneau": "18:30",
+  "n": 35,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-05-bio-ropion-1.jpg"
+  ]
  }
 }

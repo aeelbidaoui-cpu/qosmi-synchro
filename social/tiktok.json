@@ -22,5 +22,11 @@
   "source": "03-pdj-prn",
   "statut": "scheduled",
   "zernio": "6b0e09fcec959f7b21ba49ca"
+ },
+ "2026-12-04": {
+  "programme": "2026-12-04T19:00:00+01:00",
+  "source": "05-bio-ropion",
+  "statut": "scheduled",
+  "zernio": "6b0fd41d193ffa6a8dbf2499"
  }
 }
