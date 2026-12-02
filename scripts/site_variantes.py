@@ -900,6 +900,15 @@ def photos_officielles(produits):
     # photos recadrées (même taille de flacon sur toutes les cartes, 07/11/2026) : config/photos_cadrees.json
     chemin = os.path.join(dossier, "photos_cadrees.json")
     cadrees = json.load(open(chemin, encoding="utf-8"))["par_url"] if os.path.exists(chemin) else {}
+    # 02/12/2026 : photos du 4e grossiste recadrées (config/photos_cadrees_g4.json, clé = empreinte de l'adresse)
+    chemin = os.path.join(dossier, "photos_cadrees_g4.json")
+    if os.path.exists(chemin) and os.path.exists(chemin_g4):
+        import hashlib
+        c4 = json.load(open(chemin, encoding="utf-8"))["par_cle"]
+        for u in set(json.load(open(chemin_g4, encoding="utf-8")).get("par_ean", {}).values()):
+            k = hashlib.sha1(u.encode()).hexdigest()[:20]
+            if k in c4:
+                cadrees[u] = c4[k]
     n = 0
     for p in produits:
         m = p["marque"].lower()

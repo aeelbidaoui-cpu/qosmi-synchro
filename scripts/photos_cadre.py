@@ -52,8 +52,9 @@ def blanchir(im, t0=4.0, t1=46.0):
     return Image.fromarray(np.clip(a + (1 - alpha) * (255.0 - bg), 0, 255).round().astype(np.uint8))
 
 
-def recadrer(donnees):
-    """Renvoie le JPEG recadré, ou None si le fond n'est pas clair (photo laissée telle quelle)."""
+def recadrer(donnees, mini=0):
+    """Renvoie le JPEG recadré, ou None si le fond n'est pas clair (photo laissée telle quelle).
+    mini : hauteur minimale de l'image finale (02/12/2026, photos du 4e grossiste où le produit est minuscule)."""
     from PIL import Image, ImageChops
     im = Image.open(io.BytesIO(donnees))
     im.load()
@@ -91,9 +92,16 @@ def recadrer(donnees):
     teinte = tuple(sorted(c[i] for c in coins)[len(coins) // 2] for i in range(3))  # couleur du fond d'origine
     toile = Image.new("RGB", (cl, ch), teinte)
     toile.paste(flacon, ((cl - fl) // 2, (ch - fh) // 2))
+    if mini and ch < mini:
+        toile = toile.resize((int(round(mini * cl / ch)), mini), Image.LANCZOS)
     out = io.BytesIO()
     toile.save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()
+
+
+def cle_g4(u):
+    """02/12/2026 : les adresses des photos du 4e grossiste ne vont jamais dans le dépôt public → clé = empreinte."""
+    return hashlib.sha1(u.encode()).hexdigest()[:20]
 
 
 def lire(url):
@@ -107,12 +115,20 @@ def main():
     import photos_adp as pa
     s = Shopify()
     verrou = threading.Lock()
-    chemin_conf = os.path.join(CONFIG, "photos_cadrees.json")
-    faites = json.load(open(chemin_conf, encoding="utf-8"))["par_url"] if os.path.exists(chemin_conf) else {}
-    a_faire = [u for u in toutes_les_photos() if u not in faites]
-    if os.environ.get("SOLELUNA_EMAIL"):  # serveur : seulement les photos des fiches affichées sur le site
+    g4 = bool(os.environ.get("PHOTOS_G4"))  # 02/12/2026 : photos du 4e grossiste (Amine : « trop petite l'image »)
+    chemin_conf = os.path.join(CONFIG, "photos_cadrees_g4.json" if g4 else "photos_cadrees.json")
+    faites = json.load(open(chemin_conf, encoding="utf-8"))["par_cle" if g4 else "par_url"] if os.path.exists(chemin_conf) else {}
+    if g4:
         import site_synchro as ss
         ss.listes_serveur()
+        ph = json.load(open(os.path.join(ss.sl.BASE, "photos_g4.json"), encoding="utf-8"))["par_ean"]
+        a_faire = sorted(u for u in set(ph.values()) if cle_g4(u) not in faites)
+    else:
+        a_faire = [u for u in toutes_les_photos() if u not in faites]
+    if os.environ.get("SOLELUNA_EMAIL"):  # serveur : seulement les photos des fiches affichées sur le site
+        import site_synchro as ss
+        if not g4:
+            ss.listes_serveur()
         produits = ss.sv.preparer(exemples=False)
         sel = ss.selection()
         utiles = {v.get("photo_brute") for p in produits if ss.visible(p, sel) for v in p["variantes"]}
@@ -126,7 +142,7 @@ def main():
 
     def une(u):
         try:
-            jpeg = recadrer(lire(u))
+            jpeg = recadrer(lire(u), mini=1000 if g4 else 0)
         except Exception as e:
             with verrou:
                 bilan["illisibles"] += 1
@@ -149,15 +165,20 @@ def main():
     with cf.ThreadPoolExecutor(4) as ex:
         for i, (u, cdn, erreur) in enumerate(ex.map(une, a_faire[:maxi]), 1):
             if cdn:
-                faites[u] = cdn
+                faites[cle_g4(u) if g4 else u] = cdn
             elif erreur:
-                print("  %s — %s" % (u[:100], erreur))
+                print("  %s — %s" % (cle_g4(u) if g4 else u[:100], erreur))
             if i % 50 == 0:
                 print("  %d / %d" % (i, min(maxi, len(a_faire))), flush=True)
     os.makedirs(os.path.join(RACINE, "rapports", "theme"), exist_ok=True)
-    json.dump({"source": "photos autorisées recadrées (scripts/photos_cadre.py)", "par_url": faites},
-              open(os.path.join(RACINE, "rapports", "theme", "photos_cadrees.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=0)
+    if g4:
+        json.dump({"source": "photos du 4e grossiste recadrées (scripts/photos_cadre.py, PHOTOS_G4) ; clé = empreinte de l'adresse",
+                   "par_cle": faites}, open(os.path.join(RACINE, "rapports", "theme", "photos_cadrees_g4.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=0)
+    else:
+        json.dump({"source": "photos autorisées recadrées (scripts/photos_cadre.py)", "par_url": faites},
+                  open(os.path.join(RACINE, "rapports", "theme", "photos_cadrees.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=0)
     print("Bilan : %s ; reste à faire : %d" % (bilan, max(0, len(a_faire) - maxi)))
 
 

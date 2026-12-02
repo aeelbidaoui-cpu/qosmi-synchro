@@ -225,6 +225,7 @@ def liste_g4():
         with open(os.path.join(sl.BASE, "photos_g4.json"), "w", encoding="utf-8") as f:
             json.dump({"par_ean": photos}, f)
         ligne_journal("  4e grossiste : %d formats retenus (marques de la sélection, coffrets compris), %d photos" % (len(lignes), len(photos)))
+        sv.G4_ACTIF = bool(sv.reglages_g4()["en_ligne"])  # 02/12/2026 : aussi pour les actions photos (la synchro le refixe)
     except Exception as e:
         ligne_journal("  liste du 4e grossiste non lue (%s) : options laissées telles quelles" % str(e)[:120])
 
@@ -1012,6 +1013,14 @@ def photos_marques():
     if os.path.exists(chemin):  # photos recadrées : mêmes photos autorisées, flacon remis à la même taille
         cadrees = json.load(open(chemin, encoding="utf-8"))["par_url"]
         officielles |= {cadrees[u] for u in officielles if u in cadrees}
+    chemin = os.path.join(sl.BASE, "photos_g4.json")  # 02/12/2026 : photos du 4e grossiste (autorisées) et leur version recadrée
+    if os.path.exists(chemin):
+        import hashlib
+        p4 = set(json.load(open(chemin, encoding="utf-8")).get("par_ean", {}).values())
+        officielles |= p4
+        c4p = os.path.join(os.path.dirname(sl.SITE), "photos_cadrees_g4.json")
+        c4 = json.load(open(c4p, encoding="utf-8"))["par_cle"] if os.path.exists(c4p) else {}
+        officielles |= {c4[k] for k in (hashlib.sha1(u.encode()).hexdigest()[:20] for u in p4) if k in c4}
     # fiches dont une photo autorisée diffère de la photo actuelle sur Shopify
     deja = {}
     chemin_etat = os.path.join(sl.RAPPORTS, "site_photos_posees.json")
