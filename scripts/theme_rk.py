@@ -696,13 +696,15 @@ def construire(fichiers, marques):
     # Grossiste principal (SKU QS-<chiffres>) : commandé lundi + mercredi à l'aube (clôtures dimanche et mardi minuit),
     # livré 3 à 5 jours ouvrables après la commande au grossiste ; Bons plans (QS-B/C/D) : commandés le lundi, livrés 3 à 4
     # jours ouvrables après ; stock propre (QD-) : 1 à 3 jours ouvrables. +1 jour vers les Pays-Bas et la France (selon le
-    # domaine). Autres formats (4e grossiste, épuisés) : rien d'affiché. Aucun SKU dans la page : seulement le type.
+    # domaine). 4e grossiste (QS-E/F/G) : commandé lundi + mercredi avant 15 h, enlevé le jour même, transport ~4 jours
+    # ouvrables (02/12) → livré 5 à 7 jours ouvrables après la commande au grossiste. Formats épuisés : rien d'affiché. Aucun SKU dans la page : seulement le type.
     det["blocks"]["qk_delai"] = liquide(
         "<p class=\"qk-livraison qk-delai\" data-qk-delai data-lang=\"{{ request.locale.iso_code }}\" hidden></p>"
         "<script type=\"application/json\" data-qk-delais>{ {%- for v in closest.product.variants -%}"
         "{%- assign qk_t = '' -%}{%- assign qk_p = v.sku | slice: 0, 4 -%}{%- assign qk_c = v.sku | slice: 3, 1 -%}"
         "{%- if v.sku contains 'QD-' -%}{%- assign qk_t = 's' -%}"
         "{%- elsif qk_p == 'QS-B' or qk_p == 'QS-C' or qk_p == 'QS-D' -%}{%- assign qk_t = 't' -%}"
+        "{%- elsif qk_p == 'QS-E' or qk_p == 'QS-F' or qk_p == 'QS-G' -%}{%- assign qk_t = 'n' -%}"
         "{%- elsif qk_p contains 'QS-' and qk_c != blank and '0123456789' contains qk_c -%}{%- assign qk_t = 'l' -%}{%- endif -%}"
         "{%- unless v.available -%}{%- assign qk_t = '' -%}{%- endunless -%}"
         "\"{{ v.id }}\":\"{{ qk_t }}\"{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }</script>"
@@ -722,9 +724,9 @@ def construire(fichiers, marques):
         "function texte(t){if(!t)return '';var c,dl,mi,ma,o=P==='BE'?PN.BE:PN[P];"
         "if(t==='s'){mi=plus(a,1+e);ma=plus(a,3+e);"
         "return L==='nl'?'Op voorraad bij ons: verwachte levering '+o+' tussen '+f(mi)+' en '+f(ma)+'.':L==='en'?'In stock with us: estimated delivery '+o+' between '+f(mi)+' and '+f(ma)+'.':'En stock chez nous : livraison estimée '+o+' entre le '+f(mi)+' et le '+f(ma)+'.'}"
-        "c=new Date(a);do{c.setDate(c.getDate()+1)}while(t==='l'?!(c.getDay()===1||c.getDay()===3):c.getDay()!==1);"
+        "var g=(t==='l'||t==='n');c=new Date(a);do{c.setDate(c.getDate()+1)}while(g?!(c.getDay()===1||c.getDay()===3):c.getDay()!==1);"
         "dl=new Date(c);dl.setDate(dl.getDate()-1);while(!ok(c,t==='l'))c.setDate(c.getDate()+1);"
-        "mi=plus(c,3+e,t==='l');ma=plus(c,(t==='l'?5:4)+e,t==='l');"
+        "mi=plus(c,(t==='n'?5:3)+e,t==='l');ma=plus(c,(t==='n'?7:t==='l'?5:4)+e,t==='l');"
         "return L==='nl'?'Bestel vóór '+jr(dl)+' middernacht: verwachte levering '+o+' tussen '+f(mi)+' en '+f(ma)+'.':L==='en'?'Order before '+jr(dl)+' midnight: estimated delivery '+o+' between '+f(mi)+' and '+f(ma)+'.':'Commandez avant '+jr(dl)+' minuit : livraison estimée '+o+' entre le '+f(mi)+' et le '+f(ma)+'.'}"
         "var der=null;function maj(){var g=document.querySelector('form[action*=\"/cart/add\"] [name=id]');"
         "var id=(g&&g.value)||new URLSearchParams(location.search).get('variant')||Object.keys(m)[0]||'';if(id===der)return;der=id;"
