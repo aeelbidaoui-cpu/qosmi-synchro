@@ -8,6 +8,27 @@
 {%- if qk_jb <= 20261206 and qk_nbf0 and qk_nbf0.products_count > 0 -%}
 <a class="qk-nbf-barre" href="{{ qk_nbf0.url }}" style="display:block;background:#B0517A;color:#fff;text-align:center;padding:9px 16px;font-size:14px;letter-spacing:.02em;text-decoration:none;line-height:1.35"><strong>NO BLACK FRIDAY</strong> – {% if request.locale.iso_code == 'nl' %}Eerlijke prijzen, het hele jaar door{% elsif request.locale.iso_code == 'en' %}Fair prices all year round{% else %}Des prix justes toute l'année{% endif %}</a>
 {%- endif -%}
+{%- comment -%} 02/12/2026 (Amine) : fêtes de fin d'année. Barre fixe : date limite « livré avant Noël » jusqu'au 13/12,
+  puis « livraison avant Noël non garantie » du 14 au 20/12, puis « livraison début janvier » du 21/12 au 03/01.
+  (Grossiste principal fermé 23-27/12, 31/12, 01/01 ; date limite = commande grossiste du lundi 14/12 + 2 jours de marge.) {%- endcomment -%}
+{%- assign qk_nl = request.locale.iso_code == 'nl' -%}{%- assign qk_en = request.locale.iso_code == 'en' -%}
+{%- if qk_jb >= 20261202 and qk_jb <= 20270103 -%}
+<div class="qk-noel-barre" style="display:block;background:#111;color:#fff;text-align:center;padding:9px 16px;font-size:14px;letter-spacing:.02em;line-height:1.35">
+{%- if qk_jb <= 20261213 -%}
+  {%- if qk_nl -%}<strong>Levering vóór Kerstmis</strong> – bestel uiterlijk zondag 13 december
+  {%- elsif qk_en -%}<strong>Delivery before Christmas</strong> – order by Sunday 13 December
+  {%- else -%}<strong>Livré avant Noël</strong> – commandez au plus tard le dimanche 13 décembre{%- endif -%}
+{%- elsif qk_jb <= 20261220 -%}
+  {%- if qk_nl -%}<strong>Kerstmis</strong> – levering vóór 25 december niet meer gegarandeerd: zie de datum op elke productpagina
+  {%- elsif qk_en -%}<strong>Christmas</strong> – delivery before 25 December no longer guaranteed: see the date on each product page
+  {%- else -%}<strong>Noël</strong> – livraison avant le 25 décembre plus garantie : voir la date indiquée sur chaque fiche{%- endif -%}
+{%- else -%}
+  {%- if qk_nl -%}<strong>Feestdagen</strong> – bestellingen tot 3 januari worden begin januari geleverd
+  {%- elsif qk_en -%}<strong>Holidays</strong> – orders placed until 3 January are delivered in early January
+  {%- else -%}<strong>Fêtes</strong> – les commandes passées jusqu'au 3 janvier sont livrées début janvier{%- endif -%}
+{%- endif -%}
+</div>
+{%- endif -%}
 <div class="qk-annonces" role="region" aria-label="{{ 'Informations' }}">
   <div class="qk-annonces__piste" style="--qk-duree: {{ section.settings.duree }}s;">
     {%- for tour in (1..2) -%}
@@ -16,6 +37,7 @@
         {%- assign qk_j = 'now' | date: '%Y%m%d' | plus: 0 -%}
         {%- comment -%} 25/11/2026 (Amine) : « No Black Friday », en tête du bandeau jusqu'au 06/12/2026 {%- endcomment -%}{%- assign qk_nbf = collections['no-black-friday'] -%}{%- if qk_j <= 20261206 and qk_nbf and qk_nbf.products_count > 0 -%}<li class="qk-annonces__msg"><a href="{{ qk_nbf.url }}" style="color:inherit"><strong>NO BLACK FRIDAY</strong> – {% if request.locale.iso_code == 'nl' %}Eerlijke prijzen, het hele jaar door{% elsif request.locale.iso_code == 'en' %}Fair prices all year round{% else %}Des prix justes toute l'année{% endif %}</a></li>{%- endif -%}
         {%- comment -%} 18/11/2026 (Amine) : message « Noël : commande avant le… » retiré du bandeau {%- endcomment -%}
+        {%- comment -%} 02/12/2026 (Amine) : affluence des fêtes, jusqu'au 03/01/2027 {%- endcomment -%}{%- if qk_j <= 20270103 -%}<li class="qk-annonces__msg">{% if request.locale.iso_code == 'nl' %}Feestdagen: drukte, reken op 1 tot 2 dagen extra{% elsif request.locale.iso_code == 'en' %}Holiday rush: allow 1 to 2 extra days{% else %}Fêtes : forte affluence, comptez 1 à 2 jours de plus{% endif %}</li>{%- endif -%}
         {%- for m in qk_msgs -%}
           {%- assign t = m | strip -%}
           {%- if t != blank -%}<li class="qk-annonces__msg">{{ t }}</li>{%- endif -%}
