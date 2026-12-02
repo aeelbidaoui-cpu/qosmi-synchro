@@ -20,17 +20,20 @@ import urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from notes_anglais import anglais, type_anglais  # noqa: E402
+
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(RACINE, "config")
 RAPPORTS = os.path.join(RACINE, "rapports")
 CACHE = os.path.join(RAPPORTS, "pyramides_photos")
 POLICE = os.path.join(RACINE, "social", "polices", "Jost.ttf")
 LOGO = os.path.join(RACINE, "assets", "qosmi-logo.png")
-VERSION_DESSIN = "b1"
+VERSION_DESSIN = "en1"  # 02/12/2026 : pyramide en anglais (Amine) ; l'image « 100 % authentique » garde b1
 
 W = 2000
 FOND, NOIR, GRIS, BLANC, FILET = (244, 244, 244), (17, 17, 17), (128, 128, 128), (255, 255, 255), (230, 230, 230)
-ETAGES = [("t", "tete", "Notes de tête", 0.50, 4), ("c", "coeur", "Notes de cœur", 0.72, 5), ("f", "fond", "Notes de fond", 0.94, 6)]
+ETAGES = [("t", "tete", "Top notes", 0.50, 4), ("c", "coeur", "Heart notes", 0.72, 5), ("f", "fond", "Base notes", 0.94, 6)]
 CONCENTRATIONS = r"(Extrait de Parfum|Eau de Parfum|Eau de Toilette|Eau de Cologne|Eau Fraîche|Parfum|Extrait|Elixir|Cologne)"
 
 
@@ -147,13 +150,13 @@ def etages(notes):
             k = cle(n)
             if k and k not in vus and len(avec) < cap:
                 vus.add(k)
-                avec.append((joli(n), k))
+                avec.append((anglais(n), k))
             elif not k or k not in vus:
-                sans.append(joli(n))
+                sans.append(anglais(n))
         if avec or sans:
             out.append((lib, larg, avec, sans))
     if len(out) == 1:  # une seule liste de notes : pas de tête / cœur / fond
-        out[0] = ("Notes principales", 0.94, out[0][2], out[0][3])
+        out[0] = ("Main notes", 0.94, out[0][2], out[0][3])
     return out
 
 
@@ -177,7 +180,7 @@ def dessiner(marque, nom, typ, notes):
     et = etages(notes)
     if not et or not any(a for _, _, a, _ in et):
         return None
-    im, d = entete(marque, nom, typ)
+    im, d = entete(marque, nom, type_anglais(typ))
     dia, gap = 180, 64
     fo_note, fo_lab, fo_plus = police("Regular", 34), police("Medium", 29), police("Light", 31)
     hauteurs = []
@@ -208,7 +211,7 @@ def dessiner(marque, nom, typ, notes):
                 xx += dia + gap
             yy += dia + 18 + 2 * 40
         if sans:
-            t = ("Et aussi : " if avec else "") + ", ".join(sans)
+            t = ("Also: " if avec else "") + ", ".join(sans)
             l = coupe(d, t, fo_plus, w - 120, maxl=1)[0]
             centre(d, l, yy + 4, fo_plus, GRIS)
         y += h + gap_v
@@ -267,7 +270,7 @@ def separer_titre(titre, marque):
 
 
 def empreinte(marque, nom, typ, notes):
-    brut = json.dumps([VERSION_DESSIN, marque, nom, typ, notes, {k: PHOTOS[k] for k in sorted(PHOTOS)}],
+    brut = json.dumps(["b1" if "authentique" in notes else VERSION_DESSIN, marque, nom, typ, notes, {k: PHOTOS[k] for k in sorted(PHOTOS)}],
                       ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(brut.encode("utf-8")).hexdigest()[:16]
 
@@ -366,7 +369,7 @@ def poser(limite=0, seules=None):
         tampon = io.BytesIO()
         im.save(tampon, "JPEG", quality=90, optimize=True)
         try:
-            alt = ("Pyramide olfactive de %s %s" if sorte == "pyramide" else "%s %s, parfum 100 %% authentique") % (p["vendor"], nom)
+            alt = ("Fragrance notes pyramid of %s %s" if sorte == "pyramide" else "%s %s, parfum 100 %% authentique") % (p["vendor"], nom)
             fid = televerser(s, "pyramide-%s-%s.jpg" % (p["handle"][:90], h[:6]), tampon.getvalue(), alt)
             r = s.gql(M_LIER, {"f": [{"id": fid, "referencesToAdd": [p["id"]]}]})["fileUpdate"]
             if r["userErrors"]:

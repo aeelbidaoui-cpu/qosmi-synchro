@@ -1,0 +1,65 @@
+name: Qosmi - fiches chaque jour
+
+# 02/12/2026 (Amine : « une fois par jour … les notes qui sont rajoutées aux nouveaux parfums et la pyramide comme 2e image … et la description ») :
+# 1. photos du 4e grossiste : les nouvelles sont recadrées puis posées ;
+# 2. notes (profil) sur les fiches, pyramide (2e image, en anglais) pour les fiches nouvelles ou changées ;
+# 3. descriptions FR / NL / EN remises à jour avec les notes.
+on:
+  schedule:
+    - cron: "29 2 * * *"   # chaque nuit vers 3 h 29 (heure belge d'hiver)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotidien
+  cancel-in-progress: false
+
+jobs:
+  fiches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SOLELUNA_EMAIL: ${{ secrets.SOLELUNA_EMAIL }}
+      SOLELUNA_PASSWORD: ${{ secrets.SOLELUNA_PASSWORD }}
+      SHOPIFY_BOUTIQUE: ${{ secrets.SHOPIFY_BOUTIQUE }}
+      SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+      SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+      WF_URL: ${{ secrets.WF_URL }}
+      TRISTA_URL: ${{ secrets.TRISTA_URL }}
+      G4_URL: ${{ secrets.G4_URL }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reprendre l'état des passages précédents
+        uses: actions/cache/restore@v4
+        with:
+          path: stocklists/WHOLESALEFRAGRANCES
+          key: etat-${{ github.run_id }}
+          restore-keys: etat-
+      - run: pip install -q pillow numpy
+      - name: 1. Photos du 4e grossiste (nouvelles) recadrées et posées
+        continue-on-error: true
+        run: |
+          PHOTOS_G4=1 python -u scripts/photos_cadre.py
+          python -u scripts/quotidien_g4_photos.py
+          if [ "$(cat rapports/g4_nouvelles.txt)" != "0" ]; then python -u scripts/site_synchro.py --photos-marques; fi
+          git checkout -- config/photos_a_poser.json
+          if [ -n "$(git status --porcelain config/photos_cadrees_g4.json)" ]; then
+            git config user.name "qosmi-robot"; git config user.email "robot@users.noreply.github.com"
+            git add config/photos_cadrees_g4.json; git commit -q -m "Photos du 4e grossiste recadrées : passage du $(date +%d/%m/%Y)"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
+      - name: 2. Notes sur les fiches (profil)
+        continue-on-error: true
+        run: python -u scripts/fi_profils.py
+      - name: 3. Pyramide (2e image) des fiches nouvelles ou changées
+        continue-on-error: true
+        run: python -u scripts/pyramides.py --poser
+      - name: 4. Descriptions FR / NL / EN
+        continue-on-error: true
+        run: python -u scripts/site_synchro.py --textes
