@@ -14,8 +14,26 @@ print("::add-mask::" + code)
 ean = re.sub(r"\D", "", ev.get("ean") or "")
 final = float((ev.get("prix_final") or "0").replace(",", "."))
 jours = int(ev.get("jours") or 7)
-if len(code) < 8 or not ean or final <= 0:
-    raise SystemExit("code (8 caractères min.), ean et prix_final obligatoires")
+pct = float((ev.get("pourcentage") or "0").replace(",", ".") or 0)
+if len(code) < 8:
+    raise SystemExit("code de 8 caractères minimum")
+if pct:
+    # 03/12/2026 : code d'excuse « −X % sur la prochaine commande », toute la boutique, 1 utilisation
+    s = Shopify()
+    debut = dt.datetime.now(dt.timezone.utc)
+    r = s.gql("""mutation($d: DiscountCodeBasicInput!) { discountCodeBasicCreate(basicCodeDiscount: $d) {
+        codeDiscountNode { id } userErrors { field message } } }""", {"d": {
+        "title": "Geste commercial %d %% %s" % (pct, debut.strftime("%d/%m/%Y %H:%M")), "code": code, "startsAt": debut.isoformat(),
+        "endsAt": (debut + dt.timedelta(days=jours)).isoformat(),
+        "customerGets": {"value": {"percentage": pct / 100}, "items": {"all": True}},
+        "context": {"all": "ALL"}, "usageLimit": 1, "appliesOncePerCustomer": True,
+        "combinesWith": {"orderDiscounts": False, "productDiscounts": False, "shippingDiscounts": True}}})["discountCodeBasicCreate"]
+    if r["userErrors"]:
+        raise SystemExit("code refusé : %s" % r["userErrors"])
+    print("CODE CRÉÉ · −%g %% sur toute la commande · valable %d jours · 1 utilisation" % (pct, jours))
+    raise SystemExit(0)
+if not ean or final <= 0:
+    raise SystemExit("ean et prix_final obligatoires (ou pourcentage)")
 
 s = Shopify()
 v = s.gql('query($q: String!) { productVariants(first: 5, query: $q) { nodes { id title price product { title status } } } }',

@@ -13,6 +13,10 @@ on:
       prix_final:
         description: "Prix final TTC convenu"
         type: string
+      pourcentage:
+        description: "Remise en % sur toute la commande (code d'excuse) ; vide = prix convenu sur un EAN"
+        type: string
+        default: ""
       jours:
         description: "Validité en jours"
         type: string
