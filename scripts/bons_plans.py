@@ -12,19 +12,18 @@ sys.path.insert(0, ICI)
 
 DELAI_FR, DELAI_NL = "3 à 8 jours ouvrables", "3 tot 8 werkdagen"  # 20/11/2026
 TEXTE_FR = ("<p>Un peu plus de patience, un meilleur prix. Sur ces parfums, choisis le format marqué « Bon plan » "
-            "(ou la fiche marquée « Bon plan ») : on le commande spécialement pour toi "
-            "et il arrive chez toi sous %s. Parfums authentiques et neufs.</p>" % DELAI_FR)
+            "(ou la fiche marquée « Bon plan ») : on le commande spécialement pour toi. "
+            "Parfums authentiques et neufs.</p>")  # 03/12/2026 : sans délai (délais cachés)
 TEXTE_NL = ("<p>Iets meer geduld, een betere prijs. Kies bij deze parfums het formaat met „Koopje” "
-            "(of de fiche met „Koopje”): we bestellen het speciaal voor jou "
-            "en het is bij jou binnen %s. Originele, nieuwe parfums.</p>" % DELAI_NL)
+            "(of de fiche met „Koopje”): we bestellen het speciaal voor jou. "
+            "Originele, nieuwe parfums.</p>")
 SEO_FR = ("Bons plans parfums : des parfums originaux et neufs à prix plus doux, commandés spécialement pour toi. "
           "Livraison partout en Belgique.")
 SEO_NL = "Parfumkoopjes: originele, nieuwe parfums aan een zachtere prijs, speciaal voor jou besteld. Levering in heel België."
 
 # 22/11/2026 (Amine, version anglaise)
 TEXTE_EN = ("<p>A little more patience, a better price. On these fragrances, choose the size marked “Deal” "
-            "(or the product marked “Deal”): we order it specially for you, so it takes a few days longer than our "
-            "usual delivery times. Genuine, brand-new fragrances.</p>")
+            "(or the product marked “Deal”): we order it specially for you. Genuine, brand-new fragrances.</p>")
 SEO_EN = "Fragrance deals: genuine, brand-new fragrances at a gentler price, ordered specially for you."
 
 

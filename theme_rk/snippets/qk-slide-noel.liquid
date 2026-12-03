@@ -1,7 +1,7 @@
 {%- comment -%}
   Diapositive de Noël (03/12/2026, Amine : « enlève No Black Friday, c'est passé, mets un autre truc »), même mise en page
   que l'ancienne diapositive No Black Friday (classes qk-bf, rotation qk-bf.js). Parfums tirés des collections « Idées cadeaux »
-  (une fiche par marque, en vente, avec photo). Visible jusqu'au 24/12/2026 ; date limite « livré avant Noël » = 13/12
+  (une fiche par marque, en vente, avec photo). Visible jusqu'au 24/12/2026 ; (03/12 : plus de date limite affichée, délais cachés)
   (même règle que la barre noire de qk-annonces).
 {%- endcomment -%}
 {%- assign qk_lg = request.locale.iso_code -%}
@@ -14,9 +14,9 @@
       <span class="qk-bf__sur">{% if qk_lg == 'nl' %}Kerstmis 2026{% elsif qk_lg == 'en' %}Christmas 2026{% else %}Noël 2026{% endif %}</span>
       <h2 class="qk-bf__titre">{% if qk_lg == 'nl' %}Geef een<br>parfum{% elsif qk_lg == 'en' %}Give a<br>fragrance{% else %}Offre un<br>parfum{% endif %}</h2>
       <p class="qk-bf__intro">
-        {%- if qk_lg == 'nl' -%}Ideeën voor elk budget, 100&nbsp;% echte parfums.{% if qk_jour <= 20261213 %} Levering vóór Kerstmis: bestel uiterlijk zondag 13 december.{% elsif qk_jour <= 20261220 %} Bekijk de verwachte leverdatum op elke productpagina.{% endif %}
-        {%- elsif qk_lg == 'en' -%}Ideas for every budget, 100% authentic fragrances.{% if qk_jour <= 20261213 %} Delivered before Christmas: order by Sunday 13 December.{% elsif qk_jour <= 20261220 %} Check the estimated delivery date on each product page.{% endif %}
-        {%- else -%}Des idées pour tous les budgets, parfums 100&nbsp;% authentiques.{% if qk_jour <= 20261213 %} Livré avant Noël : commande au plus tard le dimanche 13 décembre.{% elsif qk_jour <= 20261220 %} Vérifie la date de livraison estimée sur chaque fiche.{% endif %}{%- endif -%}
+        {%- if qk_lg == 'nl' -%}Ideeën voor elk budget, 100&nbsp;% echte parfums.
+        {%- elsif qk_lg == 'en' -%}Ideas for every budget, 100% authentic fragrances.
+        {%- else -%}Des idées pour tous les budgets, parfums 100&nbsp;% authentiques.{%- endif -%}
       </p>
       <a class="qk-bf__bouton" href="{{ pages['idees-cadeaux-noel'].url | default: '/pages/idees-cadeaux-noel' }}">{% if qk_lg == 'nl' %}Bekijk de cadeau-ideeën{% elsif qk_lg == 'en' %}See gift ideas{% else %}Voir les idées cadeaux{% endif %}</a>
     </div>

@@ -52,7 +52,7 @@ PAGES = [
 <li><strong>Pologne</strong> : en point relais Mondial Relay 7,95 €.</li>
 </ul>
 <p>Le colis livré en point relais est déposé au point relais Mondial Relay le plus proche de l'adresse de livraison indiquée.</p>
-<p>4.2 Délai de livraison : <strong>{delai_total}</strong> en Belgique, <strong>{delai_etranger}</strong> aux Pays-Bas, au Luxembourg et en France, <strong>{delai_lointain}</strong> dans les autres pays, à compter de la confirmation du paiement. Pour certains articles commandés spécialement, comptez jusqu'à 2 jours ouvrables de plus : la date de livraison estimée est indiquée sur chaque fiche. Le délai de votre commande vous est confirmé dans l'e-mail de confirmation de commande. Sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat.</p>
+<p>4.2 Délai de livraison : sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat. Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
 <p>4.3 En cas de retard au-delà du délai convenu, vous pouvez nous demander de livrer dans un délai supplémentaire raisonnable ; à défaut, vous pouvez annuler la commande et être remboursé sans délai.</p>
 <p>4.4 Le colis est remis par un transporteur avec suivi, à l'adresse que vous indiquez. Vérifiez-la bien : un colis retourné pour adresse erronée ou non retiré peut être réexpédié contre de nouveaux frais de livraison.</p>
 <p>4.5 Le risque de perte ou d'endommagement vous est transféré quand vous, ou une personne que vous désignez autre que le transporteur, prenez physiquement possession du colis. Un colis visiblement abîmé doit si possible être refusé ou accepté avec réserves, et nous être signalé rapidement avec des photos.</p>
@@ -116,7 +116,7 @@ PAGES = [
 <li><strong>Polen</strong>: in een Mondial Relay-afhaalpunt € 7,95.</li>
 </ul>
 <p>Een pakket voor een afhaalpunt wordt afgeleverd in het Mondial Relay-afhaalpunt het dichtst bij het opgegeven leveringsadres.</p>
-<p>4.2 Levertermijn: <strong>{delai_total_nl}</strong> in België, <strong>{delai_etranger_nl}</strong> in Nederland, Luxemburg en Frankrijk, <strong>{delai_lointain_nl}</strong> in de andere landen, na bevestiging van de betaling. Voor sommige artikelen die we speciaal bestellen, reken op maximaal 2 werkdagen extra: de verwachte leverdatum staat op elke productpagina. De termijn van uw bestelling wordt bevestigd in de bevestigingsmail van uw bestelling. Tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd.</p>
+<p>4.2 Levertermijn: tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd. Zodra het pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
 <p>4.3 Bij vertraging na de overeengekomen termijn kunt u ons vragen binnen een redelijke bijkomende termijn te leveren; gebeurt dat niet, dan kunt u de bestelling annuleren en wordt u meteen terugbetaald.</p>
 <p>4.4 Het pakket wordt geleverd door een vervoerder met track-and-trace, op het adres dat u opgeeft. Controleer het goed: een pakket dat terugkomt wegens een fout adres of omdat het niet werd afgehaald, kan opnieuw worden verzonden tegen nieuwe verzendkosten.</p>
 <p>4.5 Het risico van verlies of beschadiging gaat op u over wanneer u, of een door u aangewezen persoon andere dan de vervoerder, het pakket fysiek in bezit neemt. Een zichtbaar beschadigd pakket weigert u best of aanvaardt u onder voorbehoud, en meldt u ons snel met foto's.</p>
@@ -152,23 +152,20 @@ PAGES = [
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Colis Qosmi en carton kraft prêts à partir" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
 <p><strong>Nous livrons dans 9 pays d'Europe, en point relais Mondial Relay ou à domicile.</strong> En point relais, le colis est déposé au point relais le plus proche de ton adresse.</p>
 <table>
-<thead><tr><th>Pays</th><th>Point relais</th><th>À domicile</th><th>Délai</th></tr></thead>
+<thead><tr><th>Pays</th><th>Point relais</th><th>À domicile</th></tr></thead>
 <tbody>
-<tr><td>Belgique</td><td>{frais_livraison}, offerte dès 2 articles</td><td>6,95 €</td><td>{delai_total}</td></tr>
-<tr><td>Pays-Bas</td><td>3,95 €, offerte dès 2 articles</td><td>–</td><td>{delai_etranger}</td></tr>
-<tr><td>Luxembourg</td><td>3,95 €, offerte dès 2 articles</td><td>12,95 €</td><td>{delai_etranger}</td></tr>
-<tr><td>France</td><td>4,95 €</td><td>12,95 €</td><td>{delai_etranger}</td></tr>
-<tr><td>Espagne</td><td>5,95 €</td><td>12,95 €</td><td>{delai_lointain}</td></tr>
-<tr><td>Portugal</td><td>5,95 €</td><td>12,95 €</td><td>{delai_lointain}</td></tr>
-<tr><td>Italie</td><td>5,95 €</td><td>–</td><td>{delai_lointain}</td></tr>
-<tr><td>Allemagne</td><td>7,95 €</td><td>12,95 €</td><td>{delai_lointain}</td></tr>
-<tr><td>Pologne</td><td>7,95 €</td><td>–</td><td>{delai_lointain}</td></tr>
+<tr><td>Belgique</td><td>{frais_livraison}, offerte dès 2 articles</td><td>6,95 €</td></tr>
+<tr><td>Pays-Bas</td><td>3,95 €, offerte dès 2 articles</td><td>–</td></tr>
+<tr><td>Luxembourg</td><td>3,95 €, offerte dès 2 articles</td><td>12,95 €</td></tr>
+<tr><td>France</td><td>4,95 €</td><td>12,95 €</td></tr>
+<tr><td>Espagne</td><td>5,95 €</td><td>12,95 €</td></tr>
+<tr><td>Portugal</td><td>5,95 €</td><td>12,95 €</td></tr>
+<tr><td>Italie</td><td>5,95 €</td><td>–</td></tr>
+<tr><td>Allemagne</td><td>7,95 €</td><td>12,95 €</td></tr>
+<tr><td>Pologne</td><td>7,95 €</td><td>–</td></tr>
 </tbody>
 </table>
 <p>Prix TVA comprise, par commande.</p>
-<h2>Délais</h2>
-<p>Les délais se comptent en jours ouvrables à partir de la confirmation du paiement. Pour certains articles commandés spécialement, comptez jusqu'à 2 jours ouvrables de plus : la date de livraison estimée est indiquée sur chaque fiche.</p>
-<p>Le délai de votre commande vous est confirmé dans l'e-mail de confirmation de commande.</p>
 <h2>Suivi</h2>
 <p>Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
 <h2>Un souci avec votre colis ?</h2>
@@ -178,23 +175,20 @@ PAGES = [
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Qosmi-pakketten in kraftkarton klaar voor verzending" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
 <p><strong>Wij leveren in 9 Europese landen, in een Mondial Relay-afhaalpunt of aan huis.</strong> Bij levering in een afhaalpunt komt het pakket in het afhaalpunt het dichtst bij je adres.</p>
 <table>
-<thead><tr><th>Land</th><th>Afhaalpunt</th><th>Aan huis</th><th>Termijn</th></tr></thead>
+<thead><tr><th>Land</th><th>Afhaalpunt</th><th>Aan huis</th></tr></thead>
 <tbody>
-<tr><td>België</td><td>{frais_livraison_nl}, gratis vanaf 2 artikelen</td><td>€ 6,95</td><td>{delai_total_nl}</td></tr>
-<tr><td>Nederland</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>–</td><td>{delai_etranger_nl}</td></tr>
-<tr><td>Luxemburg</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>€ 12,95</td><td>{delai_etranger_nl}</td></tr>
-<tr><td>Frankrijk</td><td>€ 4,95</td><td>€ 12,95</td><td>{delai_etranger_nl}</td></tr>
-<tr><td>Spanje</td><td>€ 5,95</td><td>€ 12,95</td><td>{delai_lointain_nl}</td></tr>
-<tr><td>Portugal</td><td>€ 5,95</td><td>€ 12,95</td><td>{delai_lointain_nl}</td></tr>
-<tr><td>Italië</td><td>€ 5,95</td><td>–</td><td>{delai_lointain_nl}</td></tr>
-<tr><td>Duitsland</td><td>€ 7,95</td><td>€ 12,95</td><td>{delai_lointain_nl}</td></tr>
-<tr><td>Polen</td><td>€ 7,95</td><td>–</td><td>{delai_lointain_nl}</td></tr>
+<tr><td>België</td><td>{frais_livraison_nl}, gratis vanaf 2 artikelen</td><td>€ 6,95</td></tr>
+<tr><td>Nederland</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>–</td></tr>
+<tr><td>Luxemburg</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>€ 12,95</td></tr>
+<tr><td>Frankrijk</td><td>€ 4,95</td><td>€ 12,95</td></tr>
+<tr><td>Spanje</td><td>€ 5,95</td><td>€ 12,95</td></tr>
+<tr><td>Portugal</td><td>€ 5,95</td><td>€ 12,95</td></tr>
+<tr><td>Italië</td><td>€ 5,95</td><td>–</td></tr>
+<tr><td>Duitsland</td><td>€ 7,95</td><td>€ 12,95</td></tr>
+<tr><td>Polen</td><td>€ 7,95</td><td>–</td></tr>
 </tbody>
 </table>
 <p>Prijzen inclusief btw, per bestelling.</p>
-<h2>Termijnen</h2>
-<p>De termijnen gelden in werkdagen vanaf de bevestiging van de betaling. Voor sommige artikelen die we speciaal bestellen, reken op maximaal 2 werkdagen extra: de verwachte leverdatum staat op elke productpagina.</p>
-<p>De termijn van uw bestelling wordt bevestigd in de bevestigingsmail van uw bestelling.</p>
 <h2>Track-and-trace</h2>
 <p>Zodra uw pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
 <h2>Een probleem met uw pakket?</h2>

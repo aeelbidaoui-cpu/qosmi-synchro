@@ -21,21 +21,21 @@ function livraison() {
   const j = f(lundi + 3 * 864e5), v = f(lundi + 4 * 864e5);
   return NL ? 'bij jou geleverd tussen ' + j + ' en ' + v : 'livré chez toi entre le ' + j + ' et le ' + v;
 }
-const LIVRE = livraison();
+// 03/12/2026 (Amine) : plus aucun délai ni date de livraison affiché sur le site (livraison() n'est plus utilisée).
 const TEXTE = NL
-  ? '<strong>Koopje</strong> — speciaal voor jou besteld, ' + LIVRE + '. Zelfde originele parfum, lagere prijs.'
-  : '<strong>Bon plan</strong> — commandé spécialement pour toi, ' + LIVRE + '. Même parfum authentique, prix plus doux.';
+  ? '<strong>Koopje</strong> — speciaal voor jou besteld. Zelfde originele parfum, lagere prijs.'
+  : '<strong>Bon plan</strong> — commandé spécialement pour toi. Même parfum authentique, prix plus doux.';
 const TEXTE_FICHE = NL
-  ? '<strong>Koopje</strong> — speciaal voor jou besteld, ' + LIVRE + '. Origineel en nieuw parfum.'
-  : '<strong>Bon plan</strong> — commandé spécialement pour toi, ' + LIVRE + '. Parfum authentique et neuf.';
+  ? '<strong>Koopje</strong> — speciaal voor jou besteld. Origineel en nieuw parfum.'
+  : '<strong>Bon plan</strong> — commandé spécialement pour toi. Parfum authentique et neuf.';
 const estBonPlan = (v) => MOTS.some((m) => (v || '').includes(m));
 // 29/11/2026 (Amine : « mettre livraison en 24h sur ceux qu'on a au dépôt ») : format « 100 ml · En stock » = notre
 // stock propre. On écrit « expédié sous 24 h » (vrai) et pas « livré en 24 h » (l'envoi prend ensuite quelques jours).
 const MOTS_DEPOT = [' · En stock', ' · Op voorraad'];
 const estDepot = (v) => MOTS_DEPOT.some((m) => (v || '').includes(m));
 const TEXTE_DEPOT = NL
-  ? '<strong>Bij ons op voorraad</strong> — binnen 24 u verzonden (werkdagen). Afhalen mogelijk.'
-  : '<strong>En stock chez nous</strong> — expédié sous 24 h (jours ouvrables). Retrait possible.';
+  ? '<strong>Bij ons op voorraad</strong>. Afhalen mogelijk.'
+  : '<strong>En stock chez nous</strong>. Retrait possible.';
 
 function poserNote(apres, texte, genre) {
   const parent = apres.parentElement;

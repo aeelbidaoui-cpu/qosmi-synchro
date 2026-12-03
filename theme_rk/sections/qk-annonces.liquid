@@ -12,7 +12,7 @@
   puis « livraison avant Noël non garantie » du 14 au 20/12, puis « livraison début janvier » du 21/12 au 03/01.
   (Grossiste principal fermé 23-27/12, 31/12, 01/01 ; date limite = commande grossiste du lundi 14/12 + 2 jours de marge.) {%- endcomment -%}
 {%- assign qk_lg = request.locale.iso_code -%}
-{%- if qk_jb >= 20261202 and qk_jb <= 20270103 -%}
+{%- comment -%} 03/12/2026 (Amine) : délais de livraison cachés partout → barre des fêtes coupée {%- endcomment -%}{%- if false -%}
 <div class="qk-noel-barre" style="display:block;background:#111;color:#fff;text-align:center;padding:9px 16px;font-size:14px;letter-spacing:.02em;line-height:1.35">
 {%- if qk_jb <= 20261213 -%}
   {%- if qk_lg == 'nl' -%}<strong>Levering vóór Kerstmis</strong> – bestel uiterlijk zondag 13 december
@@ -37,7 +37,7 @@
         {%- assign qk_j = 'now' | date: '%Y%m%d' | plus: 0 -%}
         {%- comment -%} 25/11/2026 (Amine) : « No Black Friday », en tête du bandeau jusqu'au 06/12/2026 {%- endcomment -%}{%- assign qk_nbf = collections['no-black-friday'] -%}{%- if qk_j <= 20261202 and qk_nbf and qk_nbf.products_count > 0 -%}<li class="qk-annonces__msg"><a href="{{ qk_nbf.url }}" style="color:inherit"><strong>NO BLACK FRIDAY</strong> – {% if request.locale.iso_code == 'nl' %}Eerlijke prijzen, het hele jaar door{% elsif request.locale.iso_code == 'en' %}Fair prices all year round{% else %}Des prix justes toute l'année{% endif %}</a></li>{%- endif -%}
         {%- comment -%} 18/11/2026 (Amine) : message « Noël : commande avant le… » retiré du bandeau {%- endcomment -%}
-        {%- comment -%} 02/12/2026 (Amine) : affluence des fêtes, jusqu'au 03/01/2027 {%- endcomment -%}{%- if qk_j <= 20270103 -%}<li class="qk-annonces__msg">{% if request.locale.iso_code == 'nl' %}Feestdagen: drukte, reken op 1 tot 2 dagen extra{% elsif request.locale.iso_code == 'en' %}Holiday rush: allow 1 to 2 extra days{% else %}Fêtes : forte affluence, comptez 1 à 2 jours de plus{% endif %}</li>{%- endif -%}
+        {%- comment -%} 02/12/2026 (Amine) : affluence des fêtes, jusqu'au 03/01/2027 {%- endcomment -%}{%- if false -%}<li class="qk-annonces__msg">{% if request.locale.iso_code == 'nl' %}Feestdagen: drukte, reken op 1 tot 2 dagen extra{% elsif request.locale.iso_code == 'en' %}Holiday rush: allow 1 to 2 extra days{% else %}Fêtes : forte affluence, comptez 1 à 2 jours de plus{% endif %}</li>{%- endif -%}
         {%- for m in qk_msgs -%}
           {%- assign t = m | strip -%}
           {%- if t != blank -%}<li class="qk-annonces__msg">{{ t }}</li>{%- endif -%}

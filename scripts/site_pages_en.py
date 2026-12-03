@@ -46,7 +46,7 @@ PAGES_EN = {
 <li><strong>Poland</strong>: Mondial Relay pick-up point €7.95.</li>
 </ul>
 <p>A parcel for pick-up point delivery is left at the Mondial Relay pick-up point closest to the delivery address provided.</p>
-<p>4.2 Delivery time: <strong>{delai_total_en}</strong> in Belgium, <strong>{delai_etranger_en}</strong> in the Netherlands, Luxembourg and France, <strong>{delai_lointain_en}</strong> in the other countries, from confirmation of payment. Some items ordered specially for you can take up to 2 more working days: the estimated delivery date is shown on each product page. Your order's delivery time is confirmed in the order confirmation email. Unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded.</p>
+<p>4.2 Delivery time: unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>
 <p>4.3 If delivery is late beyond the agreed time, you may ask us to deliver within a reasonable additional period; failing that, you may cancel the order and be refunded without delay.</p>
 <p>4.4 The parcel is handed over by a carrier with tracking, at the address you provide. Please check it carefully: a parcel returned because of a wrong address or not collected may be re-sent for new delivery costs.</p>
 <p>4.5 The risk of loss or damage passes to you when you, or a person you designate other than the carrier, take physical possession of the parcel. A visibly damaged parcel should, where possible, be refused or accepted with reservations, and reported to us quickly with photos.</p>
@@ -80,23 +80,20 @@ PAGES_EN = {
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Qosmi parcels in kraft cardboard ready to ship" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
 <p><strong>We deliver to 9 European countries, to a Mondial Relay pick-up point or to your door.</strong> With pick-up point delivery, the parcel is left at the pick-up point closest to your address.</p>
 <table>
-<thead><tr><th>Country</th><th>Pick-up point</th><th>Home delivery</th><th>Delivery time</th></tr></thead>
+<thead><tr><th>Country</th><th>Pick-up point</th><th>Home delivery</th></tr></thead>
 <tbody>
-<tr><td>Belgium</td><td>{frais_livraison_en}, free from 2 items</td><td>€6.95</td><td>{delai_total_en}</td></tr>
-<tr><td>Netherlands</td><td>€3.95, free from 2 items</td><td>–</td><td>{delai_etranger_en}</td></tr>
-<tr><td>Luxembourg</td><td>€3.95, free from 2 items</td><td>€12.95</td><td>{delai_etranger_en}</td></tr>
-<tr><td>France</td><td>€4.95</td><td>€12.95</td><td>{delai_etranger_en}</td></tr>
-<tr><td>Spain</td><td>€5.95</td><td>€12.95</td><td>{delai_lointain_en}</td></tr>
-<tr><td>Portugal</td><td>€5.95</td><td>€12.95</td><td>{delai_lointain_en}</td></tr>
-<tr><td>Italy</td><td>€5.95</td><td>–</td><td>{delai_lointain_en}</td></tr>
-<tr><td>Germany</td><td>€7.95</td><td>€12.95</td><td>{delai_lointain_en}</td></tr>
-<tr><td>Poland</td><td>€7.95</td><td>–</td><td>{delai_lointain_en}</td></tr>
+<tr><td>Belgium</td><td>{frais_livraison_en}, free from 2 items</td><td>€6.95</td></tr>
+<tr><td>Netherlands</td><td>€3.95, free from 2 items</td><td>–</td></tr>
+<tr><td>Luxembourg</td><td>€3.95, free from 2 items</td><td>€12.95</td></tr>
+<tr><td>France</td><td>€4.95</td><td>€12.95</td></tr>
+<tr><td>Spain</td><td>€5.95</td><td>€12.95</td></tr>
+<tr><td>Portugal</td><td>€5.95</td><td>€12.95</td></tr>
+<tr><td>Italy</td><td>€5.95</td><td>–</td></tr>
+<tr><td>Germany</td><td>€7.95</td><td>€12.95</td></tr>
+<tr><td>Poland</td><td>€7.95</td><td>–</td></tr>
 </tbody>
 </table>
 <p>Prices include VAT, per order.</p>
-<h2>Delivery times</h2>
-<p>Delivery times are counted in working days from confirmation of payment. Some items ordered specially for you can take up to 2 more working days: the estimated delivery date is shown on each product page.</p>
-<p>Your order's delivery time is confirmed in the order confirmation email.</p>
 <h2>Tracking</h2>
 <p>As soon as your parcel ships, you receive an email with the tracking link.</p>
 <h2>A problem with your parcel?</h2>
