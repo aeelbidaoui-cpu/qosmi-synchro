@@ -1147,3 +1147,9 @@ body:has(.qk-profil) .qk-desc-profil { display: none; }
 /* 03/12/2026 (Amine : « pourquoi ya ce bug ») : sur les cartes produit à 3 images ou plus, les flèches du diaporama
    s'affichaient au-dessus de la photo et la poussaient vers le bas. Les cartes n'ont pas besoin de flèches. */
 product-card slideshow-arrows, .card-gallery slideshow-arrows, product-card .slideshow-control { display: none !important; }
+
+/* 03/12/2026 (Amine : « c'est pas beau ») : diapositive de Noël — titre plus petit et jamais coupé au milieu d'un mot
+   (« PARFU / M »), deux lignes nettes : « OFFRE UN » / « PARFUM ». */
+.qk-noel .qk-bf__titre { font-size: clamp(2.6rem, 4.8vw, 5.2rem); line-height: 0.95; overflow-wrap: normal; word-break: keep-all; hyphens: none; white-space: nowrap; }
+.qk-noel .qk-bf__intro { max-width: 34ch; }
+@media (max-width: 749px) { .qk-noel .qk-bf__titre { font-size: 2.6rem; } }

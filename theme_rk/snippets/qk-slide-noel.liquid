@@ -7,7 +7,7 @@
 {%- assign qk_lg = request.locale.iso_code -%}
 {%- assign qk_jour = 'now' | date: '%Y%m%d' | plus: 0 -%}
 {%- if qk_jour >= 20261203 and qk_jour <= 20261224 -%}
-<div class="qk-hero qk-carrousel__slide qk-bf" role="group" aria-roledescription="{% if qk_lg == 'nl' %}dia{% elsif qk_lg == 'en' %}slide{% else %}diapositive{% endif %}" aria-label="{% if qk_lg == 'nl' %}Kerstmis{% elsif qk_lg == 'en' %}Christmas{% else %}Noël{% endif %}">
+<div class="qk-hero qk-carrousel__slide qk-bf qk-noel" role="group" aria-roledescription="{% if qk_lg == 'nl' %}dia{% elsif qk_lg == 'en' %}slide{% else %}diapositive{% endif %}" aria-label="{% if qk_lg == 'nl' %}Kerstmis{% elsif qk_lg == 'en' %}Christmas{% else %}Noël{% endif %}">
   <span class="qk-bf__fond" aria-hidden="true">{% if qk_lg == 'nl' %}VROLIJK KERSTFEEST · VROLIJK KERSTFEEST · VROLIJK KERSTFEEST{% elsif qk_lg == 'en' %}MERRY CHRISTMAS · MERRY CHRISTMAS · MERRY CHRISTMAS{% else %}JOYEUX NOËL · JOYEUX NOËL · JOYEUX NOËL{% endif %}</span>
   <div class="qk-largeur qk-bf__cadre">
     <div class="qk-bf__texte">
