@@ -12,9 +12,7 @@ ev = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8")).get("inp
 nom = "#" + re.sub(r"[^0-9]", "", ev.get("fiche") or "")
 s = Shopify()
 LIRE = """query($q: String!) { orders(first: 1, query: $q) { nodes { id name displayFulfillmentStatus
-  shippingLines(first: 5) { nodes { id title source originalPriceSet { shopMoney { amount } } } }
-  fulfillmentOrders(first: 10) { nodes { id status requestStatus deliveryMethod { methodType }
-    supportedActions { action } } } } } }"""
+  shippingLines(first: 5) { nodes { id title source originalPriceSet { shopMoney { amount } } } } } } }"""
 
 
 def etat(titre):
@@ -25,9 +23,6 @@ def etat(titre):
     print("== %s : %s · envoi %s" % (titre, o["name"], o["displayFulfillmentStatus"]))
     for l in o["shippingLines"]["nodes"]:
         print("   ligne de livraison : %s (%s) %s €" % (l["title"], l["source"], l["originalPriceSet"]["shopMoney"]["amount"]))
-    for f in o["fulfillmentOrders"]["nodes"]:
-        print("   ordre d'expédition : %s · %s · %s · actions %s" % (f["status"], f["requestStatus"], f["deliveryMethod"]["methodType"],
-              ",".join(a["action"] for a in f["supportedActions"])))
     return o
 
 
