@@ -1,13 +1,13 @@
 {%- comment -%}
   Diapositive « No Black Friday » (25/11/2026, Amine : « je veux faire comme eux », exemple my-origines.com) : pas de remise,
   le message est « des prix justes toute l'année ». Collection no-black-friday (étiquette meilleur-prix, mise à jour chaque
-  heure), visible jusqu'au 06/12/2026 inclus. Ancienne diapositive Black Friday annulée le 20/11/2026.
+  heure), retirée le 03/12/2026 (Amine : « c'est passé »), remplacée par qk-slide-noel. Ancienne diapositive Black Friday annulée le 20/11/2026.
 {%- endcomment -%}
 {%- assign qk_nl = false -%}
 {%- if request.locale.iso_code == 'nl' -%}{%- assign qk_nl = true -%}{%- endif -%}{%- assign qk_en = false -%}{%- if request.locale.iso_code == 'en' -%}{%- assign qk_en = true -%}{%- endif -%}
 {%- assign qk_bf = collections['no-black-friday'] -%}
 {%- assign qk_jour = 'now' | date: '%Y%m%d' | plus: 0 -%}
-{%- if qk_bf and qk_bf.products_count > 0 and qk_jour <= 20261206 -%}
+{%- if qk_bf and qk_bf.products_count > 0 and qk_jour <= 20261202 -%}
 <div class="qk-hero qk-carrousel__slide qk-bf" role="group" aria-roledescription="{% if qk_nl %}dia{% elsif qk_en %}slide{% else %}diapositive{% endif %}" aria-label="No Black Friday">
   <span class="qk-bf__fond" aria-hidden="true">NO BLACK FRIDAY · NO BLACK FRIDAY · NO BLACK FRIDAY</span>
   <div class="qk-largeur qk-bf__cadre">
