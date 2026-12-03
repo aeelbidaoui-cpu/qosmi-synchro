@@ -493,5 +493,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-05-bio-ropion-1.jpg"
   ]
+ },
+ "06-mat-tonka": {
+  "meta": 28,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-05T12:30:00+01:00",
+  "date": "2026-12-05",
+  "creneau": "12:30",
+  "n": 36,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-06-mat-tonka-1.jpg"
+  ]
+ },
+ "07-sel-fraiches": {
+  "meta": 29,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-05T18:30:00+01:00",
+  "date": "2026-12-05",
+  "creneau": "18:30",
+  "n": 37,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-07-sel-fraiches-1.jpg"
+  ]
  }
 }

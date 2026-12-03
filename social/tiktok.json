@@ -28,5 +28,11 @@
   "source": "05-bio-ropion",
   "statut": "scheduled",
   "zernio": "6b0fd41d193ffa6a8dbf2499"
+ },
+ "2026-12-05": {
+  "programme": "2026-12-05T19:00:00+01:00",
+  "source": "07-sel-fraiches",
+  "statut": "scheduled",
+  "zernio": "6b1166a9376a80d788b09333"
  }
 }
