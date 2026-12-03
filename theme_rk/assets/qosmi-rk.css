@@ -1153,3 +1153,7 @@ product-card slideshow-arrows, .card-gallery slideshow-arrows, product-card .sli
 .qk-noel .qk-bf__titre { font-size: clamp(2.6rem, 4.8vw, 5.2rem); line-height: 0.95; overflow-wrap: normal; word-break: keep-all; hyphens: none; white-space: nowrap; }
 .qk-noel .qk-bf__intro { max-width: 34ch; }
 @media (max-width: 749px) { .qk-noel .qk-bf__titre { font-size: 2.6rem; } }
+/* 03/12/2026 (Amine : sur iPhone, la 1re image du carrousel glisse puis plus rien) : sur écran tactile le geste horizontal est
+   géré par le script du carrousel (Safari ne fait plus le défilement horizontal lui-même) ; le doigt garde le défilement vertical de la page. */
+.qk-carrousel--tactile .qk-carrousel__piste { touch-action: pan-y; }
+.qk-carrousel__piste.is-glisse { scroll-snap-type: none; scroll-behavior: auto; }
