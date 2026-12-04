@@ -38,26 +38,14 @@ except Exception as e:
 if ESSAI:
     sys.exit(0)
 
-ECRIRE = """mutation($id: ID!, $profile: DeliveryProfileInput!) {
-  deliveryProfileUpdate(id: $id, profile: $profile) { profile { id } userErrors { field message } } }"""
-for p in profils:
-    a_suppr, a_maj = [], []
-    for g in p["profileLocationGroups"]:
-        for z in g["locationGroupZones"]["nodes"]:
-            pays = [c["code"]["countryCode"] for c in z["zone"]["countries"]]
-            if not pays or not (set(pays) & ARRET):
-                continue
-            garde = [c for c in pays if c and c not in ARRET]
-            if not garde:
-                a_suppr.append(z["zone"]["id"]); print("   zone supprimée :", z["zone"]["name"], pays)
-            else:
-                a_maj.append((g["locationGroup"]["id"], z["zone"]["id"], z["zone"]["name"], garde, sorted(set(pays) & ARRET)))
-    if a_suppr:
-        r = s.gql(ECRIRE, {"id": p["id"], "profile": {"zonesToDelete": a_suppr}})["deliveryProfileUpdate"]
-        if r["userErrors"]: sys.exit("REFUS : " + json.dumps(r["userErrors"], ensure_ascii=False))
-    for gid, zid, nom, garde, retires in a_maj:
-        # une zone mixte : on la vide des pays arrêtés en la recréant avec les pays gardés
-        sys.exit("Zone mixte %s (%s + %s) : à traiter à part" % (nom, garde, retires))
-etat = s.gql(LIRE)["deliveryProfiles"]["nodes"]
-reste = sorted({c["code"]["countryCode"] for p in etat for g in p["profileLocationGroups"] for z in g["locationGroupZones"]["nodes"] for c in z["zone"]["countries"]} - {None})
-print("Pays encore livrés :", ",".join(reste))
+# Les pays hors Belgique sont servis par les marchés Shopify (un marché par pays) : on désactive les 5 marchés.
+NOMS = {"ES": "Espagne", "PT": "Portugal", "IT": "Italie", "DE": "Allemagne", "PL": "Pologne"}
+mk = s.gql("""{ markets(first: 20) { nodes { id name status regions(first: 5) { nodes { ... on MarketRegionCountry { code } } } } } }""")["markets"]["nodes"]
+for m in mk:
+    codes = {r.get("code") for r in m["regions"]["nodes"]}
+    if not codes or not codes <= ARRET:
+        continue
+    r = s.gql("""mutation($id: ID!, $i: MarketUpdateInput!) { marketUpdate(id: $id, input: $i) { market { name status } userErrors { field message } } }""",
+              {"id": m["id"], "i": {"status": "DRAFT"}})["marketUpdate"]
+    print("Marché %s : %s" % (m["name"], r["userErrors"] or r["market"]["status"]))
+print("Pays livrables (shop) :", ",".join(s.gql("{ shop { shipsToCountries } }")["shop"]["shipsToCountries"]))
