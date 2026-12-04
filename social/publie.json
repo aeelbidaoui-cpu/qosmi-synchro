@@ -523,5 +523,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-07-sel-fraiches-1.jpg"
   ]
+ },
+ "08-anniv-eausauvage": {
+  "meta": 32,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-06T12:30:00+01:00",
+  "date": "2026-12-06",
+  "creneau": "12:30",
+  "n": 38,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-08-anniv-eausauvage-1.jpg"
+  ]
+ },
+ "10-pdj-fahrenheit": {
+  "meta": 33,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-06T18:30:00+01:00",
+  "date": "2026-12-06",
+  "creneau": "18:30",
+  "n": 40,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-10-pdj-fahrenheit-1.jpg"
+  ]
  }
 }

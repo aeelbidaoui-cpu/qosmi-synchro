@@ -40,5 +40,11 @@
   "source": "10-pdj-fahrenheit",
   "statut": "scheduled",
   "zernio": "6b11b4f16867484dc444a21c"
+ },
+ "2026-12-07": {
+  "programme": "2026-12-07T19:00:00+01:00",
+  "source": "12-conseil-superposer",
+  "statut": "scheduled",
+  "zernio": "6b131469ffd977de1b51f782"
  }
 }

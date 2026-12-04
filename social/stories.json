@@ -404,5 +404,31 @@
   "zernio": "meta-31",
   "programme": "2026-12-05T18:00:00+01:00",
   "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-05-18h00.jpg"
+ },
+ "2026-12-06 11:00": {
+  "sorte": "bon_plan",
+  "langue": "fr",
+  "titre": "Xerjoff Casamorati 1888 Mefisto Gentiluomo — Eau de Parfum pour homme",
+  "parfums": [
+   "xerjoff-casamorati-1888-mefisto-gentiluomo-eau-de-parfum-pour-homme"
+  ],
+  "date": "2026-12-06",
+  "creneau": "11:00",
+  "zernio": "meta-34",
+  "programme": "2026-12-06T11:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-06-11h00.jpg"
+ },
+ "2026-12-06 18:00": {
+  "sorte": "soir",
+  "langue": "fr",
+  "titre": "Rasasi Hawas Diva — Eau de Parfum pour femme",
+  "parfums": [
+   "rasasi-hawas-diva-eau-de-parfum-pour-femme"
+  ],
+  "date": "2026-12-06",
+  "creneau": "18:00",
+  "zernio": "meta-35",
+  "programme": "2026-12-06T18:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-06-18h00.jpg"
  }
 }
