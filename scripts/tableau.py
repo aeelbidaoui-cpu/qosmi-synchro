@@ -63,7 +63,7 @@ def fournisseur(sku):
 # ------------------------------------------------------------------------------------------------ site (Shopify)
 Q_COMMANDES = """query($q: String!, $a: String) { orders(first: 100, after: $a, query: $q, sortKey: CREATED_AT, reverse: true) {
   pageInfo { hasNextPage endCursor }
-  nodes { id name createdAt cancelledAt test displayFinancialStatus displayFulfillmentStatus
+  nodes { id name createdAt cancelledAt closed test displayFinancialStatus displayFulfillmentStatus
     totalPriceSet { shopMoney { amount } } totalShippingPriceSet { shopMoney { amount } }
     shippingAddress { countryCodeV2 } shippingLine { title }
     lineItems(first: 30) { nodes { title variantTitle sku quantity currentQuantity
@@ -262,7 +262,8 @@ def main():
             if o.get("displayFinancialStatus") in ("PAID", "PARTIALLY_REFUNDED", "PARTIALLY_PAID"):
                 compter(cmd, "site")
             if o.get("displayFulfillmentStatus") in ("UNFULFILLED", "PARTIALLY_FULFILLED", "IN_PROGRESS", "ON_HOLD", "SCHEDULED") \
-                    and o.get("displayFinancialStatus") in ("PAID", "PARTIALLY_PAID", "AUTHORIZED"):
+                    and o.get("displayFinancialStatus") in ("PAID", "PARTIALLY_PAID", "AUTHORIZED") \
+                    and not o.get("closed") and not o.get("cancelledAt"):  # 04/12/2026 : commande archivée (ex. #1004 remboursée) = réglée
                 blocs["commandes"]["site"].append(cmd)
                 age = (maintenant - dt.datetime.fromisoformat(cmd["date"].replace("Z", "+00:00"))).days
                 if age >= 3:
