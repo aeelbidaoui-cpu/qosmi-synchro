@@ -182,7 +182,7 @@ EN.update({
  "Flacons de parfum sur une console en marbre, pétales séchés et branche d'olivier": "Perfume bottles on a marble console, dried petals and an olive branch",
  "Toutes les marques": "All brands", "Flacon de parfum sur une fourrure blanche": "Perfume bottle on white fur",
  "Nos marques": "Our brands",
- "<p>Chaque parfum est neuf et d'origine. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France, offerte en point relais dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.</p>": "<p>Every fragrance is brand-new and genuine. Delivered in Belgium, the Netherlands, Luxembourg and France, free pick-up point delivery from 2 items in Belgium, the Netherlands and Luxembourg.</p>",
+ "<p>Chaque parfum est neuf et d'origine. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.</p>": "<p>Every fragrance is brand-new and genuine. Delivered in Belgium, the Netherlands, Luxembourg and France.</p>",
  "100 % authentique": "100% authentic", "Reflets dorés d'un flacon de parfum": "Golden reflections of a perfume bottle",
  "Besoin d'idées ?": "Need ideas?", "<p>Guides, conseils et parfums du jour pour t'aider à trouver le tien.</p>": "<p>Guides, tips and fragrances of the day to help you find yours.</p>",
  "Diagnostic olfactif": "Scent profile", "Idées cadeaux de Noël": "Christmas gift ideas", "Lexique du parfum": "Fragrance glossary",

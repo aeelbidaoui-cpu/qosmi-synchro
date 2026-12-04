@@ -836,8 +836,8 @@ def construire(fichiers, marques):
                     b["settings"]["text"] = "<h3>Tu aimeras aussi</h3>"
     cartes(d)
     d["sections"]["qk_amb"] = ambiance(6, "Flacon de parfum sur une fourrure blanche", "gauche",
-        ("Qosmi", "100 % authentique", "Chaque parfum est neuf et d'origine. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France, offerte en point relais dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.", "Nos marques"),
-        ("Qosmi", "100% origineel", "Elk parfum is nieuw en origineel. Levering in België, Nederland, Luxemburg en Frankrijk, gratis in een afhaalpunt vanaf 2 artikelen in België, Nederland en Luxemburg.", "Onze merken"),
+        ("Qosmi", "100 % authentique", "Chaque parfum est neuf et d'origine. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.", "Nos marques"),
+        ("Qosmi", "100% origineel", "Elk parfum is nieuw en origineel. Levering in België, Nederland, Luxemburg en Frankrijk.", "Onze merken"),
         "/pages/marques")
     d["order"] = [k for k in d["order"] if k != "qk_amb"] + ["qk_amb"]
     # « Préviens-moi quand il revient » (12/11/2026) : la section se place d'elle-même sous le bouton d'achat
