@@ -11,7 +11,7 @@ on:
       action:
         description: "catalogue (dépose dans Supabase) ou catalogue-essai (lecture seule)"
         type: choice
-        options: [catalogue-essai, catalogue, diagnostic, activer-essai, activer, stock-propre-essai, stock-propre-fusion, marques-candidates, b2b-essai, b2b, pros-essai, pros, supprimer-essai]
+        options: [verif, catalogue-essai, catalogue, diagnostic, activer-essai, activer, stock-propre-essai, stock-propre-fusion, marques-candidates, b2b-essai, b2b, pros-essai, pros, supprimer-essai]
         default: catalogue-essai
 
 permissions:
@@ -41,7 +41,8 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
           # passage planifié : pas d'entrée, donc vrai chargement
-          if [ "${{ inputs.action }}" = "catalogue-essai" ]; then python -u scripts/wholesale_catalogue.py --essai
+          if [ "${{ inputs.action }}" = "verif" ]; then python -u scripts/wholesale_verif.py
+          elif [ "${{ inputs.action }}" = "catalogue-essai" ]; then python -u scripts/wholesale_catalogue.py --essai
           elif [ "${{ inputs.action }}" = "diagnostic" ]; then python -u scripts/wholesale_shopify.py --diagnostic
           elif [ "${{ inputs.action }}" = "activer-essai" ]; then python -u scripts/wholesale_shopify.py --activer --essai
           elif [ "${{ inputs.action }}" = "activer" ]; then python -u scripts/wholesale_shopify.py --activer
