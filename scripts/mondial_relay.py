@@ -9,7 +9,12 @@ Pour chaque commande payée et pas encore expédiée, livrée en point relais Mo
      GitHub GMAIL_APP_PASSWORD, saisi par Amine) ; jamais dans le dépôt ni dans les journaux : données personnelles ;
   4. marque la commande expédiée dans Shopify avec le numéro de suivi : le client reçoit l'e-mail d'expédition.
 
-Chaque étiquette est facturée par Mondial Relay : rien n'est créé sans que l'action soit lancée exprès.
+Chaque étiquette est facturée par Mondial Relay.
+04/12/2026 (Amine : « oui ok », « quand je marque prêt ») : mode automatique. Quand Amine ajoute l'étiquette « pret » sur une
+commande dans Shopify (colis emballé), le passage horaire de la synchro crée l'étiquette Mondial Relay, pose le PDF sur la
+commande (champ « Étiquette Mondial Relay », téléchargeable depuis Shopify), marque la commande expédiée avec le suivi
+(e-mail au client) et ajoute l'étiquette « etiquette-mr ». Toujours le point relais le plus proche de l'adresse du client.
+  python3 scripts/mondial_relay.py --auto                # commandes marquées « pret »
   python3 scripts/mondial_relay.py --essai               # liste ce qui serait fait, sans rien créer ni payer
   python3 scripts/mondial_relay.py --creer "#1001,#1002"  # crée les étiquettes de ces commandes
   python3 scripts/mondial_relay.py --creer toutes         # toutes les commandes en attente
@@ -34,11 +39,14 @@ CARTON = (25, 20, 10)      # cm
 EXPEDITEUR = {"AddressAdd1": "QOSMI", "Streetname": "Ijsbergstraat", "HouseNo": "73", "CountryCode": "BE",
               "PostCode": "1701", "City": "Dilbeek", "Email": "contact@qosmi.be"}
 MF = ("qosmi_prive", "mondial_relay")
+MF_PDF = ("qosmi_prive", "etiquette_mr")  # 04/12/2026 : PDF de l'étiquette sur la commande (référence de fichier)
+PRET = {"pret", "prêt"}                      # étiquette Shopify posée par Amine quand le colis est emballé
+FAIT = "etiquette-mr"
 BOITE = "contact@deway.be"  # 22/11/2026 (Amine) : étiquettes envoyées sur le mail de Deway
 
 COMMANDES = """query($q: String, $a: String) { orders(first: 50, after: $a, query: $q, sortKey: CREATED_AT) {
   pageInfo { hasNextPage endCursor }
-  nodes { id name email phone displayFulfillmentStatus displayFinancialStatus cancelledAt
+  nodes { id name email phone displayFulfillmentStatus displayFinancialStatus cancelledAt tags
     metafield(namespace: "qosmi_prive", key: "mondial_relay") { value }
     shippingLine { title }
     shippingAddress { firstName lastName company address1 address2 city zip countryCodeV2 phone }
@@ -164,6 +172,38 @@ def envoyer_mail(etiquettes, bilan):
         smtp.send_message(msg)
 
 
+def definition_pdf(s):
+    """Champ « Étiquette Mondial Relay » visible sur la page de la commande (créé une fois)."""
+    d = s.gql("""{ metafieldDefinitions(first: 5, ownerType: ORDER, namespace: "%s", key: "%s") { nodes { id } } }""" % MF_PDF)
+    if d["metafieldDefinitions"]["nodes"]:
+        return
+    r = s.gql("""mutation($d: MetafieldDefinitionInput!) { metafieldDefinitionCreate(definition: $d) {
+        createdDefinition { id } userErrors { message } } }""",
+              {"d": {"name": "Étiquette Mondial Relay", "namespace": MF_PDF[0], "key": MF_PDF[1], "ownerType": "ORDER",
+                     "type": "file_reference", "pin": True,
+                     "description": "PDF 10x15 de l'étiquette Mondial Relay, à imprimer (créé par le robot Qosmi)"}})
+    print("Champ « Étiquette Mondial Relay » sur les commandes : %s" % (r["metafieldDefinitionCreate"]["userErrors"] or "créé"))
+
+
+def pdf_sur_commande(s, o, pdf_url):
+    """Copie le PDF Mondial Relay dans les fichiers Shopify et le relie à la commande. Renvoie une erreur ou None."""
+    r = s.gql("""mutation($f: [FileCreateInput!]!) { fileCreate(files: $f) { files { id fileStatus } userErrors { message } } }""",
+              {"f": [{"originalSource": pdf_url, "contentType": "FILE", "filename": "etiquette-mr-%s.pdf" % o["name"].lstrip("#")}]})["fileCreate"]
+    if r["userErrors"] or not r["files"]:
+        return "fichier refusé : %s" % r["userErrors"]
+    fid, st = r["files"][0]["id"], {}
+    for _ in range(20):  # Shopify télécharge le PDF : quelques secondes
+        st = s.gql("query($id: ID!) { node(id: $id) { ... on GenericFile { fileStatus } } }", {"id": fid})["node"] or {}
+        if st.get("fileStatus") in ("READY", "FAILED"):
+            break
+        time.sleep(3)
+    if st.get("fileStatus") == "FAILED":
+        return "fichier non téléchargé par Shopify"
+    e = s.gql("""mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { message } } }""",
+              {"m": [{"ownerId": o["id"], "namespace": MF_PDF[0], "key": MF_PDF[1], "type": "file_reference", "value": fid}]})
+    return e["metafieldsSet"]["userErrors"] or None
+
+
 def expedier_shopify(s, o, num, cp):
     fos = [f["id"] for f in o["fulfillmentOrders"]["nodes"] if f["status"] in ("OPEN", "IN_PROGRESS")]
     r = s.gql("""mutation($f: FulfillmentInput!) { fulfillmentCreate(fulfillment: $f) { fulfillment { id } userErrors { message } } }""",
@@ -174,7 +214,8 @@ def expedier_shopify(s, o, num, cp):
 
 def main():
     essai = "--essai" in sys.argv
-    choix = sys.argv[sys.argv.index("--creer") + 1] if "--creer" in sys.argv else ""
+    auto = "--auto" in sys.argv
+    choix = sys.argv[sys.argv.index("--creer") + 1] if "--creer" in sys.argv else ("auto" if auto else "")
     if not essai and not choix:
         sys.exit(__doc__)
     s = Shopify()
@@ -184,7 +225,13 @@ def main():
         raise
     except Exception as e:  # accès aux données client refusé, etc.
         sys.exit("Lecture des commandes impossible : %s" % str(e)[:300])
-    if choix and choix != "toutes":
+    if auto:  # seulement les commandes marquées « pret » par Amine
+        liste = [o for o in liste if PRET & {x.strip().lower() for x in o.get("tags") or []} and FAIT not in (o.get("tags") or [])]
+        print("Commandes marquées « pret » : %d" % len(liste))
+        if not liste:
+            return
+        definition_pdf(s)
+    elif choix and choix != "toutes":
         voulues = {("#" + x.strip().lstrip("#")) for x in choix.split(",") if x.strip()}
         liste = [o for o in liste if o["name"] in voulues]
     print("Commandes à expédier par Mondial Relay : %d" % len(liste))
@@ -225,12 +272,19 @@ def main():
         # le numéro est gardé tout de suite sur la commande : jamais deux étiquettes pour la même commande
         s.gql("""mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { message } } }""",
               {"m": [{"ownerId": o["id"], "namespace": MF[0], "key": MF[1], "type": "single_line_text_field", "value": envoi}]})
+        err_pdf = None
         if pdf:
             with urllib.request.urlopen(pdf, timeout=60) as r:
                 etiquettes.append((o["name"], r.read()))
+            try:
+                err_pdf = pdf_sur_commande(s, o, pdf)
+            except Exception as ex:  # le PDF part quand même par e-mail
+                err_pdf = str(ex)[:200]
         err = expedier_shopify(s, o, envoi, adr.get("zip") or "")
-        print("  %s → expédition %s · étiquette : %s · Shopify : %s" % (o["name"], envoi, "OK" if pdf else "PAS DE PDF",
-                                                                        "expédiée" if not err else err))
+        s.gql("""mutation($id: ID!, $t: [String!]!) { tagsAdd(id: $id, tags: $t) { userErrors { message } } }""",
+              {"id": o["id"], "t": [FAIT]})
+        print("  %s → expédition %s · étiquette : %s · PDF sur la commande : %s · Shopify : %s" % (
+            o["name"], envoi, "OK" if pdf else "PAS DE PDF", "oui" if pdf and not err_pdf else err_pdf, "expédiée" if not err else err))
         bilan.append("%s %s : expédition %s · %s · %s%s" % ("OK" if pdf else "SANS PDF", o["name"], envoi, pays,
                                                             nom_pr if mode == "24R" else "domicile",
                                                             "" if not err else " (Shopify : %s)" % err[0]["message"]))

@@ -54,6 +54,22 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python -u scripts/suivi_commandes.py || echo "suivi des commandes - erreur, voir journal"
 
+      - name: Étiquettes Mondial Relay (commandes marquées « pret »)
+        # 04/12/2026 (Amine : création automatique d'accord) : étiquette payante créée seulement quand Amine met « pret »
+        # sur la commande ; PDF posé sur la commande, commande expédiée avec le suivi. Ne bloque jamais la synchro.
+        if: ${{ inputs.essai != true }}
+        continue-on-error: true
+        env:
+          SHOPIFY_BOUTIQUE: ${{ secrets.SHOPIFY_BOUTIQUE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MR_LOGIN: ${{ secrets.MR_LOGIN }}
+          MR_PASSWORD: ${{ secrets.MR_PASSWORD }}
+          MR_CUSTOMER_ID: ${{ secrets.MR_CUSTOMER_ID }}
+          MR_TELEPHONE: ${{ secrets.MR_TELEPHONE }}
+        run: python -u scripts/mondial_relay.py --auto || echo "étiquettes Mondial Relay - erreur, voir journal"
+
       - name: Mise à jour du site
         env:
           SOLELUNA_EMAIL: ${{ secrets.SOLELUNA_EMAIL }}
