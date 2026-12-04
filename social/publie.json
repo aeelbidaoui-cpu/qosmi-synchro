@@ -553,5 +553,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-10-pdj-fahrenheit-1.jpg"
   ]
+ },
+ "11-anniv-lightblue": {
+  "meta": 36,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-07T12:30:00+01:00",
+  "date": "2026-12-07",
+  "creneau": "12:30",
+  "n": 41,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-11-anniv-lightblue-1.jpg"
+  ]
+ },
+ "12-conseil-superposer": {
+  "meta": 37,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-07T18:30:00+01:00",
+  "date": "2026-12-07",
+  "creneau": "18:30",
+  "n": 42,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-12-conseil-superposer-1.jpg"
+  ]
  }
 }
