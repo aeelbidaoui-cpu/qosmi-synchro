@@ -9,7 +9,7 @@ on:
         description: "Que faire ?"
         type: choice
         default: analyse
-        options: [analyse, test-connexion, recalculer, publier, essai-publication, contenu-diag, contenu-auto, contenu-envoyer, contenu-rapport, offres-test, contenu-images, controle-images, contenu-images-4004, bonnes-affaires, commandes-detail, rituals-fiches, rituals-fiches-essai, rituals-diag, rituals-photos, rituals-obligatoires, rituals-simulation, deloox-candidats, deloox-opportunites, g3-opportunites, g4-opportunites, rituals-koopblok, simulation-marge, ean-detail]
+        options: [analyse, test-connexion, recalculer, publier, essai-publication, contenu-diag, contenu-auto, contenu-envoyer, contenu-rapport, offres-test, contenu-images, controle-images, contenu-images-4004, bonnes-affaires, commandes-detail, rituals-fiches, rituals-fiches-essai, rituals-diag, rituals-photos, rituals-obligatoires, rituals-simulation, deloox-candidats, deloox-opportunites, g3-opportunites, g4-opportunites, rituals-koopblok, simulation-marge, ean-detail, lego]
       maxi:
         description: "Nombre maximum d'EAN à relever (vide = tous, dans la limite de durée)"
         required: false
@@ -143,6 +143,12 @@ jobs:
             PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
             K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
             openssl enc -aes-256-cbc -pbkdf2 -salt -in rapports/g4_opportunites.csv -out /tmp/r.enc -pass file:/tmp/k && \
+            openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
+            echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
+          elif [ "$A" = "lego" ]; then python -u scripts/bol_lego.py && \
+            PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
+            K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in rapports/lego_bol.csv -out /tmp/r.enc -pass file:/tmp/k && \
             openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
             echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
           elif [ "$A" = "rituals-koopblok" ]; then python -u scripts/bol_rituals_koopblok.py && \
