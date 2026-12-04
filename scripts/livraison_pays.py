@@ -28,6 +28,13 @@ try:
         print("== Marché %s (%s) : %s" % (m["name"], "actif" if m["enabled"] else "inactif", ",".join(r.get("code") or r["name"] for r in m["regions"]["nodes"])))
 except Exception as e:
     print("Marchés illisibles :", str(e)[:200])
+try:
+    print("Pays livrables (shop) :", ",".join(s.gql("{ shop { shipsToCountries } }")["shop"]["shipsToCountries"]))
+    raw = s.gql("""{ deliveryProfiles(first: 20) { nodes { name default profileItems(first: 1) { nodes { id } }
+      profileLocationGroups { locationGroup { id locations(first: 5) { nodes { name } } } countriesInAnyZone { country { code { countryCode } } zone } } } } }""")
+    print(json.dumps(raw, ensure_ascii=False)[:3000])
+except Exception as e:
+    print("lecture brute :", str(e)[:300])
 if ESSAI:
     sys.exit(0)
 
