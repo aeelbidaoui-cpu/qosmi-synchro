@@ -12,7 +12,7 @@ Pour chaque commande payée et pas encore expédiée, livrée en point relais Mo
 Chaque étiquette est facturée par Mondial Relay.
 04/12/2026 (Amine : « oui ok », « quand je marque prêt ») : mode automatique. Quand Amine ajoute l'étiquette « pret » sur une
 commande dans Shopify (colis emballé), le passage horaire de la synchro crée l'étiquette Mondial Relay, pose le PDF sur la
-commande (champ « Étiquette Mondial Relay », téléchargeable depuis Shopify), marque la commande expédiée avec le suivi
+commande (champ « Étiquette d'envoi », téléchargeable depuis Shopify), marque la commande expédiée avec le suivi
 (e-mail au client) et ajoute l'étiquette « etiquette-mr ». Toujours le point relais le plus proche de l'adresse du client.
   python3 scripts/mondial_relay.py --auto                # commandes marquées « pret »
   python3 scripts/mondial_relay.py --essai               # liste ce qui serait fait, sans rien créer ni payer
@@ -39,7 +39,7 @@ CARTON = (25, 20, 10)      # cm
 EXPEDITEUR = {"AddressAdd1": "QOSMI", "Streetname": "Ijsbergstraat", "HouseNo": "73", "CountryCode": "BE",
               "PostCode": "1701", "City": "Dilbeek", "Email": "contact@qosmi.be"}
 MF = ("qosmi_prive", "mondial_relay")
-MF_PDF = ("qosmi_prive", "etiquette_mr")  # 04/12/2026 : PDF de l'étiquette sur la commande (référence de fichier)
+MF_PDF = ("qosmi_prive", "etiquette")  # 04/12/2026 : PDF de l'étiquette (Mondial Relay ou bpost) sur la commande
 PRET = {"pret", "prêt"}                      # étiquette Shopify posée par Amine quand le colis est emballé
 FAIT = "etiquette-mr"
 BOITE = "contact@deway.be"  # 22/11/2026 (Amine) : étiquettes envoyées sur le mail de Deway
@@ -173,16 +173,16 @@ def envoyer_mail(etiquettes, bilan):
 
 
 def definition_pdf(s):
-    """Champ « Étiquette Mondial Relay » visible sur la page de la commande (créé une fois)."""
+    """Champ « Étiquette d'envoi » visible sur la page de la commande (créé une fois)."""
     d = s.gql("""{ metafieldDefinitions(first: 5, ownerType: ORDER, namespace: "%s", key: "%s") { nodes { id } } }""" % MF_PDF)
     if d["metafieldDefinitions"]["nodes"]:
         return
     r = s.gql("""mutation($d: MetafieldDefinitionInput!) { metafieldDefinitionCreate(definition: $d) {
         createdDefinition { id } userErrors { message } } }""",
-              {"d": {"name": "Étiquette Mondial Relay", "namespace": MF_PDF[0], "key": MF_PDF[1], "ownerType": "ORDER",
+              {"d": {"name": "Étiquette d'envoi", "namespace": MF_PDF[0], "key": MF_PDF[1], "ownerType": "ORDER",
                      "type": "file_reference", "pin": True,
-                     "description": "PDF 10x15 de l'étiquette Mondial Relay, à imprimer (créé par le robot Qosmi)"}})
-    print("Champ « Étiquette Mondial Relay » sur les commandes : %s" % (r["metafieldDefinitionCreate"]["userErrors"] or "créé"))
+                     "description": "PDF de l'étiquette Mondial Relay ou bpost, à imprimer (créé par le robot Qosmi)"}})
+    print("Champ « Étiquette d'envoi » sur les commandes : %s" % (r["metafieldDefinitionCreate"]["userErrors"] or "créé"))
 
 
 def pdf_sur_commande(s, o, pdf_url):

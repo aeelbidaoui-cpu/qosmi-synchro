@@ -8,7 +8,7 @@ on:
       action:
         description: "essai = liste sans rien créer ; auto = commandes marquées « pret » ; creer = crée les étiquettes (payant) ; test-mail = vérifie l'envoi vers contact@deway.be"
         type: choice
-        options: [essai, auto, creer, test-mail, test-api]
+        options: [essai, auto, creer, test-mail, test-api, bpost-essai, bpost-auto, bpost-test-api]
         default: essai
       commandes:
         description: "creer : numéros de commande séparés par des virgules (#1001,#1002) ou « toutes »"
@@ -41,9 +41,17 @@ jobs:
           MR_PASSWORD: ${{ secrets.MR_PASSWORD }}
           MR_CUSTOMER_ID: ${{ secrets.MR_CUSTOMER_ID }}
           MR_TELEPHONE: ${{ secrets.MR_TELEPHONE }}
+          BPOST_ACCOUNT_ID: ${{ secrets.BPOST_ACCOUNT_ID }}
+          BPOST_PASSPHRASE: ${{ secrets.BPOST_PASSPHRASE }}
           COMMANDES: ${{ inputs.commandes }}
         run: |
-          if [ "${{ inputs.action }}" = "test-api" ]; then
+          if [ "${{ inputs.action }}" = "bpost-essai" ]; then
+            python -u scripts/bpost_colis.py --essai
+          elif [ "${{ inputs.action }}" = "bpost-auto" ]; then
+            python -u scripts/bpost_colis.py --auto
+          elif [ "${{ inputs.action }}" = "bpost-test-api" ]; then
+            python -u scripts/bpost_colis.py --test-api
+          elif [ "${{ inputs.action }}" = "test-api" ]; then
             python -u scripts/mondial_relay.py --test-api
           elif [ "${{ inputs.action }}" = "test-mail" ]; then
             python -u scripts/mondial_relay.py --test-mail
