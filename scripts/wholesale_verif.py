@@ -13,6 +13,7 @@ except Exception as e:
     print("comptes clients illisibles :", str(e)[:150])
 mk = s.gql("""{ markets(first: 50) { nodes { id name status type } } }""")["markets"]["nodes"]
 m = next((x for x in mk if x["name"] == wb.NOM), None)
+print("TVA du marché pro :", s.gql("""query($id: ID!) { market(id: $id) { priceInclusions { inclusiveTaxPricingStrategy } } }""", {"id": m["id"]})["market"]["priceInclusions"])
 print("marché B2B :", m and {k: m[k] for k in ("status", "type")})
 try:
     cond = s.gql("""query($id: ID!) { market(id: $id) { conditions { companyLocationsCondition { applicationLevel } } } }""", {"id": m["id"]})
@@ -26,9 +27,9 @@ print("prix pro fixés :", len(fixes))
 # comparaison avec le prix public (rapport seulement)
 ids = list(fixes)[:250]
 d = s.gql("""query($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id price } } }""", {"ids": ids})["nodes"]
-rap = [fixes[n["id"]] / float(n["price"]) for n in d if n and float(n["price"]) > 0]
+rap = [fixes[n["id"]] / (float(n["price"]) / 1.21) for n in d if n and float(n["price"]) > 0]  # pro HT / public HT
 if rap:
-    print("prix pro / prix public (250 formats) : médiane %.3f, min %.3f, max %.3f ; pro ≥ public : %d" % (
+    print("prix pro HT / prix public HT (250 formats) : médiane %.3f, min %.3f, max %.3f ; pro ≥ public : %d" % (
         statistics.median(rap), min(rap), max(rap), sum(1 for r in rap if r >= 0.999)))
 # entreprises
 co = s.gql("""{ companies(first: 20, sortKey: CREATED_AT, reverse: true) { nodes { id name contactsCount { count } mainContact { customer { id } }

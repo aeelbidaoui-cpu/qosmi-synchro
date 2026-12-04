@@ -16,16 +16,20 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 NOM = "Qosmi Wholesale"
 TVA_BE = 1.21
+# 04/12/2026 (Amine, après « ce ne sont pas des prix professionnels » d'une cliente pro) :
+#  - le marché pro affiche les prix HORS TVA (TVA ajoutée au paiement) → prix fixés HT ;
+#  - le prix pro reste sous le prix public : on envoie le prix public HT de chaque EAN, Supabase renvoie le prix pro
+#    plafonné (règle et coûts privés, jamais ici).
 
 
 def norm(e):
     return re.sub(r"\D", "", e or "").lstrip("0")
 
 
-def prix_pros():
+def prix_pros(publics=None):
     import wholesale_catalogue as wc
     import urllib.request
-    req = urllib.request.Request(wc.URL_DEPOT, data=json.dumps({"lire": True}).encode(), method="POST",
+    req = urllib.request.Request(wc.URL_DEPOT, data=json.dumps({"lire": True, "publics": publics or {}}).encode(), method="POST",
                                  headers={"Authorization": "Bearer " + wc.jeton_github(), "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return {norm(e): v for e, v in json.loads(r.read())["prix"].items()}
@@ -101,9 +105,25 @@ def main():
     appliquer = "--appliquer" in sys.argv
     s = Shopify()
     ttc = bool(s.gql("{ shop { taxesIncluded } }")["shop"]["taxesIncluded"])
-    facteur = TVA_BE if ttc else 1.0
-    prix = prix_pros()
+    if appliquer:
+        r = s.gql("""mutation($id: ID!, $i: MarketUpdateInput!) { marketUpdate(id: $id, input: $i) {
+          market { id } userErrors { field message } } }""",
+                  {"id": marche_b2b(s), "i": {"priceInclusions": {"taxPricingStrategy": "ADD_TAXES_AT_CHECKOUT"}}})["marketUpdate"]
+        if r["userErrors"]:
+            raise RuntimeError("affichage HT refusé : %s" % r["userErrors"])
+        print("marché pro : prix affichés hors TVA", flush=True)
+    facteur = 1.0  # prix pro saisis HT (le marché pro ajoute la TVA au paiement)
     fiches, variantes = ws.boutique_complete(s)
+    publics = {}
+    for v in variantes:
+        f = fiches.get(v["produit"])
+        e = norm(v.get("barcode"))
+        if f and f["status"] == "ACTIVE" and e and float(v.get("price") or 0) > 0:
+            ht = float(v["price"]) / (TVA_BE if ttc else 1.0)
+            publics[e] = round(min(publics.get(e, ht), ht), 2)
+    prix = prix_pros(publics)
+    print("prix pro ramenés sous le public : %d ; encore au niveau du public : %d" % (
+        sum(1 for x in prix.values() if x.get("plafonne")), sum(1 for x in prix.values() if x.get("sous_public") is False)), flush=True)
     voulus = {}  # variante -> prix à saisir
     produits = set()
     for v in variantes:

@@ -17,7 +17,7 @@ RACINE = os.path.dirname(ICI)
 RAPPORT = os.path.join(RACINE, "rapports", "theme")
 
 Q_TOUT = """{ products { edges { node { id handle title status tags featuredMedia { status }
-  variants { edges { node { id sku barcode inventoryQuantity } } } } } } }"""
+  variants { edges { node { id sku barcode inventoryQuantity price } } } } } } }"""
 
 
 def boutique_complete(s):
