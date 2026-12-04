@@ -64,7 +64,7 @@ COLLECTIONS = [
 
 # 22/11/2026 (Amine, version anglaise) : handle FR -> (adresse EN, titre EN, texte EN, méta EN)
 NOTE_EN = " Selection based on the season and the moments when each fragrance is most worn; for guidance only."
-D9 = "Genuine, brand-new bottles, delivered in 9 European countries."
+D9 = "Genuine, brand-new bottles, delivered in Belgium, the Netherlands, Luxembourg and France."
 EN = {
     "parfums-hiver": ("winter-fragrances", "Winter fragrances",
                       "When it's cold, we crave enveloping scents: amber, vanilla, woody or spicy notes that last and stay close to the skin under your scarf.",
@@ -197,7 +197,7 @@ for _h, _ac, _mots, _tfr, _hnl, _tnl, _xfr, _xnl, _hen, _ten, _xen in NOTES:
     COLLECTIONS.append((_h, "NOTES", (_ac, _mots), _tfr, _hnl, _tnl, _xfr, _xnl,
                         "%s : une sélection de parfums originaux et neufs, livrés partout en Belgique." % _tfr,
                         "%s: een selectie van originele, nieuwe parfums, geleverd in heel België." % _tnl))
-    EN[_h] = (_hen, _ten, _xen, "%s: a selection of genuine, brand-new fragrances, delivered in 9 European countries." % _ten)
+    EN[_h] = (_hen, _ten, _xen, "%s: a selection of genuine, brand-new fragrances, delivered in Belgium, the Netherlands, Luxembourg and France." % _ten)
 
 
 def disponibles():

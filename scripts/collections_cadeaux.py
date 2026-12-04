@@ -40,7 +40,7 @@ COLLECTIONS = [
 ]
 
 # 22/11/2026 (Amine, version anglaise) : handle FR -> (adresse EN, titre EN, texte EN)
-LIVRE_EN = " Genuine, brand-new fragrances, in stock, delivered in 9 European countries."
+LIVRE_EN = " Genuine, brand-new fragrances, in stock, delivered in Belgium, the Netherlands, Luxembourg and France."
 EN = {
     "cadeaux-moins-30": ("fragrance-gifts-under-30", "Fragrance gifts under €30",
                          "Fragrance gift ideas under €30: small sizes, eaux de toilette and lovely discoveries."),

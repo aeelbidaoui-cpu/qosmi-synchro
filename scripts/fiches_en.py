@@ -233,7 +233,7 @@ def completer(vus, journal=print):
             b += " “Tester” size: the same product as the one sold in shops, with its cap, only the packaging is simpler."
         if abime:
             b += " “Damaged box” size: the original box is damaged, the product itself is brand-new and intact."
-        b += " Genuine, brand-new product. Delivered in Belgium and 8 other European countries."
+        b += " Genuine, brand-new product. Delivered in Belgium, the Netherlands, Luxembourg and France."
         morceaux.append("<p>%s</p>" % e(b))
         if prof:
             morceaux.append(bloc_profil(prof))
@@ -245,7 +245,7 @@ def completer(vus, journal=print):
         p["desc_en"] = "".join(morceaux)
         p["seo_titre_en"] = seo_titre(t_en)
         nm = t_en.replace(" — ", ", ")
-        fin = "100% authentic, delivered in 9 European countries."
+        fin = "100% authentic, delivered in Belgium, the Netherlands, Luxembourg and France."
         p["seo_desc_en"] = coupe("%s. Notes: %s. %s" % (nm, ", ".join(notes_seo), fin)
                                  if notes_seo else "%s%s. %s" % (nm, (", " + joli(vols)) if vols else "", fin))
         n += 1

@@ -30,7 +30,7 @@ T = {
 <h2>Si vous avez un doute</h2>
 <p>Écrivez-nous avec une photo du flacon et de la boîte : nous vous répondons sous 2 jours ouvrables. Un produit abîmé ou non conforme est remplacé ou remboursé, frais à notre charge. Et vous avez toujours 14 jours après réception pour changer d'avis (flacon non ouvert) : voir la page <a href="/pages/retours">Retours</a>.</p>
 <h2>Paiement et livraison</h2>
-<p>Paiement sécurisé par Bancontact, carte bancaire ou Apple Pay. Livraison en Belgique et dans 8 autres pays européens (Pays-Bas, Luxembourg, France, Allemagne, Espagne, Portugal, Italie, Pologne) : voir la page <a href="/pages/livraison">Livraison</a>.</p>
+<p>Paiement sécurisé par Bancontact, carte bancaire ou Apple Pay. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France : voir la page <a href="/pages/livraison">Livraison</a>.</p>
 <p>Contact : <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp <a href="{WA}">+32 465 43 63 29</a>.</p>
 """.replace("{WA}", WA)),
  "nl": ("echtheid", "Echte parfums: onze garanties", """
@@ -52,7 +52,7 @@ T = {
 <h2>Twijfel je?</h2>
 <p>Stuur ons een foto van de fles en de doos: we antwoorden binnen 2 werkdagen. Een beschadigd of niet-conform product wordt vervangen of terugbetaald, kosten voor ons. En je hebt altijd 14 dagen na ontvangst om van gedachten te veranderen (ongeopende fles): zie <a href="/nl/pages/retourneren">Retourneren</a>.</p>
 <h2>Betalen en levering</h2>
-<p>Veilig betalen met Bancontact, bankkaart of Apple Pay. Levering in België en 8 andere Europese landen (Nederland, Luxemburg, Frankrijk, Duitsland, Spanje, Portugal, Italië, Polen): zie de pagina <a href="/nl/pages/levering">Levering</a>.</p>
+<p>Veilig betalen met Bancontact, bankkaart of Apple Pay. Levering in België, Nederland, Luxemburg en Frankrijk: zie de pagina <a href="/nl/pages/levering">Levering</a>.</p>
 <p>Contact: <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp <a href="{WA}">+32 465 43 63 29</a>.</p>
 """.replace("{WA}", WA)),
  "en": ("authenticity", "Authentic fragrances: our guarantees", """
@@ -74,7 +74,7 @@ T = {
 <h2>If you have a doubt</h2>
 <p>Send us a photo of the bottle and the box: we reply within 2 working days. A damaged or non-conforming product is replaced or refunded, at our cost. And you always have 14 days after delivery to change your mind (unopened bottle): see <a href="/en/pages/returns">Returns</a>.</p>
 <h2>Payment and delivery</h2>
-<p>Secure payment by Bancontact, card or Apple Pay. Delivery in Belgium and 8 other European countries (Netherlands, Luxembourg, France, Germany, Spain, Portugal, Italy, Poland): see the <a href="/en/pages/shipping">Delivery</a> page.</p>
+<p>Secure payment by Bancontact, card or Apple Pay. Delivery in Belgium, the Netherlands, Luxembourg and France: see the <a href="/en/pages/shipping">Delivery</a> page.</p>
 <p>Contact: <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp <a href="{WA}">+32 465 43 63 29</a>.</p>
 """.replace("{WA}", WA)),
 }

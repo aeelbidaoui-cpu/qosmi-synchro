@@ -18,7 +18,7 @@ T = {
 <p>Oui. Tous les produits sont des originaux neufs, achetés auprès de distributeurs établis dans l'Union européenne, et vendus avec une facture. Qosmi ne vend ni copies ni parfums « inspirés de ». Les testeurs sont des parfums authentiques, avec leur bouchon : seul l'emballage, plus simple, change.</p>
 <h2>Livraison et retrait</h2>
 <ul>
-<li>Livraison dans 9 pays : Belgique, Pays-Bas, Luxembourg, France, Allemagne, Espagne, Portugal, Italie et Pologne.</li>
+<li>Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.</li>
 <li>Belgique : point relais Mondial Relay 2,95&nbsp;€, offert dès 2 articles ; à domicile 6,95&nbsp;€.</li>
 <li>Retrait gratuit à Dilbeek (Alfons Gossetlaan 34, 1702 Dilbeek), sur rendez-vous : en semaine de 18&nbsp;h à 22&nbsp;h, le samedi et le dimanche de 10&nbsp;h à 20&nbsp;h. La commande est payée en ligne.</li>
 </ul>
@@ -38,7 +38,7 @@ T = {
 <p>Ja. Alle producten zijn nieuwe originelen, gekocht bij distributeurs in de Europese Unie, en worden met een factuur verkocht. Qosmi verkoopt geen kopieën of parfums « geïnspireerd op ». Testers zijn echte parfums, met hun dop: alleen de verpakking is eenvoudiger.</p>
 <h2>Levering en afhalen</h2>
 <ul>
-<li>Levering in 9 landen: België, Nederland, Luxemburg, Frankrijk, Duitsland, Spanje, Portugal, Italië en Polen.</li>
+<li>Levering in België, Nederland, Luxemburg en Frankrijk.</li>
 <li>België: Mondial Relay-afhaalpunt 2,95&nbsp;€, gratis vanaf 2 artikelen; thuislevering 6,95&nbsp;€.</li>
 <li>Gratis afhalen in Dilbeek (Alfons Gossetlaan 34, 1702 Dilbeek), op afspraak: op weekdagen van 18&nbsp;u tot 22&nbsp;u, op zaterdag en zondag van 10&nbsp;u tot 20&nbsp;u. De bestelling wordt online betaald.</li>
 </ul>
@@ -58,7 +58,7 @@ T = {
 <p>Yes. Every product is a new original, bought from distributors established in the European Union, and sold with an invoice. Qosmi sells no copies and no "inspired by" fragrances. Testers are authentic fragrances, with their cap: only the packaging is simpler.</p>
 <h2>Delivery and pickup</h2>
 <ul>
-<li>Delivery to 9 countries: Belgium, the Netherlands, Luxembourg, France, Germany, Spain, Portugal, Italy and Poland.</li>
+<li>Delivery to Belgium, the Netherlands, Luxembourg and France.</li>
 <li>Belgium: Mondial Relay pickup point €2.95, free from 2 items; home delivery €6.95.</li>
 <li>Free pickup in Dilbeek (Alfons Gossetlaan 34, 1702 Dilbeek), by appointment: weekdays 6&nbsp;pm–10&nbsp;pm, Saturday and Sunday 10&nbsp;am–8&nbsp;pm. Orders are paid online.</li>
 </ul>
@@ -70,9 +70,9 @@ T = {
 <p>Email: <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp: <a href="{WA}">+32 465 43 63 29</a> · Reply within 2 working days. Instagram: <a href="https://www.instagram.com/qosmi.be">@qosmi.be</a>.</p>
 """.replace("{WA}", WA)),
 }
-SEO = {"fr": "Qosmi, parfumerie en ligne belge (Deway BV) : parfums authentiques de plus de 100 maisons, livraison dans 9 pays, retrait gratuit à Dilbeek.",
-       "nl": "Qosmi, Belgische online parfumerie (Deway BV): echte parfums van meer dan 100 huizen, levering in 9 landen, gratis afhalen in Dilbeek.",
-       "en": "Qosmi, Belgian online perfumery (Deway BV): authentic fragrances from 100+ houses, delivery to 9 countries, free pickup in Dilbeek."}
+SEO = {"fr": "Qosmi, parfumerie en ligne belge (Deway BV) : parfums authentiques de plus de 100 maisons, livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.",
+       "nl": "Qosmi, Belgische online parfumerie (Deway BV): echte parfums van meer dan 100 huizen, levering in België, Nederland, Luxemburg en Frankrijk.",
+       "en": "Qosmi, Belgian online perfumery (Deway BV): authentic fragrances from 100+ houses, delivery to Belgium, the Netherlands, Luxembourg and France."}
 
 
 INTERDITS = ["soleluna", "wholesale", "grossiste", "groothandel", "deloox", "qogita", "brasty", "trista", "marge", "margin", "ijsbergstraat", "dupe"]
