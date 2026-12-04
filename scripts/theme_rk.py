@@ -108,6 +108,35 @@ if not AFFICHER_DELAIS:  # 03/12/2026 : aucune durée de livraison dans les donn
     LIVRAISON_LD = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', _ld_sans_durees, LIVRAISON_LD, flags=re.S)
 
 
+# 04/12/2026 (Amine) : plus de livraison en Espagne, au Portugal, en Italie, en Allemagne et en Pologne → retirés des données Google.
+PAYS_ARRETES = ("ES", "PT", "IT", "DE", "PL")
+
+
+def _sans_pays_arretes(txt):
+    txt = re.sub(r'\{"@type":"OfferShippingDetails","shippingRate":\{[^{}]*\},"shippingDestination":\{[^{}]*"addressCountry":"(%s)"\}\},?'
+                 % "|".join(PAYS_ARRETES), "", txt)
+    txt = txt.replace(',]', ']')
+    return txt.replace('"areaServed":["BE","NL","LU","FR","ES","PT","IT","DE","PL"]', '"areaServed":["BE","NL","LU","FR"]')
+
+
+def _ld_pays(m):
+    def f(o):
+        if isinstance(o, dict):
+            return {k: f(v) for k, v in o.items()}
+        if isinstance(o, list):
+            garde = [x for x in o if not (isinstance(x, str) and x in PAYS_ARRETES)]
+            garde = [x for x in garde if not (isinstance(x, dict) and set(re.findall(r'"addressCountry":"([A-Z]{2})"', json.dumps(x, separators=(",", ":")))) and
+                                               set(re.findall(r'"addressCountry":"([A-Z]{2})"', json.dumps(x, separators=(",", ":")))) <= set(PAYS_ARRETES))]
+            return [f(x) for x in garde]
+        return o
+    return m.group(1) + json.dumps(f(json.loads(m.group(2))), ensure_ascii=False, separators=(",", ":")) + m.group(3)
+
+
+QK_PRODUIT_LD = _sans_pays_arretes(QK_PRODUIT_LD)
+ORG_LD = _sans_pays_arretes(ORG_LD)
+LIVRAISON_LD = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', _ld_pays, LIVRAISON_LD, flags=re.S)
+
+
 def logos_slugs():
     """Marques dont le logo est dans les Fichiers Shopify (config/logos_marques.json), une par ligne (nom simplifié).
     Sert aux pages de marque et à la bande des marques de l'accueil (logos cliquables, demande d'Amine du 08/11/2026)."""
@@ -222,7 +251,7 @@ ARABES_VEDETTES = [  # 08/11/2026 : grands succès arabes réellement en ligne (
     "amouage-existence-eau-de-parfum-mixte", "lattafa-khamrah-eau-de-parfum-mixte", "lattafa-yara-eau-de-parfum-pour-femme",
     "rasasi-hawas-eau-de-parfum-pour-homme", "afnan-9pm-eau-de-parfum-pour-homme", "lattafa-asad-eau-de-parfum-pour-homme"]
 ANNONCES = ["Livraison offerte dès 2 articles (BE · NL · LU)",
-            "Livraison suivie dans 9 pays d'Europe",
+            "Livraison suivie en Belgique, aux Pays-Bas, au Luxembourg et en France",
             "Parfums 100 % authentiques et neufs",
             "Plus de 100 maisons, des grands classiques à la niche",
             "Paiement sécurisé : Bancontact, carte, Apple Pay",
@@ -667,9 +696,9 @@ def construire(fichiers, marques):
         # 13/11/2026 : photo d'Amine (Gemini) « flacons sur une console en marbre », vidéo de l'accueil gardée
         "qk_apropos": ambiance("qosmi-accueil-flacons.jpg", "Flacons de parfum sur une console en marbre, pétales séchés et branche d'olivier", "droite",
             ("À propos", "Qosmi", "Qosmi, c'est une parfumerie en ligne belge, simple et honnête : des parfums 100 % authentiques, neufs, au juste prix. "
-             "On choisit les maisons qu'on aime, des grands classiques aux créateurs de niche, et on te les livre en Belgique et dans 8 autres pays d'Europe.", "Voir tous les parfums"),
+             "On choisit les maisons qu'on aime, des grands classiques aux créateurs de niche, et on te les livre en Belgique, aux Pays-Bas, au Luxembourg et en France.", "Voir tous les parfums"),
             ("Over ons", "Qosmi", "Qosmi is een Belgische online parfumerie, eenvoudig en eerlijk: 100% originele, nieuwe parfums tegen de juiste prijs. "
-             "We kiezen de huizen die we graag hebben, van grote klassiekers tot nichecreateurs, en leveren ze in België en 8 andere Europese landen.", "Alle parfums"),
+             "We kiezen de huizen die we graag hebben, van grote klassiekers tot nichecreateurs, en leveren ze in België, Nederland, Luxemburg en Frankrijk.", "Alle parfums"),
             "/collections/parfums"),
         "qk_apropos_ancien": {"type": "qk-texte", "disabled": True, "settings": {
             "surtitre": "À propos", "titre": "Qosmi",
@@ -808,8 +837,8 @@ def construire(fichiers, marques):
                     b["settings"]["text"] = "<h3>Tu aimeras aussi</h3>"
     cartes(d)
     d["sections"]["qk_amb"] = ambiance(6, "Flacon de parfum sur une fourrure blanche", "gauche",
-        ("Qosmi", "100 % authentique", "Chaque parfum est neuf et d'origine. Livraison dans 9 pays d'Europe, offerte en point relais dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.", "Nos marques"),
-        ("Qosmi", "100% origineel", "Elk parfum is nieuw en origineel. Levering in 9 Europese landen, gratis in een afhaalpunt vanaf 2 artikelen in België, Nederland en Luxemburg.", "Onze merken"),
+        ("Qosmi", "100 % authentique", "Chaque parfum est neuf et d'origine. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France, offerte en point relais dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.", "Nos marques"),
+        ("Qosmi", "100% origineel", "Elk parfum is nieuw en origineel. Levering in België, Nederland, Luxemburg en Frankrijk, gratis in een afhaalpunt vanaf 2 artikelen in België, Nederland en Luxemburg.", "Onze merken"),
         "/pages/marques")
     d["order"] = [k for k in d["order"] if k != "qk_amb"] + ["qk_amb"]
     # « Préviens-moi quand il revient » (12/11/2026) : la section se place d'elle-même sous le bouton d'achat

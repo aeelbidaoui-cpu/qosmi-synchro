@@ -40,16 +40,12 @@ PAGES = [
 <p>3.6 La facture est envoyée par e-mail. Les produits restent notre propriété jusqu'au paiement complet.</p>
 
 <h2>4. Livraison</h2>
-<p>4.1 Nous livrons en <strong>Belgique</strong>, aux <strong>Pays-Bas</strong>, au <strong>Luxembourg</strong>, en <strong>France</strong>, en <strong>Espagne</strong>, au <strong>Portugal</strong>, en <strong>Italie</strong>, en <strong>Allemagne</strong> et en <strong>Pologne</strong>. Frais de livraison par commande, TVA comprise :</p>
+<p>4.1 Nous livrons en <strong>Belgique</strong>, aux <strong>Pays-Bas</strong>, au <strong>Luxembourg</strong> et en <strong>France</strong>. Frais de livraison par commande, TVA comprise :</p>
 <ul>
 <li><strong>Belgique</strong> : en point relais Mondial Relay {frais_livraison}, offerte dès 2 articles dans la même commande ; à domicile 6,95 € ;</li>
 <li><strong>Pays-Bas</strong> : en point relais Mondial Relay 3,95 €, offerte dès 2 articles dans la même commande ;</li>
 <li><strong>Luxembourg</strong> : en point relais Mondial Relay 3,95 €, offerte dès 2 articles dans la même commande ; à domicile 12,95 € ;</li>
 <li><strong>France</strong> : en point relais Mondial Relay 4,95 € ; à domicile 12,95 € ;</li>
-<li><strong>Espagne et Portugal</strong> : en point relais Mondial Relay 5,95 € ; à domicile 12,95 € ;</li>
-<li><strong>Italie</strong> : en point relais Mondial Relay 5,95 € ;</li>
-<li><strong>Allemagne</strong> : en point relais Mondial Relay 7,95 € ; à domicile 12,95 € ;</li>
-<li><strong>Pologne</strong> : en point relais Mondial Relay 7,95 €.</li>
 </ul>
 <p>Le colis livré en point relais est déposé au point relais Mondial Relay le plus proche de l'adresse de livraison indiquée.</p>
 <p>4.2 Délai de livraison : sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat. Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
@@ -104,16 +100,12 @@ PAGES = [
 <p>3.6 De factuur wordt per e-mail verstuurd. De producten blijven onze eigendom tot de volledige betaling.</p>
 
 <h2>4. Levering</h2>
-<p>4.1 Wij leveren in <strong>België</strong>, <strong>Nederland</strong>, <strong>Luxemburg</strong>, <strong>Frankrijk</strong>, <strong>Spanje</strong>, <strong>Portugal</strong>, <strong>Italië</strong>, <strong>Duitsland</strong> en <strong>Polen</strong>. Verzendkosten per bestelling, inclusief btw:</p>
+<p>4.1 Wij leveren in <strong>België</strong>, <strong>Nederland</strong>, <strong>Luxemburg</strong> en <strong>Frankrijk</strong>. Verzendkosten per bestelling, inclusief btw:</p>
 <ul>
 <li><strong>België</strong>: in een Mondial Relay-afhaalpunt {frais_livraison_nl}, gratis vanaf 2 artikelen in dezelfde bestelling; aan huis € 6,95;</li>
 <li><strong>Nederland</strong>: in een Mondial Relay-afhaalpunt € 3,95, gratis vanaf 2 artikelen in dezelfde bestelling;</li>
 <li><strong>Luxemburg</strong>: in een Mondial Relay-afhaalpunt € 3,95, gratis vanaf 2 artikelen in dezelfde bestelling; aan huis € 12,95;</li>
 <li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt € 4,95; aan huis € 12,95;</li>
-<li><strong>Spanje en Portugal</strong>: in een Mondial Relay-afhaalpunt € 5,95; aan huis € 12,95;</li>
-<li><strong>Italië</strong>: in een Mondial Relay-afhaalpunt € 5,95;</li>
-<li><strong>Duitsland</strong>: in een Mondial Relay-afhaalpunt € 7,95; aan huis € 12,95;</li>
-<li><strong>Polen</strong>: in een Mondial Relay-afhaalpunt € 7,95.</li>
 </ul>
 <p>Een pakket voor een afhaalpunt wordt afgeleverd in het Mondial Relay-afhaalpunt het dichtst bij het opgegeven leveringsadres.</p>
 <p>4.2 Levertermijn: tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd. Zodra het pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
@@ -150,7 +142,7 @@ PAGES = [
         "titre": "Livraison", "titre_nl": "Levering",
         "fr": """
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Colis Qosmi en carton kraft prêts à partir" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
-<p><strong>Nous livrons dans 9 pays d'Europe, en point relais Mondial Relay ou à domicile.</strong> En point relais, le colis est déposé au point relais le plus proche de ton adresse.</p>
+<p><strong>Nous livrons dans 4 pays d'Europe, en point relais Mondial Relay ou à domicile.</strong> En point relais, le colis est déposé au point relais le plus proche de ton adresse.</p>
 <table>
 <thead><tr><th>Pays</th><th>Point relais</th><th>À domicile</th></tr></thead>
 <tbody>
@@ -158,11 +150,6 @@ PAGES = [
 <tr><td>Pays-Bas</td><td>3,95 €, offerte dès 2 articles</td><td>–</td></tr>
 <tr><td>Luxembourg</td><td>3,95 €, offerte dès 2 articles</td><td>12,95 €</td></tr>
 <tr><td>France</td><td>4,95 €</td><td>12,95 €</td></tr>
-<tr><td>Espagne</td><td>5,95 €</td><td>12,95 €</td></tr>
-<tr><td>Portugal</td><td>5,95 €</td><td>12,95 €</td></tr>
-<tr><td>Italie</td><td>5,95 €</td><td>–</td></tr>
-<tr><td>Allemagne</td><td>7,95 €</td><td>12,95 €</td></tr>
-<tr><td>Pologne</td><td>7,95 €</td><td>–</td></tr>
 </tbody>
 </table>
 <p>Prix TVA comprise, par commande.</p>
@@ -173,7 +160,7 @@ PAGES = [
 """,
         "nl": """
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Qosmi-pakketten in kraftkarton klaar voor verzending" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
-<p><strong>Wij leveren in 9 Europese landen, in een Mondial Relay-afhaalpunt of aan huis.</strong> Bij levering in een afhaalpunt komt het pakket in het afhaalpunt het dichtst bij je adres.</p>
+<p><strong>Wij leveren in 4 Europese landen, in een Mondial Relay-afhaalpunt of aan huis.</strong> Bij levering in een afhaalpunt komt het pakket in het afhaalpunt het dichtst bij je adres.</p>
 <table>
 <thead><tr><th>Land</th><th>Afhaalpunt</th><th>Aan huis</th></tr></thead>
 <tbody>
@@ -181,11 +168,6 @@ PAGES = [
 <tr><td>Nederland</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>–</td></tr>
 <tr><td>Luxemburg</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>€ 12,95</td></tr>
 <tr><td>Frankrijk</td><td>€ 4,95</td><td>€ 12,95</td></tr>
-<tr><td>Spanje</td><td>€ 5,95</td><td>€ 12,95</td></tr>
-<tr><td>Portugal</td><td>€ 5,95</td><td>€ 12,95</td></tr>
-<tr><td>Italië</td><td>€ 5,95</td><td>–</td></tr>
-<tr><td>Duitsland</td><td>€ 7,95</td><td>€ 12,95</td></tr>
-<tr><td>Polen</td><td>€ 7,95</td><td>–</td></tr>
 </tbody>
 </table>
 <p>Prijzen inclusief btw, per bestelling.</p>
