@@ -221,7 +221,7 @@ def dessiner(marque, nom, typ, notes):
 # 22/11/2026 (Amine) : parfum sans notes connues → 2e image « 100 % authentique » au lieu de la pyramide
 ENGAGEMENTS = [("Parfum original de la marque", "Jamais d'imitation ni de contretype"),
                ("Livraison suivie", "En Belgique, aux Pays-Bas, au Luxembourg et en France"),
-               ("Livraison offerte dès 2 articles", "En Belgique, aux Pays-Bas et au Luxembourg"),
+               ("Retour sous 14 jours", "Tant que le flacon n'est pas ouvert"),
                ("Paiement sécurisé", "Paiement chiffré, confirmation par e-mail")]
 
 

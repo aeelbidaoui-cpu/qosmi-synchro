@@ -8,7 +8,7 @@ Appelé par site_synchro.textes() (action theme « textes-fiches ») sur les fic
      Les fiches qui ont déjà une description rédigée (config/descriptions_parfums.json) gardent la leur.
   2. Un bloc « Dans le même esprit » : 4 parfums EN LIGNE aux accords et aux notes proches (liens internes,
      que Google suit pour découvrir et indexer les fiches). Jamais présentés comme copies ou équivalents.
-  3. La méta-description Google se termine par la vraie promesse de livraison (offerte dès 2 articles).
+  3. La méta-description Google se termine par la promesse de livraison (04/12/2026 : plus de livraison offerte).
   4. Titres et méta-descriptions écrits à la main pour les fiches déjà vues dans Google (config/seo_manuels.json),
      prioritaires sur tout le reste.
 Rien n'est inventé : tout vient des profils déjà affichés sur les fiches, ou du fichier manuel.
@@ -151,12 +151,12 @@ def bloc_similaires(p, choix, nl):
     return '<div class="qk-desc-proches"><h3>Dans le même esprit</h3><p>Tu aimes %s ? Découvre aussi %s.</p></div>' % (e(nom), joli(liens, "et"))
 
 
-FIN_FR = (("100 % authentique, livré partout en Belgique.", "100 % authentique, livraison offerte en Belgique dès 2 articles."),
+FIN_FR = (("100 % authentique, livré partout en Belgique.", "100 % authentique, livré partout en Belgique."),
           ("100 % authentique et neuf, livré partout en Belgique. Paiement Bancontact.",
-           "100 % authentique et neuf. Livraison offerte en Belgique dès 2 articles."))
-FIN_NL = (("100% origineel, geleverd in heel België.", "100% origineel, gratis levering in België vanaf 2 artikelen."),
+           "100 % authentique et neuf, livré partout en Belgique."))
+FIN_NL = (("100% origineel, geleverd in heel België.", "100% origineel, geleverd in heel België."),
           ("100% origineel en nieuw, geleverd in heel België. Betalen met Bancontact.",
-           "100% origineel en nieuw. Gratis levering in België vanaf 2 artikelen."))
+           "100% origineel en nieuw, geleverd in heel België."))
 
 
 def nouvelle_meta(d, fins):

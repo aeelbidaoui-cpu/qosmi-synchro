@@ -14,8 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ESSAI = "--essai" in sys.argv
 
 RELAIS = {"fr": "Point relais Mondial Relay", "nl": "Mondial Relay-afhaalpunt", "prix": "2.95",
-          "desc_fr": "Au point relais le plus proche de ton adresse · offert dès 2 articles",
-          "desc_nl": "In het afhaalpunt het dichtst bij je adres · gratis vanaf 2 artikelen"}
+          "desc_fr": "Au point relais le plus proche de ton adresse",
+          "desc_nl": "In het afhaalpunt het dichtst bij je adres"}  # 04/12/2026 : plus offert dès 2 articles (Amine)
 DOMICILE = {"fr": "Livraison à domicile", "nl": "Levering aan huis", "prix": "6.95",
             "desc_fr": "Livré à ta porte", "desc_nl": "Geleverd aan je deur"}
 REDUC = "Livraison offerte dès 2 articles"

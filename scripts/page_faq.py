@@ -32,9 +32,9 @@ FAQ = [
     ]),
     ("Livraison", "Levering", [
         ("Combien coûte la livraison ?",
-         "En Belgique : point relais Mondial Relay 2,95 €, <strong>offert dès 2 articles</strong>, ou livraison à domicile 6,95 €. Aux Pays-Bas et au Luxembourg : point relais 3,95 €, offert dès 2 articles. Dans les autres pays, les prix sont sur la page <a href=\"/pages/livraison\">Livraison</a>.",
+         "En Belgique : point relais Mondial Relay 2,95 €, ou livraison à domicile 6,95 €. Aux Pays-Bas et au Luxembourg : point relais 3,95 €. Dans les autres pays, les prix sont sur la page <a href=\"/pages/livraison\">Livraison</a>.",
          "Hoeveel kost de verzending?",
-         "In België: Mondial Relay-afhaalpunt € 2,95, <strong>gratis vanaf 2 artikelen</strong>, of levering aan huis € 6,95. In Nederland en Luxemburg: afhaalpunt € 3,95, gratis vanaf 2 artikelen. Voor de andere landen staan de prijzen op de pagina <a href=\"/pages/livraison\">Levering</a>."),
+         "In België: Mondial Relay-afhaalpunt € 2,95, of levering aan huis € 6,95. In Nederland en Luxemburg: afhaalpunt € 3,95. Voor de andere landen staan de prijzen op de pagina <a href=\"/pages/livraison\">Levering</a>."),
         # 03/12/2026 (Amine) : question « Quand vais-je recevoir mon colis ? » retirée (délais cachés partout)
         ("Livrez-vous en dehors de la Belgique ?",
          "Oui : nous livrons en Belgique, aux Pays-Bas, au Luxembourg et en France. Prix sur la page <a href=\"/pages/livraison\">Livraison</a>.",
@@ -113,7 +113,7 @@ FAQ_EN = {
     "Puis-je modifier ou annuler ma commande ?": ("Can I change or cancel my order?",
         "Write to us as soon as possible at %s with your order number: if the parcel hasn't left yet, we'll do our best. Once you've received it, you can also use your 14-day right of withdrawal." % M),
     "Combien coûte la livraison ?": ("How much is delivery?",
-        "In Belgium: Mondial Relay pick-up point €2.95, <strong>free from 2 items</strong>, or home delivery €6.95. In the Netherlands and Luxembourg: pick-up point €3.95, free from 2 items. Prices for the other countries are on the <a href=\"/pages/livraison\">Shipping</a> page."),
+        "In Belgium: Mondial Relay pick-up point €2.95, or home delivery €6.95. In the Netherlands and Luxembourg: pick-up point €3.95. Prices for the other countries are on the <a href=\"/pages/livraison\">Shipping</a> page."),
     "Livrez-vous en dehors de la Belgique ?": ("Do you deliver outside Belgium?",
         "Yes: we deliver to Belgium, the Netherlands, Luxembourg and France. Prices are on the <a href=\"/pages/livraison\">Shipping</a> page."),
     "Comment suivre mon colis ?": ("How do I track my parcel?",

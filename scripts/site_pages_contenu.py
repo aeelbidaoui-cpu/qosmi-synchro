@@ -42,9 +42,9 @@ PAGES = [
 <h2>4. Livraison</h2>
 <p>4.1 Nous livrons en <strong>Belgique</strong>, aux <strong>Pays-Bas</strong>, au <strong>Luxembourg</strong> et en <strong>France</strong>. Frais de livraison par commande, TVA comprise :</p>
 <ul>
-<li><strong>Belgique</strong> : en point relais Mondial Relay {frais_livraison}, offerte dès 2 articles dans la même commande ; à domicile 6,95 € ;</li>
-<li><strong>Pays-Bas</strong> : en point relais Mondial Relay 3,95 €, offerte dès 2 articles dans la même commande ;</li>
-<li><strong>Luxembourg</strong> : en point relais Mondial Relay 3,95 €, offerte dès 2 articles dans la même commande ; à domicile 12,95 € ;</li>
+<li><strong>Belgique</strong> : en point relais Mondial Relay {frais_livraison} ; à domicile 6,95 € ;</li>
+<li><strong>Pays-Bas</strong> : en point relais Mondial Relay 3,95 € ;</li>
+<li><strong>Luxembourg</strong> : en point relais Mondial Relay 3,95 € ; à domicile 12,95 € ;</li>
 <li><strong>France</strong> : en point relais Mondial Relay 4,95 € ; à domicile 12,95 €.</li>
 </ul>
 <p>Le colis livré en point relais est déposé au point relais Mondial Relay le plus proche de l'adresse de livraison indiquée.</p>
@@ -102,9 +102,9 @@ PAGES = [
 <h2>4. Levering</h2>
 <p>4.1 Wij leveren in <strong>België</strong>, <strong>Nederland</strong>, <strong>Luxemburg</strong> en <strong>Frankrijk</strong>. Verzendkosten per bestelling, inclusief btw:</p>
 <ul>
-<li><strong>België</strong>: in een Mondial Relay-afhaalpunt {frais_livraison_nl}, gratis vanaf 2 artikelen in dezelfde bestelling; aan huis € 6,95;</li>
-<li><strong>Nederland</strong>: in een Mondial Relay-afhaalpunt € 3,95, gratis vanaf 2 artikelen in dezelfde bestelling;</li>
-<li><strong>Luxemburg</strong>: in een Mondial Relay-afhaalpunt € 3,95, gratis vanaf 2 artikelen in dezelfde bestelling; aan huis € 12,95;</li>
+<li><strong>België</strong>: in een Mondial Relay-afhaalpunt {frais_livraison_nl}; aan huis € 6,95;</li>
+<li><strong>Nederland</strong>: in een Mondial Relay-afhaalpunt € 3,95;</li>
+<li><strong>Luxemburg</strong>: in een Mondial Relay-afhaalpunt € 3,95; aan huis € 12,95;</li>
 <li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt € 4,95; aan huis € 12,95.</li>
 </ul>
 <p>Een pakket voor een afhaalpunt wordt afgeleverd in het Mondial Relay-afhaalpunt het dichtst bij het opgegeven leveringsadres.</p>
@@ -146,9 +146,9 @@ PAGES = [
 <table>
 <thead><tr><th>Pays</th><th>Point relais</th><th>À domicile</th></tr></thead>
 <tbody>
-<tr><td>Belgique</td><td>{frais_livraison}, offerte dès 2 articles</td><td>6,95 €</td></tr>
-<tr><td>Pays-Bas</td><td>3,95 €, offerte dès 2 articles</td><td>–</td></tr>
-<tr><td>Luxembourg</td><td>3,95 €, offerte dès 2 articles</td><td>12,95 €</td></tr>
+<tr><td>Belgique</td><td>{frais_livraison}</td><td>6,95 €</td></tr>
+<tr><td>Pays-Bas</td><td>3,95 €</td><td>–</td></tr>
+<tr><td>Luxembourg</td><td>3,95 €</td><td>12,95 €</td></tr>
 <tr><td>France</td><td>4,95 €</td><td>12,95 €</td></tr>
 </tbody>
 </table>
@@ -164,9 +164,9 @@ PAGES = [
 <table>
 <thead><tr><th>Land</th><th>Afhaalpunt</th><th>Aan huis</th></tr></thead>
 <tbody>
-<tr><td>België</td><td>{frais_livraison_nl}, gratis vanaf 2 artikelen</td><td>€ 6,95</td></tr>
-<tr><td>Nederland</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>–</td></tr>
-<tr><td>Luxemburg</td><td>€ 3,95, gratis vanaf 2 artikelen</td><td>€ 12,95</td></tr>
+<tr><td>België</td><td>{frais_livraison_nl}</td><td>€ 6,95</td></tr>
+<tr><td>Nederland</td><td>€ 3,95</td><td>–</td></tr>
+<tr><td>Luxemburg</td><td>€ 3,95</td><td>€ 12,95</td></tr>
 <tr><td>Frankrijk</td><td>€ 4,95</td><td>€ 12,95</td></tr>
 </tbody>
 </table>

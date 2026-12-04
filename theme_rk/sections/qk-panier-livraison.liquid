@@ -1,17 +1,7 @@
 {%- comment -%}
-  Rappel en haut du panier (demande d'Amine du 08/11/2026) : point relais 2,95 €, offert dès 2 articles (réduction automatique Shopify, tarifs ≤ 3 €) ; domicile 6,95 € (18/11/2026).
+  Ancien rappel « livraison offerte dès 2 articles » du panier : retiré le 04/12/2026 (Amine : la livraison est payée par le client).
+  La section n'est plus placée dans le panier ; elle n'affiche plus rien.
 {%- endcomment -%}
-{%- assign qk_nl = false -%}
-{%- if request.locale.iso_code == 'nl' -%}{%- assign qk_nl = true -%}{%- endif -%}{%- assign qk_en = false -%}{%- if request.locale.iso_code == 'en' -%}{%- assign qk_en = true -%}{%- endif -%}
-{%- if cart.item_count > 0 -%}
-<div class="qk-largeur qk-panier-livraison{% if cart.item_count >= 2 %} is-ok{% endif %}">
-  {%- if cart.item_count == 1 -%}
-    {% if qk_nl %}Voeg een 2e artikel toe: de levering in een afhaalpunt is dan <strong>gratis</strong>.{% elsif qk_en %}Add a 2<sup>nd</sup> item: pick-up point delivery is <strong>free</strong>.{% else %}Ajoute un 2<sup>e</sup> article : la livraison en point relais est <strong>offerte</strong>.{% endif %}
-  {%- else -%}
-    {% if qk_nl %}✓ Gratis levering in een afhaalpunt voor deze bestelling.{% elsif qk_en %}✓ Pick-up point delivery is free for this order.{% else %}✓ La livraison en point relais est offerte pour cette commande.{% endif %}
-  {%- endif -%}
-</div>
-{%- endif -%}
 
 {% schema %}
 {

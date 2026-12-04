@@ -57,9 +57,7 @@ FAMILLES = [("vanille", "vanille", "vanille"), ("rose", "rose", "roos"), ("oud",
 
 # Infos Qosmi (texte seul) : vérifiées sur le site au 20/11/2026
 INFOS = [
-    {"fr": ("Livraison offerte", "dès 2 articles, en point relais.\n1 article : 2,95 €."),
-     "nl": ("Gratis levering", "vanaf 2 artikelen, in een afhaalpunt.\n1 artikel: € 2,95.")},
-    {"fr": ("C'est quoi un testeur ?", "Le même parfum, dans la même contenance.\nCe n'est pas un échantillon :\njuste un emballage plus simple."),
+        {"fr": ("C'est quoi un testeur ?", "Le même parfum, dans la même contenance.\nCe n'est pas un échantillon :\njuste un emballage plus simple."),
      "nl": ("Wat is een tester?", "Hetzelfde parfum, dezelfde inhoud.\nGeen staaltje:\nalleen een eenvoudigere verpakking.")},
     {"fr": ("100 % authentiques", "Tous nos parfums sont neufs\net authentiques."),
      "nl": ("100 % authentiek", "Al onze parfums zijn nieuw\nen authentiek.")},

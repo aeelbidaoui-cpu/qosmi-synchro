@@ -34,8 +34,8 @@ const estBonPlan = (v) => MOTS.some((m) => (v || '').includes(m));
 const MOTS_DEPOT = [' · En stock', ' · Op voorraad'];
 const estDepot = (v) => MOTS_DEPOT.some((m) => (v || '').includes(m));
 const TEXTE_DEPOT = NL
-  ? '<strong>Bij ons op voorraad</strong>. Afhalen mogelijk.'
-  : '<strong>En stock chez nous</strong>. Retrait possible.';
+  ? '<strong>Bij ons op voorraad</strong>.'
+  : '<strong>En stock chez nous</strong>.';
 
 function poserNote(apres, texte, genre) {
   const parent = apres.parentElement;

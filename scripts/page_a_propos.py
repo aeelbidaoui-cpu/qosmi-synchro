@@ -16,11 +16,10 @@ T = {
 <p>Qosmi est la boutique de parfums de <strong>Deway BV</strong>, société belge (numéro d'entreprise et TVA BE&nbsp;1040.851.867). Le site qosmi.be existe en français, en néerlandais et en anglais ; qosmi.nl est la version pour les Pays-Bas. Qosmi vend aussi sur bol.com.</p>
 <h2>Les parfums sont-ils authentiques ?</h2>
 <p>Oui. Tous les produits sont des originaux neufs, achetés auprès de distributeurs établis dans l'Union européenne, et vendus avec une facture. Qosmi ne vend ni copies ni parfums « inspirés de ». Les testeurs sont des parfums authentiques, avec leur bouchon : seul l'emballage, plus simple, change.</p>
-<h2>Livraison et retrait</h2>
+<h2>Livraison</h2>
 <ul>
 <li>Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.</li>
-<li>Belgique : point relais Mondial Relay 2,95&nbsp;€, offert dès 2 articles ; à domicile 6,95&nbsp;€.</li>
-<li>Retrait gratuit à Dilbeek (Alfons Gossetlaan 34, 1702 Dilbeek), sur rendez-vous : en semaine de 18&nbsp;h à 22&nbsp;h, le samedi et le dimanche de 10&nbsp;h à 20&nbsp;h. La commande est payée en ligne.</li>
+<li>Belgique : point relais Mondial Relay 2,95&nbsp;€ ; à domicile 6,95&nbsp;€.</li>
 </ul>
 <p>Détails et délais : <a href="/pages/livraison">page Livraison</a>.</p>
 <h2>Paiement et retours</h2>
@@ -36,11 +35,10 @@ T = {
 <p>Qosmi is de parfumwinkel van <strong>Deway BV</strong>, een Belgisch bedrijf (ondernemings- en btw-nummer BE&nbsp;1040.851.867). qosmi.be bestaat in het Frans, het Nederlands en het Engels; qosmi.nl is de versie voor Nederland. Qosmi verkoopt ook op bol.com.</p>
 <h2>Zijn de parfums echt?</h2>
 <p>Ja. Alle producten zijn nieuwe originelen, gekocht bij distributeurs in de Europese Unie, en worden met een factuur verkocht. Qosmi verkoopt geen kopieën of parfums « geïnspireerd op ». Testers zijn echte parfums, met hun dop: alleen de verpakking is eenvoudiger.</p>
-<h2>Levering en afhalen</h2>
+<h2>Levering</h2>
 <ul>
 <li>Levering in België, Nederland, Luxemburg en Frankrijk.</li>
-<li>België: Mondial Relay-afhaalpunt 2,95&nbsp;€, gratis vanaf 2 artikelen; thuislevering 6,95&nbsp;€.</li>
-<li>Gratis afhalen in Dilbeek (Alfons Gossetlaan 34, 1702 Dilbeek), op afspraak: op weekdagen van 18&nbsp;u tot 22&nbsp;u, op zaterdag en zondag van 10&nbsp;u tot 20&nbsp;u. De bestelling wordt online betaald.</li>
+<li>België: Mondial Relay-afhaalpunt 2,95&nbsp;€; thuislevering 6,95&nbsp;€.</li>
 </ul>
 <p>Details en levertijden: <a href="/nl/pages/levering">pagina Levering</a>.</p>
 <h2>Betalen en retourneren</h2>
@@ -56,11 +54,10 @@ T = {
 <p>Qosmi is the fragrance shop of <strong>Deway BV</strong>, a Belgian company (company and VAT number BE&nbsp;1040.851.867). qosmi.be is available in French, Dutch and English; qosmi.nl is the version for the Netherlands. Qosmi also sells on bol.com.</p>
 <h2>Are the fragrances authentic?</h2>
 <p>Yes. Every product is a new original, bought from distributors established in the European Union, and sold with an invoice. Qosmi sells no copies and no "inspired by" fragrances. Testers are authentic fragrances, with their cap: only the packaging is simpler.</p>
-<h2>Delivery and pickup</h2>
+<h2>Delivery</h2>
 <ul>
 <li>Delivery to Belgium, the Netherlands, Luxembourg and France.</li>
-<li>Belgium: Mondial Relay pickup point €2.95, free from 2 items; home delivery €6.95.</li>
-<li>Free pickup in Dilbeek (Alfons Gossetlaan 34, 1702 Dilbeek), by appointment: weekdays 6&nbsp;pm–10&nbsp;pm, Saturday and Sunday 10&nbsp;am–8&nbsp;pm. Orders are paid online.</li>
+<li>Belgium: Mondial Relay pickup point €2.95; home delivery €6.95.</li>
 </ul>
 <h2>Payment and returns</h2>
 <p>Secure payment by Bancontact, card or Apple Pay. You have 14 days after delivery to change your mind. Damaged product or our mistake: replacement or refund, at our cost.</p>

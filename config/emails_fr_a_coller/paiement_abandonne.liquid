@@ -9,15 +9,15 @@
 {% capture email_body %}
   {% if billing_address.first_name %}
     {% if item_count == 1 %}
-      Bonjour {% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ billing_address.first_name }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}, tu as laissé un parfum dans ton panier. Il est encore disponible : tu peux finaliser ta commande en un clic. Bon à savoir : la livraison est offerte dès 2 articles.
+      Bonjour {% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ billing_address.first_name }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}, tu as laissé un parfum dans ton panier. Il est encore disponible : tu peux finaliser ta commande en un clic.
     {% else %}
-      Bonjour {% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ billing_address.first_name }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}, tu as laissé quelques parfums dans ton panier. Ils sont encore disponibles : tu peux finaliser ta commande en un clic. Bon à savoir : la livraison est offerte dès 2 articles.
+      Bonjour {% if buyer_email_rtl == true %}&rlm;&lrm;<span dir="auto" style="display: inline-block; unicode-bidi: isolate; font-size: inherit;">{% endif %}{{ billing_address.first_name }}{% if buyer_email_rtl == true %}</span>&lrm;&rlm;{% endif %}, tu as laissé quelques parfums dans ton panier. Ils sont encore disponibles : tu peux finaliser ta commande en un clic.
     {% endif %}
   {% else %}
     {% if item_count == 1 %}
-      Bonjour, tu as laissé un parfum dans ton panier. Il est encore disponible : tu peux finaliser ta commande en un clic. Bon à savoir : la livraison est offerte dès 2 articles.
+      Bonjour, tu as laissé un parfum dans ton panier. Il est encore disponible : tu peux finaliser ta commande en un clic.
     {% else %}
-      Bonjour, tu as laissé quelques parfums dans ton panier. Ils sont encore disponibles : tu peux finaliser ta commande en un clic. Bon à savoir : la livraison est offerte dès 2 articles.
+      Bonjour, tu as laissé quelques parfums dans ton panier. Ils sont encore disponibles : tu peux finaliser ta commande en un clic.
     {% endif %}
   {% endif %}
 {% endcapture %}

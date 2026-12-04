@@ -1,6 +1,6 @@
 /* « Complète ta commande » dans le tiroir panier et la page panier (13/11/2026, demande d'Amine).
    3 parfums en stock aux notes proches de ceux du panier (index des odeurs), ajout en un clic.
-   Avec 1 article : rappel « 2e article = livraison offerte ». Repli : recommandations Shopify si le parfum n'a pas de notes connues. */
+   Avec 1 article : « Complète ta commande » (04/12/2026 : plus de livraison offerte). Repli : recommandations Shopify si le parfum n'a pas de notes connues. */
 import { CartLinesUpdateEvent } from '@shopify/events';
 import { fetchConfig } from '@theme/utilities';
 
@@ -8,8 +8,8 @@ const C = window.QK_COMPLETE || {};
 const NL = (document.documentElement.lang || '').toLowerCase().startsWith('nl');
 const RACINE = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
 const T = NL
-  ? { un: 'Voeg een 2e parfum toe, de verzending is <strong>gratis</strong>', plus: 'Vaak samen gekozen', ajouter: 'Toevoegen', ajoute: 'Toegevoegd ✓', des: 'vanaf ' }
-  : { un: 'Ajoute un 2<sup>e</sup> parfum, la livraison est <strong>offerte</strong>', plus: 'Souvent choisis avec ton parfum', ajouter: 'Ajouter', ajoute: 'Ajouté ✓', des: 'dès ' };
+  ? { un: 'Maak je bestelling compleet', plus: 'Vaak samen gekozen', ajouter: 'Toevoegen', ajoute: 'Toegevoegd ✓', des: 'vanaf ' }
+  : { un: 'Complète ta commande', plus: 'Souvent choisis avec ton parfum', ajouter: 'Ajouter', ajoute: 'Ajouté ✓', des: 'dès ' };
 
 let odeursPret = null;
 function chargerOdeurs() {

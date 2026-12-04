@@ -98,15 +98,12 @@ def textes(marque, noms, liens=None):
         # 22/11/2026 (Amine, version anglaise) : anglais pour les marchés hors Belgique / Pays-Bas
         "titre_en": titre("%s perfumes" % marque, ": "),
         "meta_en": coupe("All %s fragrances%s. Genuine, brand-new bottles, delivered in Belgium, the Netherlands, Luxembourg and France." % (marque, liste_en)),
-        "corps_en": "<p>All %s fragrances at Qosmi%s. 100%% genuine, brand-new bottles, delivered in Belgium, the Netherlands, Luxembourg and France,"
-                    " free pick-up point delivery from 2 items in Belgium, the Netherlands and Luxembourg.</p>"
+        "corps_en": "<p>All %s fragrances at Qosmi%s. 100%% genuine, brand-new bottles, delivered in Belgium, the Netherlands, Luxembourg and France.</p>"
                     % (marque, (", including " + joli(noms, "and")) if noms else "") +
                     ('<div class="qk-suite">%s</div>' % extra_en if extra_en else ""),
-        "corps_fr": "<p>Tous les parfums %s chez Qosmi%s. Des flacons 100 %% authentiques et neufs, livrés en Belgique, aux Pays-Bas, au Luxembourg et en France,"
-                    " livraison offerte dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.</p>" % (marque, (", dont " + joli(noms, "et")) if noms else "") +
+        "corps_fr": "<p>Tous les parfums %s chez Qosmi%s. Des flacons 100 %% authentiques et neufs, livrés en Belgique, aux Pays-Bas, au Luxembourg et en France.</p>" % (marque, (", dont " + joli(noms, "et")) if noms else "") +
                     ('<div class="qk-suite">%s</div>' % extra_fr if extra_fr else ""),
-        "corps_nl": "<p>Alle parfums van %s bij Qosmi%s. 100%% originele, nieuwe flacons, geleverd in België, Nederland, Luxemburg en Frankrijk,"
-                    " gratis vanaf 2 artikelen in België, Nederland en Luxemburg.</p>" % (marque, (", waaronder " + joli(noms, "en")) if noms else "") +
+        "corps_nl": "<p>Alle parfums van %s bij Qosmi%s. 100%% originele, nieuwe flacons, geleverd in België, Nederland, Luxemburg en Frankrijk.</p>" % (marque, (", waaronder " + joli(noms, "en")) if noms else "") +
                     ('<div class="qk-suite">%s</div>' % extra_nl if extra_nl else ""),
     }
 

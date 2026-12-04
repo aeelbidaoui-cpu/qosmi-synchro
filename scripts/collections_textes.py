@@ -32,8 +32,8 @@ def suite_niche(langue):
                 "même parfum, avec son bouchon, dans un emballage plus simple.</p>\n"
                 "<h2>Authentiques, au juste prix</h2>\n"
                 "<p>Tous nos parfums de niche sont des originaux neufs, achetés auprès de distributeurs établis dans l'Union européenne, avec facture "
-                '(voir <a href="/pages/authenticite">notre page Authenticité</a>). Nos prix sont justes toute l\'année, sans fausses promotions, '
-                "et la livraison en point relais est offerte dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.</p>\n</div>"
+                '(voir <a href="/pages/authenticite">notre page Authenticité</a>). Nos prix sont justes toute l\'année, sans fausses promotions.'
+                "</p>\n</div>"
                 % (_l(p, "xerjoff", "Xerjoff"), _l(p, "parfums-de-marly", "Parfums de Marly"), _l(p, "maison-francis-kurkdjian", "Maison Francis Kurkdjian"),
                    _l(p, "by-kilian", "Kilian"), _l(p, "initio", "Initio"), _autres(p, "ou")))
     if langue == "nl":
@@ -53,8 +53,8 @@ def suite_niche(langue):
                 "hetzelfde parfum, met dop, in een eenvoudigere verpakking.</p>\n"
                 "<h2>Origineel, aan een eerlijke prijs</h2>\n"
                 "<p>Al onze nicheparfums zijn nieuwe originelen, aangekocht bij gevestigde verdelers in de Europese Unie, met factuur "
-                '(zie <a href="/nl/pages/authenticite">onze pagina over echtheid</a>). Onze prijzen zijn het hele jaar eerlijk, zonder nepkortingen, '
-                "en levering in een afhaalpunt is gratis vanaf 2 artikelen in België, Nederland en Luxemburg.</p>\n</div>"
+                '(zie <a href="/nl/pages/authenticite">onze pagina over echtheid</a>). Onze prijzen zijn het hele jaar eerlijk, zonder nepkortingen.'
+                "</p>\n</div>"
                 % (_l(p, "xerjoff", "Xerjoff"), _l(p, "parfums-de-marly", "Parfums de Marly"), _l(p, "maison-francis-kurkdjian", "Maison Francis Kurkdjian"),
                    _l(p, "by-kilian", "Kilian"), _l(p, "initio", "Initio"), _autres(p, "of")))
     return ('<div class="qk-suite">\n'
@@ -73,8 +73,8 @@ def suite_niche(langue):
             "the same fragrance, with its cap, in simpler packaging.</p>\n"
             "<h2>Genuine, at a fair price</h2>\n"
             "<p>All our niche fragrances are brand-new originals, bought from established distributors in the European Union, with an invoice "
-            '(see <a href="/en/pages/authenticite">our Authenticity page</a>). Our prices are fair all year round, with no fake discounts, '
-            "and pick-up point delivery is free from 2 items in Belgium, the Netherlands and Luxembourg.</p>\n</div>"
+            '(see <a href="/en/pages/authenticite">our Authenticity page</a>). Our prices are fair all year round, with no fake discounts.'
+            "</p>\n</div>"
             % (_l(p, "xerjoff", "Xerjoff"), _l(p, "parfums-de-marly", "Parfums de Marly"), _l(p, "maison-francis-kurkdjian", "Maison Francis Kurkdjian"),
                _l(p, "by-kilian", "Kilian"), _l(p, "initio", "Initio"), _autres(p, "and")))
 
@@ -87,16 +87,13 @@ import re as _re
 _FIN = {
     "fr": ("Authentiques, au juste prix",
            "Tous nos parfums sont des originaux neufs, achetés auprès de distributeurs établis dans l'Union européenne, avec facture "
-           "(voir [[/pages/authenticite|notre page Authenticité]]). Nos prix sont justes toute l'année, sans fausses promotions, "
-           "et la livraison en point relais est offerte dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg."),
+           "(voir [[/pages/authenticite|notre page Authenticité]]). Nos prix sont justes toute l'année, sans fausses promotions."),
     "nl": ("Origineel, aan een eerlijke prijs",
            "Al onze parfums zijn nieuwe originelen, aangekocht bij gevestigde verdelers in de Europese Unie, met factuur "
-           "(zie [[/pages/authenticite|onze pagina over echtheid]]). Onze prijzen zijn het hele jaar eerlijk, zonder nepkortingen, "
-           "en levering in een afhaalpunt is gratis vanaf 2 artikelen in België, Nederland en Luxemburg."),
+           "(zie [[/pages/authenticite|onze pagina over echtheid]]). Onze prijzen zijn het hele jaar eerlijk, zonder nepkortingen."),
     "en": ("Genuine, at a fair price",
            "All our fragrances are brand-new originals, bought from established distributors in the European Union, with an invoice "
-           "(see [[/pages/authenticite|our Authenticity page]]). Our prices are fair all year round, with no fake discounts, "
-           "and pick-up point delivery is free from 2 items in Belgium, the Netherlands and Luxembourg."),
+           "(see [[/pages/authenticite|our Authenticity page]]). Our prices are fair all year round, with no fake discounts."),
 }
 
 TEXTES = {

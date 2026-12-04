@@ -84,7 +84,7 @@ ACCUEIL_FR = ("{%- if request.page_type == 'index' and request.locale.iso_code =
               "Parfums 100 % authentiques et neufs, livrés partout en Belgique.' -%}"
               "{%- endif -%}\n")
 # 09/11/2026 (SEO) : la boutique en données structurées, avec sa politique de retour (Google la lit au niveau de la boutique).
-ORG_LD = """    {%- comment -%}qk-org-ld{%- endcomment -%}<script type="application/ld+json" id="qk-org-ld">{"@context":"https://schema.org","@type":"OnlineStore","@id":"https://qosmi.be/#org","name":"Qosmi","alternateName":["qosmi.be","qosmi.nl","Qosmi parfums"],"url":"https://qosmi.be/","logo":"https:{{ 'qosmi-logo.png' | file_url }}","description":"Qosmi est une parfumerie en ligne belge (Deway BV) : parfums de marque, de niche et arabes 100 % authentiques et neufs, plus de 100 maisons, livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.","slogan":"Fragrance & Beauty","sameAs":["https://www.linkedin.com/company/qosmi/","https://www.instagram.com/qosmi.be","https://www.facebook.com/profile.php?id=1431220653407419","https://www.tiktok.com/@qosmi.be","https://qosmi.nl/"],"email":"contact@qosmi.be","telephone":"+32465436329","vatID":"BE1040851867","taxID":"1040.851.867","legalName":"Deway BV","contactPoint":[{"@type":"ContactPoint","contactType":"customer service","email":"contact@qosmi.be","telephone":"+32465436329","availableLanguage":["French","Dutch","English"],"areaServed":["BE","NL","LU","FR","ES","PT","IT","DE","PL"]}],"location":{"@type":"Place","name":"Qosmi Dilbeek (retrait des commandes)","address":{"@type":"PostalAddress","streetAddress":"Alfons Gossetlaan 34","postalCode":"1702","addressLocality":"Dilbeek","addressCountry":"BE"}},"areaServed":["BE","NL","LU","FR","ES","PT","IT","DE","PL"],"currenciesAccepted":"EUR","paymentAccepted":["Bancontact","Visa","Mastercard","Apple Pay"],"knowsAbout":["parfum","parfumerie de niche","parfums arabes","eau de parfum","notes olfactives"],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","@id":"https://qosmi.be/#retours","applicableCountry":["BE","NL","LU","FR","ES","PT","IT","DE","PL"],"returnPolicyCountry":"BE","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees","merchantReturnLink":"https://qosmi.be/pages/retours"},"subjectOf":{"@type":"AboutPage","url":"https://qosmi.be/pages/a-propos"}}</script>{%- if request.page_type == 'index' -%}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"{{ request.origin }}/#site","name":"Qosmi","alternateName":["qosmi.be","qosmi.nl","Qosmi parfums"],"url":"{{ request.origin }}/","inLanguage":["fr-BE","nl-BE","en"],"publisher":{"@id":"https://qosmi.be/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"{{ request.origin }}/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>{%- endif -%}{%- comment -%}/qk-org-ld{%- endcomment -%}
+ORG_LD = """    {%- comment -%}qk-org-ld{%- endcomment -%}<script type="application/ld+json" id="qk-org-ld">{"@context":"https://schema.org","@type":"OnlineStore","@id":"https://qosmi.be/#org","name":"Qosmi","alternateName":["qosmi.be","qosmi.nl","Qosmi parfums"],"url":"https://qosmi.be/","logo":"https:{{ 'qosmi-logo.png' | file_url }}","description":"Qosmi est une parfumerie en ligne belge (Deway BV) : parfums de marque, de niche et arabes 100 % authentiques et neufs, plus de 100 maisons, livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.","slogan":"Fragrance & Beauty","sameAs":["https://www.linkedin.com/company/qosmi/","https://www.instagram.com/qosmi.be","https://www.facebook.com/profile.php?id=1431220653407419","https://www.tiktok.com/@qosmi.be","https://qosmi.nl/"],"email":"contact@qosmi.be","telephone":"+32465436329","vatID":"BE1040851867","taxID":"1040.851.867","legalName":"Deway BV","contactPoint":[{"@type":"ContactPoint","contactType":"customer service","email":"contact@qosmi.be","telephone":"+32465436329","availableLanguage":["French","Dutch","English"],"areaServed":["BE","NL","LU","FR","ES","PT","IT","DE","PL"]}],"areaServed":["BE","NL","LU","FR","ES","PT","IT","DE","PL"],"currenciesAccepted":"EUR","paymentAccepted":["Bancontact","Visa","Mastercard","Apple Pay"],"knowsAbout":["parfum","parfumerie de niche","parfums arabes","eau de parfum","notes olfactives"],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","@id":"https://qosmi.be/#retours","applicableCountry":["BE","NL","LU","FR","ES","PT","IT","DE","PL"],"returnPolicyCountry":"BE","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees","merchantReturnLink":"https://qosmi.be/pages/retours"},"subjectOf":{"@type":"AboutPage","url":"https://qosmi.be/pages/a-propos"}}</script>{%- if request.page_type == 'index' -%}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"{{ request.origin }}/#site","name":"Qosmi","alternateName":["qosmi.be","qosmi.nl","Qosmi parfums"],"url":"{{ request.origin }}/","inLanguage":["fr-BE","nl-BE","en"],"publisher":{"@id":"https://qosmi.be/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"{{ request.origin }}/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>{%- endif -%}{%- comment -%}/qk-org-ld{%- endcomment -%}
 """
 
 # 02/12/2026 (commandes grossiste lundi + mercredi) : préparation 3-6 j ouvrables, transport BE 1-2, NL/LU/FR 2-3, autres 6 → 4-8 / 5-9 / 9-12
@@ -205,7 +205,7 @@ document.querySelectorAll('[data-qk-acheter]').forEach(function (b) {
 </script>
 {%- endif -%}"""
 CARTE_TEXTE = "{% render 'qk-carte-texte', product: closest.product %}"
-LIVRAISON = "Point relais 2,95 € · offert dès 2 articles · à domicile 6,95 €"  # 18/11/2026 (Amine)
+LIVRAISON = "Point relais 2,95 € · à domicile 6,95 €"  # 18/11/2026 (Amine) ; 04/12/2026 : plus de livraison offerte (Amine)
 LIVRAISON_ANCIEN = "Livraison 2,95 € · offerte dès 2 articles"  # formulation sans « sinon » (demande d'Amine du 08/11/2026, 22 h) ; sans délai (demande d'Amine du 08/11/2026 : le délai est donné au paiement et dans les pages légales)
 # « Le parfum du jour » sur l'accueil (demande d'Amine du 08/11/2026) : grandes marques et parfums très connus, prix habituel.
 # Un par jour à tour de rôle ; ceux qui ne sont pas en ligne, en stock et avec photo sont sautés automatiquement.
@@ -250,8 +250,7 @@ ARABES_VEDETTES = [  # 08/11/2026 : grands succès arabes réellement en ligne (
     "armaf-club-de-nuit-untold-eau-de-parfum-mixte", "hamidi-the-lost-paradise-sublime-cherry-eau-de-parfum-mixte",
     "amouage-existence-eau-de-parfum-mixte", "lattafa-khamrah-eau-de-parfum-mixte", "lattafa-yara-eau-de-parfum-pour-femme",
     "rasasi-hawas-eau-de-parfum-pour-homme", "afnan-9pm-eau-de-parfum-pour-homme", "lattafa-asad-eau-de-parfum-pour-homme"]
-ANNONCES = ["Livraison offerte dès 2 articles (BE · NL · LU)",
-            "Livraison suivie en Belgique, aux Pays-Bas, au Luxembourg et en France",
+ANNONCES = ["Livraison suivie en Belgique, aux Pays-Bas, au Luxembourg et en France",
             "Parfums 100 % authentiques et neufs",
             "Plus de 100 maisons, des grands classiques à la niche",
             "Paiement sécurisé : Bancontact, carte, Apple Pay",
@@ -736,8 +735,8 @@ def construire(fichiers, marques):
     for k in ("qosmi_livraison", "qosmi_garanties"):
         det["blocks"].pop(k, None)
     det["blocks"]["qk_livraison"] = liquide(
-        "<p class=\"qk-livraison\">{% if request.locale.iso_code == 'nl' %}Afhaalpunt € 2,95 · gratis vanaf 2 artikelen · aan huis € 6,95"
-        "{% elsif request.locale.iso_code == 'en' %}Pickup point €2.95 · free from 2 items · home delivery €6.95"
+        "<p class=\"qk-livraison\">{% if request.locale.iso_code == 'nl' %}Afhaalpunt € 2,95 · aan huis € 6,95"
+        "{% elsif request.locale.iso_code == 'en' %}Pickup point €2.95 · home delivery €6.95"
         "{% else %}" + LIVRAISON + "{% endif %}</p>")
     # 02/12/2026 (Amine : « oui vasy ») : date de livraison estimée selon le jour et le format choisi.
     # Grossiste principal (SKU QS-<chiffres>) : commandé lundi + mercredi à l'aube (clôtures dimanche et mardi minuit),
@@ -888,7 +887,7 @@ def construire(fichiers, marques):
     # ---------- panier : rappel « livraison offerte dès 2 articles » (08/11/2026) ----------
     if "templates/cart.json" in fichiers:
         e, d = lire(fichiers["templates/cart.json"])
-        d["sections"]["qk_panier_livraison"] = {"type": "qk-panier-livraison", "settings": {}}
+        d["sections"].pop("qk_panier_livraison", None)  # 04/12/2026 : plus de livraison offerte dès 2 articles (Amine)
         d["sections"].pop("qk_point_relais", None)  # 20/11/2026 : carte Mondial Relay retirée du panier (Amine)
         if "order" in d:
             d["order"] = [k for k in d["order"] if k != "qk_point_relais"]
@@ -902,10 +901,10 @@ def construire(fichiers, marques):
             del d["sections"][k]
         d["sections"]["qk_suggestions"] = {"type": "qk-suggestions", "settings": {"titre": "Tu aimeras aussi", "produits": DU_JOUR, "nombre": 8}}
         d["sections"]["qk_amb"] = ambiance(5, "Pivoine blanche dans un petit flacon de verre", "droite",
-            ("Un cadeau ?", "Offre un parfum", "La livraison en point relais est offerte dès 2 articles en Belgique, aux Pays-Bas et au Luxembourg.", "Idées de parfums"),
-            ("Een cadeau?", "Geef een parfum", "Gratis levering in een afhaalpunt vanaf 2 artikelen in België, Nederland en Luxemburg.", "Parfumideeën"),
+            ("Un cadeau ?", "Offre un parfum", "Livraison en point relais ou à domicile, en Belgique, aux Pays-Bas, au Luxembourg et en France.", "Idées de parfums"),
+            ("Een cadeau?", "Geef een parfum", "Levering in een afhaalpunt of aan huis, in België, Nederland, Luxemburg en Frankrijk.", "Parfumideeën"),
             "/collections/parfums")
-        d["order"] = ["qk_panier_livraison"] + [k for k in d["order"] if k in d["sections"] and k not in ("qk_panier_livraison", "qk_point_relais", "qk_suggestions", "qk_amb")] + ["qk_suggestions", "qk_amb"]
+        d["order"] = [k for k in d["order"] if k in d["sections"] and k not in ("qk_panier_livraison", "qk_point_relais", "qk_suggestions", "qk_amb")] + ["qk_suggestions", "qk_amb"]
         jsons["templates/cart.json"] = ecrire(e, d)
 
     e, d = lire(fichiers["sections/header-group.json"])

@@ -36,9 +36,9 @@ PAGES_EN = {
 <h2>4. Delivery</h2>
 <p>4.1 We deliver to <strong>Belgium</strong>, the <strong>Netherlands</strong>, <strong>Luxembourg</strong> and <strong>France</strong>. Delivery costs per order, including VAT:</p>
 <ul>
-<li><strong>Belgium</strong>: Mondial Relay pick-up point {frais_livraison_en}, free from 2 items in the same order; home delivery €6.95;</li>
-<li><strong>Netherlands</strong>: Mondial Relay pick-up point €3.95, free from 2 items in the same order;</li>
-<li><strong>Luxembourg</strong>: Mondial Relay pick-up point €3.95, free from 2 items in the same order; home delivery €12.95;</li>
+<li><strong>Belgium</strong>: Mondial Relay pick-up point {frais_livraison_en}; home delivery €6.95;</li>
+<li><strong>Netherlands</strong>: Mondial Relay pick-up point €3.95;</li>
+<li><strong>Luxembourg</strong>: Mondial Relay pick-up point €3.95; home delivery €12.95;</li>
 <li><strong>France</strong>: Mondial Relay pick-up point €4.95; home delivery €12.95.</li>
 </ul>
 <p>A parcel for pick-up point delivery is left at the Mondial Relay pick-up point closest to the delivery address provided.</p>
@@ -78,9 +78,9 @@ PAGES_EN = {
 <table>
 <thead><tr><th>Country</th><th>Pick-up point</th><th>Home delivery</th></tr></thead>
 <tbody>
-<tr><td>Belgium</td><td>{frais_livraison_en}, free from 2 items</td><td>€6.95</td></tr>
-<tr><td>Netherlands</td><td>€3.95, free from 2 items</td><td>–</td></tr>
-<tr><td>Luxembourg</td><td>€3.95, free from 2 items</td><td>€12.95</td></tr>
+<tr><td>Belgium</td><td>{frais_livraison_en}</td><td>€6.95</td></tr>
+<tr><td>Netherlands</td><td>€3.95</td><td>–</td></tr>
+<tr><td>Luxembourg</td><td>€3.95</td><td>€12.95</td></tr>
 <tr><td>France</td><td>€4.95</td><td>€12.95</td></tr>
 </tbody>
 </table>
