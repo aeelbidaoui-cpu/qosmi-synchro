@@ -23,16 +23,12 @@ ENVOI, EMBALLAGE = 6.80, 0.60
 def catalogue(bol, maxi_pages=80):
     vus, out = set(), []
     for page in range(1, maxi_pages + 1):
-        d = None
-        for v in ("v11", "v10", "v9"):
-            try:
-                d = bol.appel("POST", "/retailer/products/list",
-                              corps={"countryCode": "BE", "searchTerm": "lego", "sort": "RELEVANCE", "page": page},
-                              accept="application/vnd.retailer.%s+json" % v) or {}
-                break
-            except RuntimeError as e:
-                print("liste page %d (%s) : %s" % (page, v, str(e)[:400]), flush=True)
-        if d is None:
+        try:
+            d = bol.appel("POST", "/retailer/products/list",
+                          corps={"countryCode": "BE", "searchTerm": "lego", "sort": "RELEVANCE", "page": page},
+                          content_type="application/json") or {}
+        except RuntimeError as e:
+            print("liste page %d : %s" % (page, str(e)[:400]), flush=True)
             break
         prods = d.get("products") or []
         if not prods:
