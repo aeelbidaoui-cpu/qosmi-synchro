@@ -35,7 +35,7 @@ DOMICILE_BE_HT = 5.62                    # autre transporteur, ~6,80 € TTC
 ROBOTS = [  # (fichier, nom, intervalle attendu en heures)
     ("synchro.yml", "Mise à jour du site", 1),
     ("bol.yml", "bol.com", 6),
-    ("social.yml", "Réseaux sociaux", 8),
+    ("social.yml", "Réseaux sociaux", 24),  # 04/12/2026 : il remplit la file Meta ~2 jours à l'avance (publication par Supabase)
     ("blog.yml", "Magazine", 26),
 ]
 
