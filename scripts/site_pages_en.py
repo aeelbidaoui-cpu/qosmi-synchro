@@ -39,7 +39,7 @@ PAGES_EN = {
 <li><strong>Belgium</strong>: Mondial Relay pick-up point {frais_livraison_en}, free from 2 items in the same order; home delivery €6.95;</li>
 <li><strong>Netherlands</strong>: Mondial Relay pick-up point €3.95, free from 2 items in the same order;</li>
 <li><strong>Luxembourg</strong>: Mondial Relay pick-up point €3.95, free from 2 items in the same order; home delivery €12.95;</li>
-<li><strong>France</strong>: Mondial Relay pick-up point €4.95; home delivery €12.95;</li>
+<li><strong>France</strong>: Mondial Relay pick-up point €4.95; home delivery €12.95.</li>
 </ul>
 <p>A parcel for pick-up point delivery is left at the Mondial Relay pick-up point closest to the delivery address provided.</p>
 <p>4.2 Delivery time: unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>

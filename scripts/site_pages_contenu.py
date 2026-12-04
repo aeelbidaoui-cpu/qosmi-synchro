@@ -45,7 +45,7 @@ PAGES = [
 <li><strong>Belgique</strong> : en point relais Mondial Relay {frais_livraison}, offerte dès 2 articles dans la même commande ; à domicile 6,95 € ;</li>
 <li><strong>Pays-Bas</strong> : en point relais Mondial Relay 3,95 €, offerte dès 2 articles dans la même commande ;</li>
 <li><strong>Luxembourg</strong> : en point relais Mondial Relay 3,95 €, offerte dès 2 articles dans la même commande ; à domicile 12,95 € ;</li>
-<li><strong>France</strong> : en point relais Mondial Relay 4,95 € ; à domicile 12,95 € ;</li>
+<li><strong>France</strong> : en point relais Mondial Relay 4,95 € ; à domicile 12,95 €.</li>
 </ul>
 <p>Le colis livré en point relais est déposé au point relais Mondial Relay le plus proche de l'adresse de livraison indiquée.</p>
 <p>4.2 Délai de livraison : sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat. Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
@@ -105,7 +105,7 @@ PAGES = [
 <li><strong>België</strong>: in een Mondial Relay-afhaalpunt {frais_livraison_nl}, gratis vanaf 2 artikelen in dezelfde bestelling; aan huis € 6,95;</li>
 <li><strong>Nederland</strong>: in een Mondial Relay-afhaalpunt € 3,95, gratis vanaf 2 artikelen in dezelfde bestelling;</li>
 <li><strong>Luxemburg</strong>: in een Mondial Relay-afhaalpunt € 3,95, gratis vanaf 2 artikelen in dezelfde bestelling; aan huis € 12,95;</li>
-<li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt € 4,95; aan huis € 12,95;</li>
+<li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt € 4,95; aan huis € 12,95.</li>
 </ul>
 <p>Een pakket voor een afhaalpunt wordt afgeleverd in het Mondial Relay-afhaalpunt het dichtst bij het opgegeven leveringsadres.</p>
 <p>4.2 Levertermijn: tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd. Zodra het pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
