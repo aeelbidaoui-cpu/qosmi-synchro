@@ -206,5 +206,7 @@
   "3770005942212",
   "5056663800285"
  ],
- "_note_grossiste_3": "29/11/2026 18 h 25 (Amine : « on va commencer avec le 1 ») : 3e grossiste sans minimum (source 5) sur bol, uniquement les 61 EAN de g3_eans, ceux qui restent rentables même commandés seuls. Coût = prix HT du catalogue (promo comprise) + g3_envoi_fournisseur_eur (19,80 € : 9,90 € de manutention sous 500 € + 9,90 € d'envoi). Règle bol habituelle. Délai : celui par défaut (le plus long). Commande chez le grossiste à chaque vente bol."
+ "_note_grossiste_3": "29/11/2026 18 h 25 (Amine : « on va commencer avec le 1 ») : 3e grossiste sans minimum (source 5) sur bol, uniquement les 61 EAN de g3_eans, ceux qui restent rentables même commandés seuls. Coût = prix HT du catalogue (promo comprise) + g3_envoi_fournisseur_eur (19,80 € : 9,90 € de manutention sous 500 € + 9,90 € d'envoi). Règle bol habituelle. Délai : celui par défaut (le plus long). Commande chez le grossiste à chaque vente bol.",
+  "rituals_magasin": {"8719134179873": "2026-12-12", "8719134198546": "2026-12-12", "8719134205756": "2026-12-12"},
+  "_note_rituals_magasin": "05/12/2026 (Amine) : produits Rituals en rupture sur le site mais vérifiés en stock en boutique (vérification à la main, bouton « disponibilité en boutique ») : vendus sur bol jusqu'à la date indiquée (7 jours)."
 }

@@ -176,6 +176,10 @@ def ajouter_rituals(refs):
             continue
         achat = round(prix / (1 + tva), 2)
         stock = 3 if p.get("dispo") == "InStock" else 0
+        # 05/12/2026 (Amine) : en rupture sur le site mais vérifié en stock dans la boutique où il achète → disponible
+        # jusqu'à la date notée (config/bol.json « rituals_magasin » : {EAN: "AAAA-MM-JJ"}, vérification à la main).
+        if not stock and str((cfg.get("rituals_magasin") or {}).get(p["ean"], "")) >= time.strftime("%Y-%m-%d"):
+            stock = 3
         old = refs.get(p["ean"])
         if old and old["stock"] > 0 and not old.get("abime") and old["achat"] <= achat:
             continue
