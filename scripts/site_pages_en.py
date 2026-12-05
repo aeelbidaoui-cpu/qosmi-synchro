@@ -42,7 +42,7 @@ PAGES_EN = {
 <li><strong>France</strong>: Mondial Relay pick-up point €4.95; home delivery €12.95.</li>
 </ul>
 <p>A parcel for pick-up point delivery is left at the Mondial Relay pick-up point closest to the delivery address provided.</p>
-<p>4.2 Delivery time: unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>
+<p>4.2 Delivery time: in Belgium, 7 to 12 working days to a pick-up point and 5 to 10 to your door; in the Netherlands, Luxembourg and France, 8 to 13 working days to a pick-up point and 7 to 12 to your door, from your order (2 to 5 working days in Belgium and 3 to 6 elsewhere for items we hold in stock). The latest delivery date is shown on each product page. Orders placed after 20 December ship after the holidays. Unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>
 <p>4.3 If delivery is late beyond the agreed time, you may ask us to deliver within a reasonable additional period; failing that, you may cancel the order and be refunded without delay.</p>
 <p>4.4 The parcel is handed over by a carrier with tracking, at the address you provide. Please check it carefully: a parcel returned because of a wrong address or not collected may be re-sent for new delivery costs.</p>
 <p>4.5 The risk of loss or damage passes to you when you, or a person you designate other than the carrier, take physical possession of the parcel. A visibly damaged parcel should, where possible, be refused or accepted with reservations, and reported to us quickly with photos.</p>
@@ -50,7 +50,7 @@ PAGES_EN = {
 <h2>5. Right of withdrawal</h2>
 <p>5.1 You have <strong>14 calendar days</strong> to withdraw, without giving a reason and without penalty. This period runs from the day you, or a person you designate other than the carrier, take physical possession of the product; for an order delivered in several parcels, from receipt of the last one.</p>
 <p>5.2 To exercise this right, inform us of your decision before the period ends by a clear statement, by email to <a href="mailto:{email}">{email}</a> or by post, for example using the form on the <a href="/pages/retours">Returns</a> page (its use is not mandatory).</p>
-<p>5.3 Send the products back without undue delay, no later than 14 days after informing us of your decision, to the address given in article 1.1. <strong>Return costs are borne by you.</strong> The products travel at your risk; tracked shipping is recommended.</p>
+<p>5.3 Send the products back without undue delay, no later than 14 days after informing us of your decision, only to <strong>Deway BV (Qosmi), Ijsbergstraat 73, 1701 Dilbeek, Belgium</strong>, delivered to that address (not to a pick-up point or any other address). <strong>Return costs are borne by you</strong>, with the carrier of your choice. The products travel at your risk; tracked shipping is recommended.</p>
 <p>5.4 We refund all payments received, including the original delivery costs, no later than 14 days after being informed of your withdrawal, using the payment method used, at no cost to you. We may withhold the refund until we receive the products or proof that they have been sent, whichever is earlier.</p>
 <p>5.5 <strong>Exception: unsealed products.</strong> For reasons of hygiene and health protection, the right of withdrawal does not apply to sealed products (plastic film, seal or other closure) whose seal you have removed after delivery (article VI.53, 5° of the Belgian Code of Economic Law).</p>
 <p>5.6 <strong>Testers and unsealed products.</strong> The right of withdrawal applies. Only handle the product as far as necessary to establish its nature and characteristics. A sprayed or used product loses value: you are then liable for this loss of value, which may amount to the full value of the product and is deducted from the refund.</p>
@@ -85,6 +85,14 @@ PAGES_EN = {
 </tbody>
 </table>
 <p>Prices include VAT, per order.</p>
+<h2>Delivery times</h2>
+<ul>
+<li><strong>Belgium</strong>: 7 to 12 working days to a pick-up point, 5 to 10 to your door.</li>
+<li><strong>Netherlands, Luxembourg, France</strong>: 8 to 13 working days to a pick-up point, 7 to 12 to your door.</li>
+<li>Items we hold in stock: 2 to 5 working days in Belgium, 3 to 6 in the other countries.</li>
+</ul>
+<p>Delivery times are counted in working days from your order. <strong>The latest delivery date is shown on each product page.</strong></p>
+<p>Holiday season: orders placed after 20 December ship after the holidays, with delivery around mid-January.</p>
 <h2>Tracking</h2>
 <p>As soon as your parcel ships, you receive an email with the tracking link.</p>
 <h2>A problem with your parcel?</h2>
@@ -98,7 +106,7 @@ PAGES_EN = {
 <h2>How to return a product</h2>
 <ol>
 <li>Write to us at <a href="mailto:{email}">{email}</a> with your order number and the product(s) concerned (or send the form below).</li>
-<li>Send the parcel back within the following 14 days, at your own cost, to the address given in the form below. Tracked shipping is recommended.</li>
+<li>Send the parcel back within the following 14 days, <strong>at your own cost</strong>, only to <strong>Deway BV (Qosmi), Ijsbergstraat 73, 1701 Dilbeek, Belgium</strong>, delivered to that address: no returns via a pick-up point. Tracked shipping is recommended.</li>
 <li>We refund you, including the original delivery costs, no later than 14 days after your request, once we receive the parcel or proof that it has been sent.</li>
 </ol>
 <h2>Refund</h2>

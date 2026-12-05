@@ -48,7 +48,7 @@ PAGES = [
 <li><strong>France</strong> : en point relais Mondial Relay 4,95 € ; à domicile 12,95 €.</li>
 </ul>
 <p>Le colis livré en point relais est déposé au point relais Mondial Relay le plus proche de l'adresse de livraison indiquée.</p>
-<p>4.2 Délai de livraison : sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat. Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
+<p>4.2 Délai de livraison : en Belgique, 7 à 12 jours ouvrables en point relais et 5 à 10 à domicile ; aux Pays-Bas, au Luxembourg et en France, 8 à 13 jours ouvrables en point relais et 7 à 12 à domicile, à compter de la commande (2 à 5 jours ouvrables en Belgique et 3 à 6 ailleurs pour les articles en stock chez nous). La date de livraison au plus tard est indiquée sur chaque fiche produit. Une commande passée après le 20 décembre part après les fêtes de fin d'année. Sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat. Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
 <p>4.3 En cas de retard au-delà du délai convenu, vous pouvez nous demander de livrer dans un délai supplémentaire raisonnable ; à défaut, vous pouvez annuler la commande et être remboursé sans délai.</p>
 <p>4.4 Le colis est remis par un transporteur avec suivi, à l'adresse que vous indiquez. Vérifiez-la bien : un colis retourné pour adresse erronée ou non retiré peut être réexpédié contre de nouveaux frais de livraison.</p>
 <p>4.5 Le risque de perte ou d'endommagement vous est transféré quand vous, ou une personne que vous désignez autre que le transporteur, prenez physiquement possession du colis. Un colis visiblement abîmé doit si possible être refusé ou accepté avec réserves, et nous être signalé rapidement avec des photos.</p>
@@ -56,7 +56,7 @@ PAGES = [
 <h2>5. Droit de rétractation</h2>
 <p>5.1 Vous disposez de <strong>14 jours calendrier</strong> pour vous rétracter, sans justification ni pénalité. Ce délai court à partir du jour où vous, ou une personne que vous désignez autre que le transporteur, prenez physiquement possession du produit ; pour une commande livrée en plusieurs colis, à partir de la réception du dernier.</p>
 <p>5.2 Pour exercer ce droit, informez-nous de votre décision avant la fin du délai par une déclaration claire, par e-mail à <a href="mailto:{email}">{email}</a> ou par courrier, par exemple au moyen du formulaire de la page <a href="/pages/retours">Retours</a> (son usage n'est pas obligatoire).</p>
-<p>5.3 Renvoyez les produits sans retard excessif, au plus tard 14 jours après nous avoir communiqué votre décision, à l'adresse indiquée à l'article 1.1. <strong>Les frais de renvoi sont à votre charge.</strong> Les produits voyagent sous votre responsabilité ; un envoi avec suivi est recommandé.</p>
+<p>5.3 Renvoyez les produits sans retard excessif, au plus tard 14 jours après nous avoir communiqué votre décision, uniquement à l'adresse <strong>Deway BV (Qosmi), Ijsbergstraat 73, 1701 Dilbeek, Belgique</strong>, livrés à cette adresse (pas de dépôt dans un point relais ni à une autre adresse). <strong>Les frais de renvoi sont à votre charge</strong>, avec le transporteur de votre choix. Les produits voyagent sous votre responsabilité ; un envoi avec suivi est recommandé.</p>
 <p>5.4 Nous remboursons tous les paiements reçus, y compris les frais de livraison initiaux, au plus tard 14 jours après avoir été informés de votre rétractation, avec le moyen de paiement utilisé, sans frais pour vous. Nous pouvons différer le remboursement jusqu'à la réception des produits ou jusqu'à la preuve de leur expédition, la date la plus proche étant retenue.</p>
 <p>5.5 <strong>Exception : produits descellés.</strong> Pour des raisons d'hygiène et de protection de la santé, le droit de rétractation ne s'applique pas aux produits scellés (film plastique, opercule ou autre scellé) dont vous avez retiré le scellé après la livraison (article VI.53, 5° du Code de droit économique).</p>
 <p>5.6 <strong>Testeurs et produits non scellés.</strong> Le droit de rétractation s'applique. Ne manipulez le produit que dans la mesure nécessaire pour en établir la nature et les caractéristiques. Un produit vaporisé ou entamé perd de sa valeur : vous êtes alors responsable de cette dépréciation, qui peut aller jusqu'à la valeur totale du produit et est déduite du remboursement.</p>
@@ -108,7 +108,7 @@ PAGES = [
 <li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt € 4,95; aan huis € 12,95.</li>
 </ul>
 <p>Een pakket voor een afhaalpunt wordt afgeleverd in het Mondial Relay-afhaalpunt het dichtst bij het opgegeven leveringsadres.</p>
-<p>4.2 Levertermijn: tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd. Zodra het pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
+<p>4.2 Levertermijn: in België 7 tot 12 werkdagen in een afhaalpunt en 5 tot 10 aan huis; in Nederland, Luxemburg en Frankrijk 8 tot 13 werkdagen in een afhaalpunt en 7 tot 12 aan huis, vanaf de bestelling (2 tot 5 werkdagen in België en 3 tot 6 elders voor artikelen die wij op voorraad hebben). De uiterste leverdatum staat op elke productpagina. Een bestelling na 20 december vertrekt na de eindejaarsfeesten. Tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd. Zodra het pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
 <p>4.3 Bij vertraging na de overeengekomen termijn kunt u ons vragen binnen een redelijke bijkomende termijn te leveren; gebeurt dat niet, dan kunt u de bestelling annuleren en wordt u meteen terugbetaald.</p>
 <p>4.4 Het pakket wordt geleverd door een vervoerder met track-and-trace, op het adres dat u opgeeft. Controleer het goed: een pakket dat terugkomt wegens een fout adres of omdat het niet werd afgehaald, kan opnieuw worden verzonden tegen nieuwe verzendkosten.</p>
 <p>4.5 Het risico van verlies of beschadiging gaat op u over wanneer u, of een door u aangewezen persoon andere dan de vervoerder, het pakket fysiek in bezit neemt. Een zichtbaar beschadigd pakket weigert u best of aanvaardt u onder voorbehoud, en meldt u ons snel met foto's.</p>
@@ -116,7 +116,7 @@ PAGES = [
 <h2>5. Herroepingsrecht</h2>
 <p>5.1 U hebt <strong>14 kalenderdagen</strong> om de overeenkomst te herroepen, zonder opgave van redenen en zonder boete. Die termijn loopt vanaf de dag waarop u, of een door u aangewezen persoon andere dan de vervoerder, het product fysiek in bezit neemt; bij levering in meerdere pakketten vanaf de ontvangst van het laatste.</p>
 <p>5.2 Om dit recht uit te oefenen, meldt u ons uw beslissing vóór het einde van de termijn met een duidelijke verklaring, per e-mail aan <a href="mailto:{email}">{email}</a> of per brief, bijvoorbeeld met het formulier op de pagina <a href="/pages/retours">Retourneren</a> (het gebruik ervan is niet verplicht).</p>
-<p>5.3 Stuur de producten zonder onredelijke vertraging terug, uiterlijk 14 dagen nadat u ons uw beslissing hebt meegedeeld, naar het adres vermeld in artikel 1.1. <strong>De kosten van terugzending zijn voor uw rekening.</strong> De producten reizen op uw verantwoordelijkheid; een zending met track-and-trace is aangeraden.</p>
+<p>5.3 Stuur de producten zonder onredelijke vertraging terug, uiterlijk 14 dagen nadat u ons uw beslissing hebt meegedeeld, uitsluitend naar het adres <strong>Deway BV (Qosmi), Ijsbergstraat 73, 1701 Dilbeek, België</strong>, met levering op dat adres (niet in een afhaalpunt of op een ander adres). <strong>De kosten van terugzending zijn voor uw rekening</strong>, met de vervoerder van uw keuze. De producten reizen op uw verantwoordelijkheid; een zending met track-and-trace is aangeraden.</p>
 <p>5.4 Wij betalen alle ontvangen bedragen terug, inclusief de oorspronkelijke verzendkosten, uiterlijk 14 dagen nadat wij van uw herroeping op de hoogte zijn, met hetzelfde betaalmiddel, zonder kosten voor u. Wij mogen de terugbetaling uitstellen tot wij de producten hebben ontvangen of tot u aantoont dat u ze hebt teruggestuurd, naargelang wat eerst gebeurt.</p>
 <p>5.5 <strong>Uitzondering: verzegelde producten.</strong> Om redenen van hygiëne en gezondheidsbescherming geldt het herroepingsrecht niet voor verzegelde producten (folie, zegel of andere verzegeling) waarvan u de verzegeling na de levering hebt verbroken (artikel VI.53, 5° van het Wetboek van economisch recht).</p>
 <p>5.6 <strong>Testers en niet-verzegelde producten.</strong> Het herroepingsrecht is van toepassing. Behandel het product enkel voor zover nodig om de aard en de kenmerken ervan vast te stellen. Een verstoven of aangebroken product verliest waarde: u bent dan aansprakelijk voor die waardevermindering, die kan oplopen tot de volledige waarde van het product en van de terugbetaling wordt afgetrokken.</p>
@@ -153,6 +153,14 @@ PAGES = [
 </tbody>
 </table>
 <p>Prix TVA comprise, par commande.</p>
+<h2>Délais</h2>
+<ul>
+<li><strong>Belgique</strong> : 7 à 12 jours ouvrables en point relais, 5 à 10 à domicile.</li>
+<li><strong>Pays-Bas, Luxembourg, France</strong> : 8 à 13 jours ouvrables en point relais, 7 à 12 à domicile.</li>
+<li>Articles en stock chez nous : 2 à 5 jours ouvrables en Belgique, 3 à 6 dans les autres pays.</li>
+</ul>
+<p>Les délais se comptent en jours ouvrables à partir de la commande. <strong>La date de livraison au plus tard est indiquée sur chaque fiche produit.</strong></p>
+<p>Fêtes de fin d'année : une commande passée après le 20 décembre part après les fêtes, avec une livraison vers la mi-janvier.</p>
 <h2>Suivi</h2>
 <p>Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
 <h2>Un souci avec votre colis ?</h2>
@@ -171,6 +179,14 @@ PAGES = [
 </tbody>
 </table>
 <p>Prijzen inclusief btw, per bestelling.</p>
+<h2>Levertermijnen</h2>
+<ul>
+<li><strong>België</strong>: 7 tot 12 werkdagen in een afhaalpunt, 5 tot 10 aan huis.</li>
+<li><strong>Nederland, Luxemburg, Frankrijk</strong>: 8 tot 13 werkdagen in een afhaalpunt, 7 tot 12 aan huis.</li>
+<li>Artikelen die wij op voorraad hebben: 2 tot 5 werkdagen in België, 3 tot 6 in de andere landen.</li>
+</ul>
+<p>De termijnen gelden in werkdagen vanaf de bestelling. <strong>De uiterste leverdatum staat op elke productpagina.</strong></p>
+<p>Eindejaarsfeesten: een bestelling na 20 december vertrekt na de feestdagen, met levering rond half januari.</p>
 <h2>Track-and-trace</h2>
 <p>Zodra uw pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
 <h2>Een probleem met uw pakket?</h2>
@@ -186,7 +202,7 @@ PAGES = [
 <h2>Comment retourner un produit</h2>
 <ol>
 <li>Écrivez-nous à <a href="mailto:{email}">{email}</a> avec votre numéro de commande et le ou les produits concernés (ou envoyez le formulaire ci-dessous).</li>
-<li>Renvoyez le colis dans les 14 jours qui suivent, à vos frais, à l'adresse indiquée dans le formulaire ci-dessous. Un envoi avec suivi est recommandé.</li>
+<li>Renvoyez le colis dans les 14 jours qui suivent, <strong>à vos frais</strong>, uniquement à l'adresse <strong>Deway BV (Qosmi), Ijsbergstraat 73, 1701 Dilbeek, Belgique</strong>, livré à cette adresse : pas de retour en point relais. Un envoi avec suivi est recommandé.</li>
 <li>Nous vous remboursons, frais de livraison initiaux compris, au plus tard 14 jours après votre demande, dès réception du colis ou de la preuve de son envoi.</li>
 </ol>
 <h2>À savoir</h2>
@@ -211,7 +227,7 @@ Date :</p>
 <h2>Hoe stuurt u een product terug?</h2>
 <ol>
 <li>Schrijf ons op <a href="mailto:{email}">{email}</a> met uw bestelnummer en het product of de producten (of stuur het formulier hieronder).</li>
-<li>Stuur het pakket binnen de 14 dagen daarna op eigen kosten terug naar het adres in het formulier hieronder. Een zending met track-and-trace is aangeraden.</li>
+<li>Stuur het pakket binnen de 14 dagen daarna <strong>op eigen kosten</strong> terug, uitsluitend naar <strong>Deway BV (Qosmi), Ijsbergstraat 73, 1701 Dilbeek, België</strong>, met levering op dat adres: geen retour via een afhaalpunt. Een zending met track-and-trace is aangeraden.</li>
 <li>Wij betalen u terug, inclusief de oorspronkelijke verzendkosten, uiterlijk 14 dagen na uw aanvraag, zodra wij het pakket of het bewijs van verzending hebben ontvangen.</li>
 </ol>
 <h2>Goed om te weten</h2>

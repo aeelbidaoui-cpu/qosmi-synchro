@@ -9,6 +9,10 @@ import copy, json, os, re
 # 03/12/2026 (Amine : « cache tous les délais de livraison partout du site », les clients ne sont pas contents des délais) :
 # plus aucune date ni durée de livraison affichée (fiche, données Google). Remettre True quand les délais seront revus.
 AFFICHER_DELAIS = False
+# 05/12/2026 (Amine : « annonce clairement sur les fiches des produits les délais [...] tu écris maximum le ... ») :
+# la fiche affiche la date de livraison AU PLUS TARD (pas de fourchette). Délais larges, calcul du 05/12 (colis SoleLuna
+# du 30/11 : facture +2 j, transport 64 h). Données Google : toujours sans durée (AFFICHER_DELAIS).
+AFFICHER_DATE_FICHE = True
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(os.path.dirname(ICI), "theme_rk")
@@ -767,13 +771,14 @@ def construire(fichiers, marques):
         "function f(x){return new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long'}).format(x)}"
         "function jr(x){return new Intl.DateTimeFormat(loc,{weekday:'long'}).format(x)}"
         "var b=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'})),a=new Date(b.getFullYear(),b.getMonth(),b.getDate());"
-        "function texte(t){if(!t)return '';var c,dl,mi,ma,o=P==='BE'?PN.BE:PN[P];"
-        "if(t==='s'){mi=plus(a,1+e);ma=plus(a,3+e);"
-        "return L==='nl'?'Op voorraad bij ons: verwachte levering '+o+' tussen '+f(mi)+' en '+f(ma)+'.':L==='en'?'In stock with us: estimated delivery '+o+' between '+f(mi)+' and '+f(ma)+'.':'En stock chez nous : livraison estimée '+o+' entre le '+f(mi)+' et le '+f(ma)+'.'}"
-        "var g=(t==='l'||t==='n');c=new Date(a);do{c.setDate(c.getDate()+1)}while(g?!(c.getDay()===1||c.getDay()===3):c.getDay()!==1);"
-        "dl=new Date(c);dl.setDate(dl.getDate()-1);while(!ok(c,t==='l'))c.setDate(c.getDate()+1);"
-        "mi=plus(c,(t==='n'?5:3)+e,t==='l');ma=plus(c,(t==='n'?7:t==='l'?5:4)+e,t==='l');"
-        "return L==='nl'?'Bestel vóór '+jr(dl)+' middernacht: verwachte levering '+o+' tussen '+f(mi)+' en '+f(ma)+'.':L==='en'?'Order before '+jr(dl)+' midnight: estimated delivery '+o+' between '+f(mi)+' and '+f(ma)+'.':'Commandez avant '+jr(dl)+' minuit : livraison estimée '+o+' entre le '+f(mi)+' et le '+f(ma)+'.'}"
+        "function texte(t){if(!t)return '';var c,ma,o=P==='BE'?PN.BE:PN[P];"
+        # stock propre : 5 jours ouvrables max (6 hors Belgique) ; grossiste principal et 4e grossiste : prochaine commande
+        # groupée (lundi ou mercredi) + 9 jours ouvrables (10 hors Belgique ; grossiste principal : les 4 premiers sautent
+        # ses fermetures de fin d'année, pas les 5 suivants) ; Bons plans : lundi suivant + 7 (8).
+        # → au pire 12 jours ouvrables en Belgique, 13 ailleurs (annonce officielle du 05/12 : 7-12 BE, 8-13 NL/LU/FR).
+        "if(t==='s'){ma=plus(a,5+e)}else{var g=(t==='l'||t==='n');c=new Date(a);do{c.setDate(c.getDate()+1)}while(g?!(c.getDay()===1||c.getDay()===3):c.getDay()!==1);"
+        "while(!ok(c,t==='l'))c.setDate(c.getDate()+1);ma=t==='l'?plus(plus(c,4,true),5+e):plus(c,(t==='t'?7:9)+e)}"
+        "return L==='nl'?'Uiterlijk geleverd op '+f(ma)+' ('+o.replace(/^in /,'')+').':L==='en'?'Delivered by '+f(ma)+' at the latest ('+o.replace(/^in (the )?/,'')+').':'Livraison au plus tard le '+f(ma)+' ('+o.replace(/^(en|aux) /,'')+').'}"
         "var der=null;function maj(){var g=document.querySelector('form[action*=\"/cart/add\"] [name=id]');"
         "var id=(g&&g.value)||new URLSearchParams(location.search).get('variant')||Object.keys(m)[0]||'';if(id===der)return;der=id;"
         "var x=texte(m[id]);var q=document.querySelector('[data-qk-delai]');if(!q)return;if(x){q.textContent=x;q.hidden=false}else{q.hidden=true}}"
@@ -818,11 +823,11 @@ def construire(fichiers, marques):
         "var g=d.querySelector('.qk-gpsr');if(g)items.push(g.parentElement||g);"
         "items.forEach(function(x){if(x&&!box.contains(x))box.appendChild(x);});if(box.children.length)m.appendChild(box);}"
         "if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>")
-    if not AFFICHER_DELAIS:
+    if not AFFICHER_DATE_FICHE:
         det["blocks"].pop("qk_delai", None)
     ordre = [k for k in det["block_order"] if k in det["blocks"] and not k.startswith("qk_")]
     i = ordre.index(next(k for k in ordre if det["blocks"][k]["type"] == "buy-buttons")) + 1
-    det["block_order"] = ordre[:i] + ["qk_acheter", "qk_livraison"] + (["qk_delai"] if AFFICHER_DELAIS else []) + ["qk_rassurance", "qk_ean", "qk_profil", "qk_gpsr"] + ordre[i:] + ["qk_sous_photo"]
+    det["block_order"] = ordre[:i] + ["qk_acheter", "qk_livraison"] + (["qk_delai"] if AFFICHER_DATE_FICHE else []) + ["qk_rassurance", "qk_ean", "qk_profil", "qk_gpsr"] + ordre[i:] + ["qk_sous_photo"]
     # 25/11/2026 (Amine) : bandeau fil d'Ariane tout en haut de la fiche, pour espacer l'en-tête et la photo
     d["sections"]["qk_fil"] = {"type": "qk-fil", "settings": {}}
     d["order"] = ["qk_fil"] + [k for k in d["order"] if k != "qk_fil"]
