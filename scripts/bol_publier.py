@@ -31,6 +31,7 @@ CFG = os.path.join(RACINE, "config", "bol.json")
 DECISIONS = os.path.join(BASE, "bol_decisions.json")
 REFUS = os.path.join(BASE, "bol_refus.json")
 REESSAI_REFUS_JOURS = 7
+PALIERS = os.path.join(BASE, "bol_paliers.json")  # 05/12/2026 : paliers déjà envoyés à bol, par EAN
 
 
 def lire(chemin, defaut):
@@ -155,9 +156,15 @@ def delai_de(d, cfg):
     return cfg.get("delai_livraison", "1-8d")
 
 
+def prix_bol(d):
+    """Prix unitaire + paliers dégressifs (05/12/2026, Amine : bundelprijzen), calculés par bol_analyse."""
+    return {"bundlePrices": [{"quantity": 1, "unitPrice": round(d["prix"], 2)}]
+            + [{"quantity": int(n), "unitPrice": round(float(p), 2)} for n, p in (d.get("paliers") or [])]}
+
+
 def corps_offre(ean, d, cfg, eo=None):
     c = {"ean": ean, "condition": {"name": "NEW"}, "reference": "QOSMI", "onHoldByRetailer": False,
-            "pricing": {"bundlePrices": [{"quantity": 1, "unitPrice": round(d["prix"], 2)}]},
+            "pricing": prix_bol(d),
             "stock": {"amount": int(d["stock"]), "managedByRetailer": False},
             "fulfilment": {"method": "FBR", "deliveryCode": delai_de(d, cfg)}}
     if eo:
@@ -205,6 +212,7 @@ def main():
     from bol_api import Bol
     bol = Bol()
     en_ligne = offres_en_ligne(bol)
+    paliers_envoyes = lire(PALIERS, {})
     eo_ids, eo_marque, eo_statuts, eo_incomplets = operateurs(bol, essai)
     eo_de = lambda d: eo_ids.get(eo_marque.get((d or {}).get("marque") or "", "DEWAY")) or eo_ids.get("DEWAY")
     refus = {e: r for e, r in lire(REFUS, {}).items() if e.startswith("_") or
@@ -295,11 +303,13 @@ def main():
                 bol.put("/retailer/offers/%s" % o["offerId"], corps)
             journal.append(("délai changé", e, d, "%s → %s" % (o["delai"], delai)))
         if d:
-            if abs(o["prix"] - d["prix"]) > 0.004:
+            sig = json.dumps(d.get("paliers") or [])
+            if abs(o["prix"] - d["prix"]) > 0.004 or paliers_envoyes.get(e) != sig:
                 if not essai:
-                    bol.put("/retailer/offers/%s/price" % o["offerId"],
-                            {"pricing": {"bundlePrices": [{"quantity": 1, "unitPrice": round(d["prix"], 2)}]}})
-                journal.append(("prix mis à jour", e, d, "%.2f → %.2f" % (o["prix"], d["prix"])))
+                    bol.put("/retailer/offers/%s/price" % o["offerId"], {"pricing": prix_bol(d)})
+                    paliers_envoyes[e] = sig
+                journal.append(("prix mis à jour", e, d, "%.2f → %.2f%s" % (o["prix"], d["prix"],
+                                (" ; paliers " + ", ".join("%d × %.2f" % (n, p) for n, p in d["paliers"])) if d.get("paliers") else "")))
             if o["stock"] != int(d["stock"]):
                 if not essai:
                     bol.put("/retailer/offers/%s/stock" % o["offerId"], {"amount": int(d["stock"]), "managedByRetailer": False})
@@ -309,6 +319,8 @@ def main():
                 bol.put("/retailer/offers/%s/stock" % o["offerId"], {"amount": 0, "managedByRetailer": False})
             journal.append(("retirée (stock 0)", e, dec_court.get(ec, {}), (dec_court.get(ec) or {}).get("decision", "hors sélection")))
     ecrire(REFUS, refus)
+    if not essai:
+        ecrire(PALIERS, paliers_envoyes)
 
     # 2 bis. visibilité réelle sur bol : une offre acceptée peut rester invisible (droits de vente, contenu) ;
     # bol donne alors des « notPublishableReasons » (vérifié à chaque passage, 08/11/2026)

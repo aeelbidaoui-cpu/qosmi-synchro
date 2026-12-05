@@ -381,6 +381,21 @@ def decider_tout(cfg, refs, marche, bol=None):
         be = [o for o in (m or {}).get("offres", []) if o["pays"] == "BE"]
         kb = lambda l: min([o["prix"] for o in l if o["koopblok"]] or [None]) if any(o["koopblok"] for o in l) else ""
         decisions[e] = {k: d.get(k) for k in ("prix", "stock", "decision", "net", "etoiles")}
+        # 05/12/2026 (Amine : « 1 pièce ce prix, 2 pièces ce prix, 3 pièces ce prix ») : prix dégressifs bol (bundelprijzen).
+        # Plusieurs pièces partent dans un seul colis : l'économie d'envoi et d'emballage est rendue au client, le bénéfice
+        # net par pièce reste celui d'une pièce seule (donc toujours ≥ la marge exigée).
+        if d.get("prix") and cfg.get("paliers_quantites"):
+            c_ref = regle.cfg_pour(ref, cfg)
+            pct = (m or {}).get("comm", [0, 0.15])[1] if (m or {}).get("comm") else 0.15
+            k = 1 / (1 + cfg["tva"]) - pct
+            envoi = max(c_ref["envoi_client_ht"].values()) + c_ref["emballage_eur"]
+            paliers = []
+            for n in cfg["paliers_quantites"]:
+                p_n = regle.up9(d["prix"] - envoi * (1 - 1 / n) / k) if k > 0 else d["prix"]
+                if p_n <= d["prix"] - 0.5 and (not paliers or p_n < paliers[-1][1]):
+                    paliers.append([int(n), p_n])
+            if paliers:
+                decisions[e]["paliers"] = paliers
         # pour la publication (08/11/2026) : prix du koopblok le plus bas (NL/BE) et prix de marché connu ou non
         kbs = [x for x in (kb(nl), kb(be)) if x]
         decisions[e]["koopblok"] = min(kbs) if kbs else None
