@@ -46,5 +46,11 @@
   "source": "12-conseil-superposer",
   "statut": "scheduled",
   "zernio": "6b131469ffd977de1b51f782"
+ },
+ "2026-12-08": {
+  "programme": "2026-12-08T19:00:00+01:00",
+  "source": "14-bio-ellena",
+  "statut": "scheduled",
+  "zernio": "6b145ee90da97dddeb080f78"
  }
 }
