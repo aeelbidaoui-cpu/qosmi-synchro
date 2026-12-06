@@ -52,5 +52,11 @@
   "source": "14-bio-ellena",
   "statut": "scheduled",
   "zernio": "6b145ee90da97dddeb080f78"
+ },
+ "2026-12-09": {
+  "programme": "2026-12-09T19:00:00+01:00",
+  "source": "18-pdj-neroli",
+  "statut": "scheduled",
+  "zernio": "6b15af31498017e7534aa0ab"
  }
 }
