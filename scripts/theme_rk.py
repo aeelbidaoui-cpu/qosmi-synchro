@@ -244,6 +244,43 @@ DU_JOUR = [
 # pas les marques ajoutées ensuite parce qu'elles avaient de belles photos. Les parfums arabes : les grands succès.
 VEDETTES = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "selection.json"),
                           encoding="utf-8")).get("vedettes") or []
+# 07/12/2026 (Amine) : « Favoris » de l'accueil = les grands succès connus de tous (pour ceux qui ne connaissent pas les
+# parfums), pas les dernières ventes. Ordre = du plus connu au moins connu ; seuls ceux en stock s'affichent (10 par onglet).
+NICHE_VEDETTES = [
+    "maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum-mixte", "parfums-de-marly-layton-eau-de-parfum-mixte",
+    "creed-aventus-absolu-eau-de-parfum-pour-homme", "tom-ford-tobacco-vanille-eau-de-parfum-mixte",
+    "tom-ford-private-blend-lost-cherry-eau-de-parfum-mixte", "parfums-de-marly-delina-eau-de-parfum-pour-femme",
+    "xerjoff-erba-pura-eau-de-parfum-mixte", "initio-black-gold-project-oud-for-greatness-eau-de-parfum-mixte",
+    "nishane-hundred-silent-ways-extrait-de-parfum-mixte-2", "by-kilian-the-liquors-angels-share-eau-de-parfum-mixte",
+    "tom-ford-private-blend-oud-wood-eau-de-parfum-mixte", "tiziana-terenzi-kirke-extrait-de-parfum-mixte",
+    "xerjoff-v-collection-accento-eau-de-parfum-mixte", "parfums-de-marly-pegasus-eau-de-parfum-pour-homme",
+    "parfums-de-marly-greenley-eau-de-parfum-mixte-2", "creed-green-irish-tweed-eau-de-parfum-pour-homme"]
+FEMME_VEDETTES = [
+    "yves-saint-laurent-libre-eau-de-parfum-pour-femme", "lancome-la-vie-est-belle-eau-de-parfum-pour-femme",
+    "carolina-herrera-good-girl-eau-de-parfum-pour-femme", "yves-saint-laurent-black-opium-eau-de-parfum-pour-femme",
+    "giorgio-armani-si-passione-eau-de-parfum-pour-femme", "giorgio-armani-my-way-eau-de-parfum-pour-femme",
+    "paco-rabanne-lady-million-eau-de-parfum-pour-femme-2", "prada-paradoxe-eau-de-parfum-pour-femme-3",
+    "jean-paul-gaultier-la-belle-eau-de-parfum-pour-femme", "lancome-idole-eau-de-parfum-pour-femme",
+    "mugler-alien-eau-de-parfum-pour-femme", "yves-saint-laurent-mon-paris-eau-de-parfum-pour-femme",
+    "jean-paul-gaultier-scandal-eau-de-parfum-pour-femme", "chanel-chance-eau-de-toilette-pour-femme",
+    "paco-rabanne-olympea-eau-de-parfum-pour-femme", "dolce-gabbana-light-blue-eau-de-toilette-pour-femme"]
+HOMME_VEDETTES = [
+    "dior-sauvage-parfum-pour-homme", "yves-saint-laurent-y-eau-de-parfum-pour-homme",
+    "jean-paul-gaultier-le-male-le-parfum-eau-de-parfum-pour-homme", "paco-rabanne-1-million-eau-de-toilette-pour-homme",
+    "paco-rabanne-invictus-eau-de-toilette-pour-homme", "giorgio-armani-acqua-di-gio-profondo-eau-de-parfum-pour-homme",
+    "versace-eros-eau-de-toilette-pour-homme", "giorgio-armani-stronger-with-you-intensely-eau-de-parfum-pour-homme",
+    "jean-paul-gaultier-le-male-elixir-parfum-pour-homme-2", "prada-luna-rossa-ocean-eau-de-parfum-pour-homme",
+    "valentino-uomo-born-in-roma-intense-eau-de-parfum-pour-homme", "hugo-boss-boss-bottled-eau-de-parfum-pour-homme",
+    "azzaro-the-most-wanted-intense-eau-de-parfum-pour-homme-2", "viktor-rolf-spicebomb-extreme-eau-de-parfum-pour-homme-2",
+    "hermes-terre-d-hermes-eau-de-toilette-pour-homme", "giorgio-armani-code-eau-de-parfum-pour-homme"]
+MIXTE_VEDETTES = [
+    "maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum-mixte", "tom-ford-tobacco-vanille-eau-de-parfum-mixte",
+    "tom-ford-private-blend-lost-cherry-eau-de-parfum-mixte", "maison-margiela-paris-replica-lazy-sunday-morning-eau-de-toilette-mixte",
+    "tom-ford-ombre-leather-eau-de-parfum-mixte", "escentric-molecules-escentric-01-eau-de-toilette-mixte",
+    "kayali-yum-pistachio-gelato-33-eau-de-parfum-mixte", "tom-ford-private-blend-oud-wood-eau-de-parfum-mixte",
+    "xerjoff-erba-pura-eau-de-parfum-mixte", "tom-ford-private-blend-bitter-peach-eau-de-parfum-mixte",
+    "serge-lutens-santal-majuscule-eau-de-parfum-mixte-2", "maison-margiela-paris-replica-afternoon-delight-eau-de-toilette-mixte",
+    "initio-black-gold-project-oud-for-greatness-eau-de-parfum-mixte", "escentric-molecules-molecule-01-mandarin-eau-de-toilette-mixte"]
 ARABES_VEDETTES = [  # 08/11/2026 : grands succès arabes réellement en ligne (moins chers que Deloox avec 3 € net) ; les fiches masquées ne s'affichent pas
     "armaf-club-de-nuit-intense-man-eau-de-parfum-pour-homme", "lattafa-qaed-al-fursan-eau-de-parfum-mixte",
     "al-haramain-amber-oud-gold-edition-eau-de-parfum-mixte", "armaf-club-de-nuit-precieux-i-extrait-de-parfum-mixte",
@@ -653,10 +690,10 @@ def construire(fichiers, marques):
             "titre": "Favoris", "nombre": 10, "vedettes": "\n".join(VEDETTES),
             "texte": "Les parfums qu'on nous demande le plus. Une sélection de grandes maisons et de niche, choisie avec soin."},
             "blocks": {
-                "o1": {"type": "onglet", "settings": {"collection": "niche", "label": "Niche"}},
-                "o2": {"type": "onglet", "settings": {"collection": "parfums-femme", "label": "Femme"}},
-                "o3": {"type": "onglet", "settings": {"collection": "parfums-homme", "label": "Homme"}},
-                "o4": {"type": "onglet", "settings": {"collection": "parfums-mixtes", "label": "Mixte"}},  # testeurs en suspens (08/11)
+                "o1": {"type": "onglet", "settings": {"collection": "niche", "label": "Niche", "produits": NICHE_VEDETTES}},
+                "o2": {"type": "onglet", "settings": {"collection": "parfums-femme", "label": "Femme", "produits": FEMME_VEDETTES}},
+                "o3": {"type": "onglet", "settings": {"collection": "parfums-homme", "label": "Homme", "produits": HOMME_VEDETTES}},
+                "o4": {"type": "onglet", "settings": {"collection": "parfums-mixtes", "label": "Mixte", "produits": MIXTE_VEDETTES}},  # testeurs en suspens (08/11)
                 "o5": {"type": "onglet", "settings": {"collection": "parfums-arabes", "label": "Arabes", "produits": ARABES_VEDETTES}},
                 "o6": {"type": "onglet", "settings": {"collection": "coffrets", "label": "Coffrets", "produits": COFFRETS_VEDETTES}}},
             "block_order": ["o1", "o2", "o3", "o4", "o5", "o6"]},
