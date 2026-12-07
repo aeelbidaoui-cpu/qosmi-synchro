@@ -19,7 +19,7 @@ T = {
 <h2>Livraison</h2>
 <ul>
 <li>Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.</li>
-<li>Belgique : point relais Mondial Relay 2,95&nbsp;€ ; à domicile 6,95&nbsp;€.</li>
+<li>Belgique : point relais Mondial Relay offert ; à domicile 6,95&nbsp;€.</li>
 </ul>
 <p>Détails et délais : <a href="/pages/livraison">page Livraison</a>.</p>
 <h2>Paiement et retours</h2>
@@ -38,7 +38,7 @@ T = {
 <h2>Levering</h2>
 <ul>
 <li>Levering in België, Nederland, Luxemburg en Frankrijk.</li>
-<li>België: Mondial Relay-afhaalpunt 2,95&nbsp;€; thuislevering 6,95&nbsp;€.</li>
+<li>België: Mondial Relay-afhaalpunt gratis; thuislevering 6,95&nbsp;€.</li>
 </ul>
 <p>Details en levertijden: <a href="/nl/pages/levering">pagina Levering</a>.</p>
 <h2>Betalen en retourneren</h2>
@@ -57,7 +57,7 @@ T = {
 <h2>Delivery</h2>
 <ul>
 <li>Delivery to Belgium, the Netherlands, Luxembourg and France.</li>
-<li>Belgium: Mondial Relay pickup point €2.95; home delivery €6.95.</li>
+<li>Belgium: Mondial Relay pickup point free; home delivery €6.95.</li>
 </ul>
 <h2>Payment and returns</h2>
 <p>Secure payment by Bancontact, card or Apple Pay. You have 14 days after delivery to change your mind. Damaged product or our mistake: replacement or refund, at our cost.</p>

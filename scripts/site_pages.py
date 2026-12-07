@@ -36,13 +36,13 @@ def remplir(html, c, nl=False, en=False):
     from site_pages_en import PAGES_EN, ADRESSE_EN
     d = dt.date.today()
     v = dict(ENTREPRISE, email=c["email_service_client"],
-             frais_livraison=c["frais_livraison"], frais_livraison_nl=c["frais_livraison"],
+             frais_livraison="offert", frais_livraison_nl="gratis",  # 07/12/2026 (Amine) : point relais offert partout
              delai_total=c["delai_livraison_fr"], delai_total_nl=c["delai_livraison_nl"],
              delai_etranger=c["delai_livraison_etranger_fr"], delai_etranger_nl=c["delai_livraison_etranger_nl"],
              delai_lointain=c["delai_livraison_lointain_fr"], delai_lointain_nl=c["delai_livraison_lointain_nl"],
              date="%d %s %d" % (d.day, MOIS[d.month - 1], d.year), date_nl="%d %s %d" % (d.day, MAAND[d.month - 1], d.year),
              date_en="%d %s %d" % (d.day, MONTHS[d.month - 1], d.year), adresse_en=ADRESSE_EN,
-             frais_livraison_en="€" + c["frais_livraison"].replace(" €", "").replace(",", "."),
+             frais_livraison_en="free",
              delai_total_en=c.get("delai_livraison_en", c["delai_livraison_fr"]),
              delai_etranger_en=c.get("delai_livraison_etranger_en", c["delai_livraison_etranger_fr"]),
              delai_lointain_en=c.get("delai_livraison_lointain_en", c["delai_livraison_lointain_fr"]))

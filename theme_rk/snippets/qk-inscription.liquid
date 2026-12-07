@@ -60,7 +60,7 @@
     var s = lire();
     if (ok || (s && (s.ok || (s.ferme && Date.now() - s.ferme < 14 * JOUR)))) return;
     var fait = false;
-    function declencher() { if (fait) return; fait = true; clearTimeout(t); window.removeEventListener('scroll', defile); ouvrir(); }
+    function declencher() { if (fait || window.QK_FETES_VU) return; fait = true; clearTimeout(t); window.removeEventListener('scroll', defile); ouvrir(); }
     function defile() { var h = document.documentElement.scrollHeight - innerHeight; if (h > 600 && scrollY > h * 0.4) declencher(); }
     var t = setTimeout(declencher, 15000);
     window.addEventListener('scroll', defile, { passive: true });

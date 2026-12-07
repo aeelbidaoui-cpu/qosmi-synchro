@@ -36,10 +36,10 @@ PAGES_EN = {
 <h2>4. Delivery</h2>
 <p>4.1 We deliver to <strong>Belgium</strong>, the <strong>Netherlands</strong>, <strong>Luxembourg</strong> and <strong>France</strong>. Delivery costs per order, including VAT:</p>
 <ul>
-<li><strong>Belgium</strong>: Mondial Relay pick-up point {frais_livraison_en}; home delivery €6.95;</li>
-<li><strong>Netherlands</strong>: Mondial Relay pick-up point €3.95;</li>
-<li><strong>Luxembourg</strong>: Mondial Relay pick-up point €3.95; home delivery €12.95;</li>
-<li><strong>France</strong>: Mondial Relay pick-up point €4.95; home delivery €12.95.</li>
+<li><strong>Belgium</strong>: Mondial Relay pick-up point free; home delivery €6.95;</li>
+<li><strong>Netherlands</strong>: Mondial Relay pick-up point free;</li>
+<li><strong>Luxembourg</strong>: Mondial Relay pick-up point free; home delivery €12.95;</li>
+<li><strong>France</strong>: Mondial Relay pick-up point free; home delivery €12.95.</li>
 </ul>
 <p>A parcel for pick-up point delivery is left at the Mondial Relay pick-up point closest to the delivery address provided.</p>
 <p>4.2 Delivery time: in Belgium, 7 to 12 working days to a pick-up point and 5 to 10 to your door; in the Netherlands, Luxembourg and France, 8 to 13 working days to a pick-up point and 7 to 12 to your door, from your order (2 to 5 working days in Belgium and 3 to 6 elsewhere for items we hold in stock). The latest delivery date is shown on each product page. Orders placed after 20 December ship after the holidays. Unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>
@@ -74,14 +74,14 @@ PAGES_EN = {
         "handle_en": "shipping", "titre_en": "Shipping",
         "en": """
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Qosmi parcels in kraft cardboard ready to ship" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
-<p><strong>We deliver to 4 European countries, to a Mondial Relay pick-up point or to your door.</strong> With pick-up point delivery, the parcel is left at the pick-up point closest to your address.</p>
+<p><strong>We deliver to 4 European countries: free to a Mondial Relay pick-up point, paid delivery to your door.</strong> With pick-up point delivery, the parcel is left at the pick-up point closest to your address.</p>
 <table>
 <thead><tr><th>Country</th><th>Pick-up point</th><th>Home delivery</th></tr></thead>
 <tbody>
-<tr><td>Belgium</td><td>{frais_livraison_en}</td><td>€6.95</td></tr>
-<tr><td>Netherlands</td><td>€3.95</td><td>–</td></tr>
-<tr><td>Luxembourg</td><td>€3.95</td><td>€12.95</td></tr>
-<tr><td>France</td><td>€4.95</td><td>€12.95</td></tr>
+<tr><td>Belgium</td><td>Free</td><td>€6.95</td></tr>
+<tr><td>Netherlands</td><td>Free</td><td>–</td></tr>
+<tr><td>Luxembourg</td><td>Free</td><td>€12.95</td></tr>
+<tr><td>France</td><td>Free</td><td>€12.95</td></tr>
 </tbody>
 </table>
 <p>Prices include VAT, per order.</p>
@@ -92,7 +92,7 @@ PAGES_EN = {
 <li>Items we hold in stock: 2 to 5 working days in Belgium, 3 to 6 in the other countries.</li>
 </ul>
 <p>Delivery times are counted in working days from your order. <strong>The latest delivery date is shown on each product page.</strong></p>
-<p>Holiday season: orders placed after 20 December ship after the holidays, with delivery around mid-January.</p>
+<p><strong>Holiday season</strong>: Qosmi is closed from 23 to 27 December, on 31 December and on 1 January; open from 28 to 30 December; back to normal from 4 January. Orders placed after 20 December ship after the holidays: the latest delivery date is shown on each product page.</p>
 <h2>Tracking</h2>
 <p>As soon as your parcel ships, you receive an email with the tracking link.</p>
 <h2>A problem with your parcel?</h2>

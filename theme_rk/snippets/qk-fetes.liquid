@@ -1,0 +1,72 @@
+{%- comment -%}
+  Fermeture de fin d'année (07/12/2026, demande d'Amine : « annonce ça sur le site, mets un pop-up », « tu dis Qosmi
+  sera fermé ces jours-là ») : fermé 23-27/12, 31/12 et 01/01 ; ouvert 28-30/12 ; normal le 04/01/2027.
+  Une seule fois par visiteur (refermée = plus montrée), jusqu'au 03/01/2027. Pas sur le panier ni le compte.
+  Même habillage que la fenêtre d'inscription (classes qk-pop) ; celle-ci ne s'ouvre pas sur la même page.
+  Aucun nom de fournisseur, pas de date limite « pour Noël » (règles d'Amine).
+{%- endcomment -%}
+{%- assign qk_jf = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- if qk_jf <= 20270103 -%}
+{%- unless template.name == 'cart' or template.directory == 'customers' or template.name == 'password' -%}
+{%- assign qk_nl = false -%}{%- if request.locale.iso_code == 'nl' -%}{%- assign qk_nl = true -%}{%- endif -%}{%- assign qk_en = false -%}{%- if request.locale.iso_code == 'en' -%}{%- assign qk_en = true -%}{%- endif -%}
+<div class="qk-pop qk-fetes" data-qk-fetes hidden>
+  <div class="qk-pop__fond" data-qk-fetes-fermer></div>
+  <div class="qk-pop__boite" role="dialog" aria-modal="true" aria-labelledby="qk-fetes-titre">
+    <button type="button" class="qk-pop__x" data-qk-fetes-fermer aria-label="{% if qk_nl %}Sluiten{% elsif qk_en %}Close{% else %}Fermer{% endif %}">&times;</button>
+    <div class="qk-pop__logo">{% render 'qk-logo', hauteur: 22 %}</div>
+    <p class="qk-pop__sur">{% if qk_nl %}Feestdagen{% elsif qk_en %}Holiday season{% else %}Fêtes de fin d'année{% endif %}</p>
+    <h2 id="qk-fetes-titre" class="qk-pop__titre">{% if qk_nl %}Qosmi is even gesloten{% elsif qk_en %}Qosmi is taking a short break{% else %}Qosmi fait une pause pour les fêtes{% endif %}</h2>
+    {%- if qk_nl -%}
+    <ul class="qk-fetes__dates">
+      <li><strong>Gesloten</strong> van 23 tot 27 december, op 31 december en op 1 januari</li>
+      <li><strong>Open</strong> van 28 tot 30 december</li>
+      <li><strong>Alles weer normaal</strong> vanaf 4 januari</li>
+    </ul>
+    <p class="qk-pop__texte">Je kunt altijd bestellen: we verwerken je bestelling zodra we weer open zijn. De uiterste leverdatum staat op elke productpagina. Levering in een afhaalpunt is gratis.</p>
+    {%- elsif qk_en -%}
+    <ul class="qk-fetes__dates">
+      <li><strong>Closed</strong> from 23 to 27 December, on 31 December and on 1 January</li>
+      <li><strong>Open</strong> from 28 to 30 December</li>
+      <li><strong>Back to normal</strong> from 4 January</li>
+    </ul>
+    <p class="qk-pop__texte">You can order at any time: we process your order as soon as we reopen. The latest delivery date is shown on each product page. Delivery to a pick-up point is free.</p>
+    {%- else -%}
+    <ul class="qk-fetes__dates">
+      <li><strong>Fermé</strong> du 23 au 27 décembre, le 31 décembre et le 1er janvier</li>
+      <li><strong>Ouvert</strong> du 28 au 30 décembre</li>
+      <li><strong>Retour à la normale</strong> le 4 janvier</li>
+    </ul>
+    <p class="qk-pop__texte">Tu peux commander à tout moment : ta commande est traitée dès notre réouverture. La date de livraison au plus tard est indiquée sur chaque fiche. La livraison en point relais est offerte.</p>
+    {%- endif -%}
+    <button type="button" class="qk-fetes__ok" data-qk-fetes-fermer>{% if qk_nl %}Begrepen{% elsif qk_en %}Got it{% else %}J'ai compris{% endif %}</button>
+  </div>
+</div>
+<style>
+  .qk-fetes__dates { list-style: none; margin: 0 0 14px; padding: 0; text-align: left; font-size: 15px; line-height: 1.45; }
+  .qk-fetes__dates li { padding: 7px 0; border-bottom: 1px solid #e6e6e6; }
+  .qk-fetes__dates li:last-child { border-bottom: 0; }
+  .qk-fetes__ok { margin-top: 14px; width: 100%; padding: 13px 16px; background: #111; color: #fff; border: 0; border-radius: 999px; font: inherit; font-weight: 500; cursor: pointer; }
+  .qk-fetes__ok:hover { background: #333; }
+</style>
+<script>
+  (function () {
+    var el = document.querySelector('[data-qk-fetes]'); if (!el) return;
+    var K = 'qk-fetes-2026';
+    try { if (localStorage.getItem(K)) return; } catch (e) {}
+    window.QK_FETES_VU = true;  // la fenêtre d'inscription ne s'ouvre pas sur cette page
+    var avant = null;
+    function fermer() {
+      el.hidden = true; document.documentElement.classList.remove('qk-pop-ouvert');
+      try { localStorage.setItem(K, '1'); } catch (e) {}
+      if (avant && avant.focus) avant.focus();
+    }
+    el.querySelectorAll('[data-qk-fetes-fermer]').forEach(function (b) { b.addEventListener('click', fermer); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) fermer(); });
+    setTimeout(function () {
+      avant = document.activeElement; el.hidden = false; document.documentElement.classList.add('qk-pop-ouvert');
+      var b = el.querySelector('.qk-fetes__ok'); if (b) b.focus();
+    }, 1200);
+  })();
+</script>
+{%- endunless -%}
+{%- endif -%}

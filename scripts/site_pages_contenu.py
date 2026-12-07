@@ -42,10 +42,10 @@ PAGES = [
 <h2>4. Livraison</h2>
 <p>4.1 Nous livrons en <strong>Belgique</strong>, aux <strong>Pays-Bas</strong>, au <strong>Luxembourg</strong> et en <strong>France</strong>. Frais de livraison par commande, TVA comprise :</p>
 <ul>
-<li><strong>Belgique</strong> : en point relais Mondial Relay {frais_livraison} ; à domicile 6,95 € ;</li>
-<li><strong>Pays-Bas</strong> : en point relais Mondial Relay 3,95 € ;</li>
-<li><strong>Luxembourg</strong> : en point relais Mondial Relay 3,95 € ; à domicile 12,95 € ;</li>
-<li><strong>France</strong> : en point relais Mondial Relay 4,95 € ; à domicile 12,95 €.</li>
+<li><strong>Belgique</strong> : en point relais Mondial Relay offert ; à domicile 6,95 € ;</li>
+<li><strong>Pays-Bas</strong> : en point relais Mondial Relay offert ;</li>
+<li><strong>Luxembourg</strong> : en point relais Mondial Relay offert ; à domicile 12,95 € ;</li>
+<li><strong>France</strong> : en point relais Mondial Relay offert ; à domicile 12,95 €.</li>
 </ul>
 <p>Le colis livré en point relais est déposé au point relais Mondial Relay le plus proche de l'adresse de livraison indiquée.</p>
 <p>4.2 Délai de livraison : en Belgique, 7 à 12 jours ouvrables en point relais et 5 à 10 à domicile ; aux Pays-Bas, au Luxembourg et en France, 8 à 13 jours ouvrables en point relais et 7 à 12 à domicile, à compter de la commande (2 à 5 jours ouvrables en Belgique et 3 à 6 ailleurs pour les articles en stock chez nous). La date de livraison au plus tard est indiquée sur chaque fiche produit. Une commande passée après le 20 décembre part après les fêtes de fin d'année. Sauf autre délai convenu, la livraison a lieu au plus tard 30 jours après la conclusion du contrat. Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
@@ -102,10 +102,10 @@ PAGES = [
 <h2>4. Levering</h2>
 <p>4.1 Wij leveren in <strong>België</strong>, <strong>Nederland</strong>, <strong>Luxemburg</strong> en <strong>Frankrijk</strong>. Verzendkosten per bestelling, inclusief btw:</p>
 <ul>
-<li><strong>België</strong>: in een Mondial Relay-afhaalpunt {frais_livraison_nl}; aan huis € 6,95;</li>
-<li><strong>Nederland</strong>: in een Mondial Relay-afhaalpunt € 3,95;</li>
-<li><strong>Luxemburg</strong>: in een Mondial Relay-afhaalpunt € 3,95; aan huis € 12,95;</li>
-<li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt € 4,95; aan huis € 12,95.</li>
+<li><strong>België</strong>: in een Mondial Relay-afhaalpunt gratis; aan huis € 6,95;</li>
+<li><strong>Nederland</strong>: in een Mondial Relay-afhaalpunt gratis;</li>
+<li><strong>Luxemburg</strong>: in een Mondial Relay-afhaalpunt gratis; aan huis € 12,95;</li>
+<li><strong>Frankrijk</strong>: in een Mondial Relay-afhaalpunt gratis; aan huis € 12,95.</li>
 </ul>
 <p>Een pakket voor een afhaalpunt wordt afgeleverd in het Mondial Relay-afhaalpunt het dichtst bij het opgegeven leveringsadres.</p>
 <p>4.2 Levertermijn: in België 7 tot 12 werkdagen in een afhaalpunt en 5 tot 10 aan huis; in Nederland, Luxemburg en Frankrijk 8 tot 13 werkdagen in een afhaalpunt en 7 tot 12 aan huis, vanaf de bestelling (2 tot 5 werkdagen in België en 3 tot 6 elders voor artikelen die wij op voorraad hebben). De uiterste leverdatum staat op elke productpagina. Een bestelling na 20 december vertrekt na de eindejaarsfeesten. Tenzij anders overeengekomen, wordt uiterlijk 30 dagen na het sluiten van de overeenkomst geleverd. Zodra het pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
@@ -142,14 +142,14 @@ PAGES = [
         "titre": "Livraison", "titre_nl": "Levering",
         "fr": """
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Colis Qosmi en carton kraft prêts à partir" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
-<p><strong>Nous livrons dans 4 pays d'Europe, en point relais Mondial Relay ou à domicile.</strong> En point relais, le colis est déposé au point relais le plus proche de ton adresse.</p>
+<p><strong>Nous livrons dans 4 pays d'Europe : en point relais Mondial Relay, c'est offert ; à domicile, c'est payant.</strong> En point relais, le colis est déposé au point relais le plus proche de ton adresse.</p>
 <table>
 <thead><tr><th>Pays</th><th>Point relais</th><th>À domicile</th></tr></thead>
 <tbody>
-<tr><td>Belgique</td><td>{frais_livraison}</td><td>6,95 €</td></tr>
-<tr><td>Pays-Bas</td><td>3,95 €</td><td>–</td></tr>
-<tr><td>Luxembourg</td><td>3,95 €</td><td>12,95 €</td></tr>
-<tr><td>France</td><td>4,95 €</td><td>12,95 €</td></tr>
+<tr><td>Belgique</td><td>Offert</td><td>6,95 €</td></tr>
+<tr><td>Pays-Bas</td><td>Offert</td><td>–</td></tr>
+<tr><td>Luxembourg</td><td>Offert</td><td>12,95 €</td></tr>
+<tr><td>France</td><td>Offert</td><td>12,95 €</td></tr>
 </tbody>
 </table>
 <p>Prix TVA comprise, par commande.</p>
@@ -160,7 +160,7 @@ PAGES = [
 <li>Articles en stock chez nous : 2 à 5 jours ouvrables en Belgique, 3 à 6 dans les autres pays.</li>
 </ul>
 <p>Les délais se comptent en jours ouvrables à partir de la commande. <strong>La date de livraison au plus tard est indiquée sur chaque fiche produit.</strong></p>
-<p>Fêtes de fin d'année : une commande passée après le 20 décembre part après les fêtes, avec une livraison vers la mi-janvier.</p>
+<p><strong>Fêtes de fin d'année</strong> : Qosmi est fermé du 23 au 27 décembre, le 31 décembre et le 1er janvier ; ouvert du 28 au 30 décembre ; retour à la normale le 4 janvier. Une commande passée après le 20 décembre part après les fêtes : la date de livraison au plus tard est indiquée sur chaque fiche.</p>
 <h2>Suivi</h2>
 <p>Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
 <h2>Un souci avec votre colis ?</h2>
@@ -168,14 +168,14 @@ PAGES = [
 """,
         "nl": """
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Qosmi-pakketten in kraftkarton klaar voor verzending" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
-<p><strong>Wij leveren in 4 Europese landen, in een Mondial Relay-afhaalpunt of aan huis.</strong> Bij levering in een afhaalpunt komt het pakket in het afhaalpunt het dichtst bij je adres.</p>
+<p><strong>Wij leveren in 4 Europese landen: in een Mondial Relay-afhaalpunt gratis, aan huis tegen betaling.</strong> Bij levering in een afhaalpunt komt het pakket in het afhaalpunt het dichtst bij je adres.</p>
 <table>
 <thead><tr><th>Land</th><th>Afhaalpunt</th><th>Aan huis</th></tr></thead>
 <tbody>
-<tr><td>België</td><td>{frais_livraison_nl}</td><td>€ 6,95</td></tr>
-<tr><td>Nederland</td><td>€ 3,95</td><td>–</td></tr>
-<tr><td>Luxemburg</td><td>€ 3,95</td><td>€ 12,95</td></tr>
-<tr><td>Frankrijk</td><td>€ 4,95</td><td>€ 12,95</td></tr>
+<tr><td>België</td><td>Gratis</td><td>€ 6,95</td></tr>
+<tr><td>Nederland</td><td>Gratis</td><td>–</td></tr>
+<tr><td>Luxemburg</td><td>Gratis</td><td>€ 12,95</td></tr>
+<tr><td>Frankrijk</td><td>Gratis</td><td>€ 12,95</td></tr>
 </tbody>
 </table>
 <p>Prijzen inclusief btw, per bestelling.</p>
@@ -186,7 +186,7 @@ PAGES = [
 <li>Artikelen die wij op voorraad hebben: 2 tot 5 werkdagen in België, 3 tot 6 in de andere landen.</li>
 </ul>
 <p>De termijnen gelden in werkdagen vanaf de bestelling. <strong>De uiterste leverdatum staat op elke productpagina.</strong></p>
-<p>Eindejaarsfeesten: een bestelling na 20 december vertrekt na de feestdagen, met levering rond half januari.</p>
+<p><strong>Eindejaarsfeesten</strong>: Qosmi is gesloten van 23 tot 27 december, op 31 december en op 1 januari; open van 28 tot 30 december; vanaf 4 januari loopt alles weer normaal. Een bestelling na 20 december vertrekt na de feestdagen: de uiterste leverdatum staat op elke productpagina.</p>
 <h2>Track-and-trace</h2>
 <p>Zodra uw pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
 <h2>Een probleem met uw pakket?</h2>
