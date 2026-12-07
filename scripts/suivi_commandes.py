@@ -216,13 +216,20 @@ def etapes_avance(s):
 
 
 def etapes_apres(s):
-    """« Tout s'est bien passé ? » 3 jours après la livraison (commandes depuis le 01/12/2026)."""
+    """« Tout s'est bien passé ? » 3 jours après la livraison, ou 10 jours après l'expédition (commandes depuis le 01/12/2026)."""
     from datetime import datetime, timezone, timedelta
     maint = datetime.now(timezone.utc)
     out = []
-    for o in s.gql(Q, {"q": "created_at:>=2026-12-01 tag:msg-livree -tag:msg-apres"})["orders"]["nodes"]:
-        dates = [f.get("deliveredAt") for f in o.get("fulfillments") or [] if f.get("deliveredAt")]
-        if dates and maint - max(datetime.fromisoformat(d.replace("Z", "+00:00")) for d in dates) >= timedelta(days=3):
+    # Le suivi Mondial Relay ne passe pas toujours à « livré » dans Shopify : à défaut, 10 jours après l'expédition.
+    for o in s.gql(Q, {"q": "created_at:>=2026-12-01 fulfillment_status:shipped -tag:msg-apres"})["orders"]["nodes"]:
+        fs = o.get("fulfillments") or []
+        if not fs or any(f.get("displayStatus") in ("FAILURE", "ATTEMPTED_DELIVERY", "CANCELED") for f in fs):
+            continue
+        livre = [f.get("deliveredAt") for f in fs if f.get("deliveredAt")]
+        envoye = [f.get("createdAt") for f in fs if f.get("createdAt")]
+        d = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00"))
+        if (livre and maint - max(map(d, livre)) >= timedelta(days=3)) or (
+                envoye and maint - max(map(d, envoye)) >= timedelta(days=10)):
             out.append((o, APRES, "msg-apres"))
     return out
 
