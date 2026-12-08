@@ -671,6 +671,23 @@ def synchro(essai=False):
         else:
             for e in lot:
                 d = s.gql(sc.M_SET, e)["productSet"]
+                if d["userErrors"] and any(set(x) == {"id"} for x in e["input"].get("files") or []) \
+                        and "do not exist" in json.dumps(d["userErrors"]):
+                    # 08/12/2026 : image « pyramide » supprimée entre-temps → on repasse sans elle et on oublie son
+                    # identifiant (la tâche de nuit en refera une) ; sinon la synchro finissait en échec à chaque passage.
+                    e["input"]["files"] = [x for x in e["input"]["files"] if set(x) != {"id"}]  # photos gardées
+                    if not e["input"]["files"]:
+                        e["input"].pop("files")
+                    d = s.gql(sc.M_SET, e)["productSet"]
+                    pid = (e.get("identifier") or {}).get("id")
+                    if pid and not d["userErrors"]:
+                        try:
+                            s.gql("""mutation($m: [MetafieldIdentifierInput!]!) { metafieldsDelete(metafields: $m) {
+                                userErrors { message } } }""",
+                                  {"m": [{"ownerId": pid, "namespace": "qosmi", "key": "pyramide_media"}]})
+                        except Exception:  # noqa: BLE001
+                            pass
+                        ligne_journal("  fiche %s : image pyramide disparue, repassée sans elle" % e["input"].get("title"))
                 if d["userErrors"]:
                     erreurs += 1
                     ligne_journal("  erreur fiche %s : %s" % (e["input"].get("title"), json.dumps(d["userErrors"], ensure_ascii=False)[:200]))
