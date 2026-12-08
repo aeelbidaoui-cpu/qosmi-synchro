@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "simulation-marge ou ean-detail (lecture seule)"
+        description: "simulation-marge, ean-detail ou rituals-bilan (lecture seule)"
         type: choice
-        options: [simulation-marge, ean-detail]
+        options: [simulation-marge, ean-detail, rituals-bilan]
         default: simulation-marge
       eans:
         description: "ean-detail : EAN séparés par des virgules"
@@ -18,6 +18,10 @@ on:
         description: "Bénéfice net minimum simulé partout (euros)"
         type: string
         default: "3"
+      cle:
+        description: "Clé publique de chiffrement du rapport (facultatif)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -45,6 +49,11 @@ jobs:
           path: base/rituals_catalogue.json
           key: rituals-${{ github.run_id }}
           restore-keys: rituals-
+      - uses: actions/cache/restore@v4
+        with:
+          path: base/bol_refus.json
+          key: bolpub-${{ github.run_id }}
+          restore-keys: bolpub-
       - name: Simulation
         env:
           SOLELUNA_EMAIL: ${{ secrets.SOLELUNA_EMAIL }}
@@ -52,10 +61,19 @@ jobs:
           TRISTA_URL: ${{ secrets.TRISTA_URL }}
           MARGE: ${{ inputs.marge }}
           EANS: ${{ inputs.eans }}
+          CLE_PUBLIQUE: ${{ inputs.cle }}
           BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
           BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
         run: |
-          if [ "${{ inputs.action }}" = "ean-detail" ]; then
+          if [ "${{ inputs.action }}" = "rituals-bilan" ]; then
+            # 08/12/2026 : bilan Rituals sans attendre la file du passage bol (lecture seule : rien n'est publié)
+            python -u scripts/bol_analyse.py --sans-releve && python -u scripts/bol_rituals_bilan.py && \
+            PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
+            K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in rapports/rituals_bilan.csv -out /tmp/r.enc -pass file:/tmp/k && \
+            openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
+            echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
+          elif [ "${{ inputs.action }}" = "ean-detail" ]; then
             python -u scripts/bol_ean_detail.py && K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
             openssl enc -aes-256-cbc -pbkdf2 -salt -in rapports/ean_detail.txt -out /tmp/r.enc -pass file:/tmp/k && \
             openssl pkeyutl -encrypt -pubin -inkey config/cle_rapports.pem -in /tmp/k -out /tmp/k.enc && \
