@@ -318,6 +318,9 @@ REGLES = {
     "Shelf life sealed product": lambda nom: ["Minder dan 30 maanden houdbaar; houdbaarheidsdatum is zichtbaar op verpakking"],
     "European Norm": lambda nom: ["Niet aanwezig"],
     "Size Clothing": _taille,
+    # 08/12/2026 (Amine, confirmé par Rituals) : tous les produits Rituals sont fabriqués aux Pays-Bas. Champ obligatoire
+    # des cosmétiques sur bol (« Land van oorsprong ») : c'est ce qui laissait ~400 offres Rituals « niet te koop ».
+    "Country of Origin": lambda nom: ["Nederland"],
 }
 
 
