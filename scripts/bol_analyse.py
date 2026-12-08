@@ -227,6 +227,8 @@ def ajouter_grossiste_2(refs):
         achat, stock = nombre(l.get("price")), int(nombre(l.get("stock")))
         # 18/11/2026 (Amine) : « tous les produits Trista aussi sur bol » → plus d'exclusion coffrets / soins / bougies / minis ;
         # seuls restent exclus ce que bol interdit ou qui n'est pas vendable neuf (testeurs, échantillons, cadeaux promo).
+        if sv.trista_trop_bas(l.get("price")):  # 08/12/2026 (Amine) : Trista seulement à 100 € HT ou plus
+            stock = 0
         if achat <= 0 or stock <= 0 or EXCLUS_BOL_G2.search(nom):
             continue
         old = refs.get(ean)

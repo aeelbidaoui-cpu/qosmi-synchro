@@ -252,7 +252,14 @@ def reglages_bons_plans():
             "minimum_commande_eur": float(d.get("minimum_commande_eur", 300)), "gain_min_eur": float(d.get("gain_min_eur", 3)),
             "stock_min": int(d.get("stock_min", 1)), "majoration_pct": float(d.get("majoration_pct", 0.02)),
             "envoi_eur": float(d.get("envoi_eur", 3)), "benefice_eur": float(d.get("benefice_eur", 10)),
-            "benefice_min_eur": float(d.get("benefice_min_eur", 5))}
+            "benefice_min_eur": float(d.get("benefice_min_eur", 5)), "achat_min_ht": float(d.get("achat_min_ht", 0))}
+
+
+def trista_trop_bas(prix):
+    """08/12/2026 (Amine) : minimum de commande Trista (300 €) trop compliqué → sur le site et sur bol, seuls les produits
+    Trista à 100 € HT ou plus restent proposés ; les autres passent à stock 0 (fiches « épuisées », jamais masquées)."""
+    seuil = reglages_bons_plans()["achat_min_ht"]
+    return seuil > 0 and 0 < sl.nombre(prix) < seuil
 
 
 def liste_trista(chemin=TRISTA):
@@ -267,6 +274,8 @@ def liste_trista(chemin=TRISTA):
     for l in lignes:
         ean = re.sub(r"\D", "", l.get("ean") or "").lstrip("0")
         achat, stock = sl.nombre(l.get("price")), int(sl.nombre(l.get("stock")))
+        if chemin == TRISTA and trista_trop_bas(l.get("price")):
+            stock = 0
         if len(ean) >= 7 and achat > 0 and (ean not in t or achat < t[ean][0]):
             t[ean] = (achat, max(0, stock))
     return t
@@ -625,7 +634,7 @@ def lignes_trista_seules(eans_soleluna, chemin=TRISTA, prefixe_id="T"):
             continue
         lignes.append({"ID": prefixe_id + ean, "BRAND": marque, "TITLE": nom_propre(titre), "TYPE": type_sl,
                        "SEX": {"U": "UNI", "M": "M", "L": "W", "W": "W"}[sexe], "VOLUME": "%s ml" % vol.rstrip("0").rstrip(".") if "." in vol else "%s ml" % vol,
-                       "SET": "", "STOCK": l.get("stock") or "0", "PRICE": l.get("price"), "EAN": ean,
+                       "SET": "", "STOCK": "0" if (chemin == TRISTA and trista_trop_bas(l.get("price"))) else (l.get("stock") or "0"), "PRICE": l.get("price"), "EAN": ean,
                        "TESTER": "1" if testeur else "0", "DAMAGED": "", "SHADE": ""})
     # 15/11/2026 : un même parfum peut venir sous deux EAN avec deux genres (« (L) » et « (U) ») : un seul genre par parfum,
     # celui indiqué le plus souvent, « mixte » seulement si rien d'autre (sinon deux fiches pour le même parfum)

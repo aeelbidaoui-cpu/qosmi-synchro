@@ -39,7 +39,9 @@
     "stock_min": 1,
     "delai_fr": "3 à 8 jours ouvrables",
     "delai_nl": "3 tot 8 werkdagen",
-    "_note": "Décisions d'Amine du 14/11/2026 : option « Bon plan » (2e grossiste, commandes 1 fois par semaine (20/11 ; avant : lundis et jeudis), minimum 300 €, port 13 € par commande). Prix client = (achat + 2 %) + 3 € d'envoi + frais Shopify Payments + 10 € de bénéfice, × 1,21, arrondi au ,90 ; si l'écart avec la livraison normale est < 3 €, on descend jusqu'à 3 € sous le prix normal sans passer sous 5 € net ; pas d'option si elle n'est pas au moins 1 € moins chère. Proposée dès 1 pièce ; à 0 elle disparaît. Délai affiché sur la fiche (theme_rk/assets/qk-bonplan.js) et la collection (scripts/bons_plans.py)."
+    "_note": "Décisions d'Amine du 14/11/2026 : option « Bon plan » (2e grossiste, commandes 1 fois par semaine (20/11 ; avant : lundis et jeudis), minimum 300 €, port 13 € par commande). Prix client = (achat + 2 %) + 3 € d'envoi + frais Shopify Payments + 10 € de bénéfice, × 1,21, arrondi au ,90 ; si l'écart avec la livraison normale est < 3 €, on descend jusqu'à 3 € sous le prix normal sans passer sous 5 € net ; pas d'option si elle n'est pas au moins 1 € moins chère. Proposée dès 1 pièce ; à 0 elle disparaît. Délai affiché sur la fiche (theme_rk/assets/qk-bonplan.js) et la collection (scripts/bons_plans.py).",
+    "achat_min_ht": 100,
+    "_note_achat_min": "08/12/2026 (Amine) : minimum de commande Trista de 300 € trop compliqué → sur le site et sur bol, seuls les produits Trista à 100 € HT ou plus (prix d'achat) restent proposés ; en dessous : stock 0 (épuisé, jamais masqué). Les commandes déjà reçues sont honorées. 0 = pas de seuil."
   },
   "black_friday": {
     "actif": false,
