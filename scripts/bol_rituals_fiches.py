@@ -321,6 +321,8 @@ REGLES = {
     # 08/12/2026 (Amine, confirmé par Rituals) : tous les produits Rituals sont fabriqués aux Pays-Bas. Champ obligatoire
     # des cosmétiques sur bol (« Land van oorsprong ») : c'est ce qui laissait ~400 offres Rituals « niet te koop ».
     "Country of Origin": lambda nom: ["Nederland"],
+    # 09/12/2026 (Amine) : la marque est toujours Rituals (champ texte libre chez bol, obligatoire dans plusieurs catégories)
+    "Brand": lambda nom: ["Rituals"],
 }
 
 
