@@ -58,5 +58,11 @@
   "source": "18-pdj-neroli",
   "statut": "scheduled",
   "zernio": "6b15af31498017e7534aa0ab"
+ },
+ "2026-12-10": {
+  "programme": "2026-12-10T19:00:00+01:00",
+  "source": "20-mat-patchouli",
+  "statut": "scheduled",
+  "zernio": "6b1749a63b4ead5582c54dde"
  }
 }

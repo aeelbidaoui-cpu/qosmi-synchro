@@ -613,5 +613,65 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-14-bio-ellena-1.jpg"
   ]
+ },
+ "15-pdj-tuscan": {
+  "meta": 40,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-09T12:30:00+01:00",
+  "date": "2026-12-09",
+  "creneau": "12:30",
+  "n": 45,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-15-pdj-tuscan-1.jpg"
+  ]
+ },
+ "18-pdj-neroli": {
+  "meta": 41,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-09T18:30:00+01:00",
+  "date": "2026-12-09",
+  "creneau": "18:30",
+  "n": 48,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-18-pdj-neroli-1.jpg"
+  ]
+ },
+ "19-conseil-familles": {
+  "meta": 42,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-10T12:30:00+01:00",
+  "date": "2026-12-10",
+  "creneau": "12:30",
+  "n": 49,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-19-conseil-familles-1.jpg"
+  ]
+ },
+ "20-mat-patchouli": {
+  "meta": 43,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-10T18:30:00+01:00",
+  "date": "2026-12-10",
+  "creneau": "18:30",
+  "n": 50,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-20-mat-patchouli-1.jpg"
+  ]
  }
 }

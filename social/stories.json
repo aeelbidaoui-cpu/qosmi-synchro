@@ -430,5 +430,29 @@
   "zernio": "meta-35",
   "programme": "2026-12-06T18:00:00+01:00",
   "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-06-18h00.jpg"
+ },
+ "2026-12-08 11:00": {
+  "sorte": "du_jour",
+  "langue": "fr",
+  "titre": "Hamidi Insignia Purpure — Parfum mixte",
+  "parfums": [
+   "hamidi-insignia-purpure-parfum-mixte"
+  ],
+  "date": "2026-12-08",
+  "creneau": "11:00",
+  "zernio": "meta-44",
+  "programme": "2026-12-08T11:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-08-11h00.jpg"
+ },
+ "2026-12-08 18:00": {
+  "sorte": "info",
+  "langue": "fr",
+  "titre": "Bons plans",
+  "parfums": [],
+  "date": "2026-12-08",
+  "creneau": "18:00",
+  "zernio": "meta-45",
+  "programme": "2026-12-08T18:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-08-18h00.jpg"
  }
 }
