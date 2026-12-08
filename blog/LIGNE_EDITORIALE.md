@@ -55,9 +55,9 @@ Faits :
 - [x] 008 Parfums à la vanille : lesquels choisir selon ton style ?
 - [x] 009 Parfums arabes : comment les choisir (Lattafa, Armaf, Al Haramain, Afnan) ? (24/11)
 - [x] 010 Lattafa : les parfums incontournables (Khamrah, Yara, Asad…) et pour qui ? (01/12)
+- [x] 011 Comment reconnaître un parfum authentique et acheter en ligne en confiance ? (08/12)
 
 À faire :
-- [ ] Comment reconnaître un parfum authentique et acheter en ligne en confiance ? (sans citer de concurrent)
 - [ ] Baccarat Rouge 540 : notes, versions (Eau de Parfum, Extrait) et pour qui ? (jamais « dupe » ni « clone »)
 - [ ] Idées cadeaux parfum : petits formats, grands classiques ou niche ? (sans prix)
 - [ ] Nishane Hundred Silent Ways : notes et pour qui ?
