@@ -160,7 +160,7 @@ PAGES = [
 <li>Articles en stock chez nous : 2 à 5 jours ouvrables en Belgique, 3 à 6 dans les autres pays.</li>
 </ul>
 <p>Les délais se comptent en jours ouvrables à partir de la commande. <strong>La date de livraison au plus tard est indiquée sur chaque fiche produit.</strong></p>
-<p><strong>Fêtes de fin d'année</strong> : Qosmi est fermé du 23 au 27 décembre, le 31 décembre et le 1er janvier ; ouvert du 28 au 30 décembre ; retour à la normale le 4 janvier. Une commande passée après le 20 décembre part après les fêtes : la date de livraison au plus tard est indiquée sur chaque fiche.</p>
+<p><strong>Fêtes de fin d'année</strong> : dernières commandes le dimanche 13 décembre, jusqu'à minuit. Du 14 décembre au 3 janvier, la boutique est en pause et ne prend aucune nouvelle commande. Les commandes reprennent le lundi 4 janvier 2027.</p>
 <h2>Suivi</h2>
 <p>Dès l'expédition, vous recevez un e-mail avec le lien de suivi du colis.</p>
 <h2>Un souci avec votre colis ?</h2>
@@ -186,7 +186,7 @@ PAGES = [
 <li>Artikelen die wij op voorraad hebben: 2 tot 5 werkdagen in België, 3 tot 6 in de andere landen.</li>
 </ul>
 <p>De termijnen gelden in werkdagen vanaf de bestelling. <strong>De uiterste leverdatum staat op elke productpagina.</strong></p>
-<p><strong>Eindejaarsfeesten</strong>: Qosmi is gesloten van 23 tot 27 december, op 31 december en op 1 januari; open van 28 tot 30 december; vanaf 4 januari loopt alles weer normaal. Een bestelling na 20 december vertrekt na de feestdagen: de uiterste leverdatum staat op elke productpagina.</p>
+<p><strong>Eindejaarsfeesten</strong>: laatste bestellingen op zondag 13 december, tot middernacht. Van 14 december tot 3 januari is de winkel gesloten en nemen we geen nieuwe bestellingen aan. Bestellen kan weer vanaf maandag 4 januari 2027.</p>
 <h2>Track-and-trace</h2>
 <p>Zodra uw pakket vertrekt, ontvangt u een e-mail met de trackinglink.</p>
 <h2>Een probleem met uw pakket?</h2>

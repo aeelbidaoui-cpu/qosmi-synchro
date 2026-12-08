@@ -93,7 +93,29 @@ def references():
         ajouter_deloox(refs)
     if lire_json(CFG, {}).get("grossiste_3"):
         ajouter_grossiste_3(refs)
+    pause_fetes(refs)
     return refs
+
+
+def pause_fetes(refs):
+    """08/12/2026 (Amine) : pause des fêtes, aucune commande du 14/12/2026 au 03/01/2027 (grossistes en congé).
+    config/bol.json → « pause_globale » [début, fin] (heure de Bruxelles, « AAAA-MM-JJ HH:MM ») : toutes les offres du robot
+    passent à stock 0, sauf Rituals (source 3, acheté en magasin). Le passage de 19 h 41 la veille coupe déjà ; celui de
+    19 h 41 le 03/01 remet en vente pour le 04/01."""
+    p = lire_json(CFG, {}).get("pause_globale") or []
+    if len(p) != 2:
+        return
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    maint = datetime.now(ZoneInfo("Europe/Brussels")).strftime("%Y-%m-%d %H:%M")
+    if not (p[0] <= maint < p[1]):
+        return
+    n = 0
+    for r in refs.values():
+        if r.get("source") != 3 and r.get("stock", 0) > 0:
+            r["stock"] = 0
+            n += 1
+    print("pause des fêtes (%s → %s) : %d référence(s) mises à stock 0 (Rituals gardé)" % (p[0], p[1], n), flush=True)
 
 
 def ajouter_grossiste_3(refs):

@@ -1,47 +1,72 @@
 {%- comment -%}
-  Fermeture de fin d'année (07/12/2026, demande d'Amine : « annonce ça sur le site, mets un pop-up », « tu dis Qosmi
-  sera fermé ces jours-là ») : fermé 23-27/12, 31/12 et 01/01 ; ouvert 28-30/12 ; normal le 04/01/2027.
-  Une seule fois par visiteur (refermée = plus montrée), jusqu'au 03/01/2027. Pas sur le panier ni le compte.
-  Même habillage que la fenêtre d'inscription (classes qk-pop) ; celle-ci ne s'ouvre pas sur la même page.
-  Aucun nom de fournisseur, pas de date limite « pour Noël » (règles d'Amine).
+  Pause des fêtes (08/12/2026, Amine : « on met tout en off à partir du 14, on ne prend plus aucune commande nulle part,
+  annonce-le clairement sur le site ») : plus de commandes du lundi 14/12/2026 à 0 h au dimanche 03/01/2027 inclus,
+  reprise le lundi 04/01/2027. Choix d'Amine : site visible, achat bloqué (le stock propre, SKU « QD- », reste achetable).
+  - jusqu'au 13/12 : bandeau en haut + pop-up « dernières commandes le 13/12 » (une fois par visiteur) ;
+  - du 14/12 au 03/01 : bandeau + pop-up (une fois par jour), bouton d'achat remplacé sur les fiches (sauf stock propre),
+    paiements express cachés, passage en caisse refusé si le panier contient un article hors stock propre ;
+  - à partir du 04/01 : plus rien (tout s'éteint seul).
+  Aucun nom de fournisseur, aucune promesse « pour Noël » (règles d'Amine).
 {%- endcomment -%}
 {%- assign qk_jf = 'now' | date: '%Y%m%d' | plus: 0 -%}
 {%- if qk_jf <= 20270103 -%}
-{%- unless template.name == 'cart' or template.directory == 'customers' or template.name == 'password' -%}
+{%- assign qk_pause = false -%}{%- if qk_jf >= 20261214 -%}{%- assign qk_pause = true -%}{%- endif -%}
 {%- assign qk_nl = false -%}{%- if request.locale.iso_code == 'nl' -%}{%- assign qk_nl = true -%}{%- endif -%}{%- assign qk_en = false -%}{%- if request.locale.iso_code == 'en' -%}{%- assign qk_en = true -%}{%- endif -%}
+<div class="qk-fetes-bandeau" data-qk-fetes-bandeau hidden>
+  {%- if qk_pause -%}
+    {%- if qk_nl -%}Winkel gesloten tijdens de feestdagen · Bestellen kan weer vanaf maandag 4 januari 2027
+    {%- elsif qk_en -%}Shop closed for the holidays · Orders reopen on Monday 4 January 2027
+    {%- else -%}Boutique en pause pour les fêtes · Commandes de retour le lundi 4 janvier 2027{%- endif -%}
+  {%- else -%}
+    {%- if qk_nl -%}Laatste bestellingen vóór de feestdagen: zondag 13 december · Weer open op 4 januari
+    {%- elsif qk_en -%}Last orders before the holidays: Sunday 13 December · Back on 4 January
+    {%- else -%}Dernières commandes avant les fêtes : dimanche 13 décembre · Retour le 4 janvier{%- endif -%}
+  {%- endif -%}
+</div>
+{%- unless template.directory == 'customers' or template.name == 'password' -%}
 <div class="qk-pop qk-fetes" data-qk-fetes hidden>
   <div class="qk-pop__fond" data-qk-fetes-fermer></div>
   <div class="qk-pop__boite" role="dialog" aria-modal="true" aria-labelledby="qk-fetes-titre">
     <button type="button" class="qk-pop__x" data-qk-fetes-fermer aria-label="{% if qk_nl %}Sluiten{% elsif qk_en %}Close{% else %}Fermer{% endif %}">&times;</button>
     <div class="qk-pop__logo">{% render 'qk-logo', hauteur: 22 %}</div>
     <p class="qk-pop__sur">{% if qk_nl %}Feestdagen{% elsif qk_en %}Holiday season{% else %}Fêtes de fin d'année{% endif %}</p>
-    <h2 id="qk-fetes-titre" class="qk-pop__titre">{% if qk_nl %}Qosmi is even gesloten{% elsif qk_en %}Qosmi is taking a short break{% else %}Qosmi fait une pause pour les fêtes{% endif %}</h2>
+    <h2 id="qk-fetes-titre" class="qk-pop__titre">{% if qk_pause %}{% if qk_nl %}We nemen even pauze{% elsif qk_en %}We're taking a break{% else %}On fait une pause{% endif %}{% else %}{% if qk_nl %}Pauze tijdens de feestdagen{% elsif qk_en %}Holiday break{% else %}Pause pendant les fêtes{% endif %}{% endif %}</h2>
     {%- if qk_nl -%}
     <ul class="qk-fetes__dates">
-      <li><strong>Gesloten</strong> van 23 tot 27 december, op 31 december en op 1 januari</li>
-      <li><strong>Open</strong> van 28 tot 30 december</li>
-      <li><strong>Alles weer normaal</strong> vanaf 4 januari</li>
+      <li><strong>Laatste bestellingen</strong>: zondag 13 december, tot middernacht</li>
+      <li><strong>Gesloten</strong> van 14 december tot 3 januari: geen nieuwe bestellingen</li>
+      <li><strong>Weer open</strong> op maandag 4 januari 2027</li>
     </ul>
-    <p class="qk-pop__texte">Je kunt altijd bestellen: we verwerken je bestelling zodra we weer open zijn. De uiterste leverdatum staat op elke productpagina. Levering in een afhaalpunt is gratis.</p>
+    <p class="qk-pop__texte">{% if qk_pause %}Je kunt de parfums bekijken en in je favorieten bewaren (hartje). Bestellen kan weer vanaf 4 januari.{% else %}Bestellingen tot en met 13 december worden normaal verwerkt en verzonden. Levering in een afhaalpunt is gratis.{% endif %}</p>
     {%- elsif qk_en -%}
     <ul class="qk-fetes__dates">
-      <li><strong>Closed</strong> from 23 to 27 December, on 31 December and on 1 January</li>
-      <li><strong>Open</strong> from 28 to 30 December</li>
-      <li><strong>Back to normal</strong> from 4 January</li>
+      <li><strong>Last orders</strong>: Sunday 13 December, until midnight</li>
+      <li><strong>Closed</strong> from 14 December to 3 January: no new orders</li>
+      <li><strong>Back</strong> on Monday 4 January 2027</li>
     </ul>
-    <p class="qk-pop__texte">You can order at any time: we process your order as soon as we reopen. The latest delivery date is shown on each product page. Delivery to a pick-up point is free.</p>
+    <p class="qk-pop__texte">{% if qk_pause %}You can browse the fragrances and save them to your favourites (heart). Orders reopen on 4 January.{% else %}Orders placed until 13 December are processed and shipped as usual. Delivery to a pick-up point is free.{% endif %}</p>
     {%- else -%}
     <ul class="qk-fetes__dates">
-      <li><strong>Fermé</strong> du 23 au 27 décembre, le 31 décembre et le 1er janvier</li>
-      <li><strong>Ouvert</strong> du 28 au 30 décembre</li>
-      <li><strong>Retour à la normale</strong> le 4 janvier</li>
+      <li><strong>Dernières commandes</strong> : dimanche 13 décembre, jusqu'à minuit</li>
+      <li><strong>Pause</strong> du 14 décembre au 3 janvier : aucune nouvelle commande</li>
+      <li><strong>Retour</strong> le lundi 4 janvier 2027</li>
     </ul>
-    <p class="qk-pop__texte">Tu peux commander à tout moment : ta commande est traitée dès notre réouverture. La date de livraison au plus tard est indiquée sur chaque fiche. La livraison en point relais est offerte.</p>
+    <p class="qk-pop__texte">{% if qk_pause %}Tu peux parcourir les parfums et les garder dans tes favoris (cœur). Les commandes reprennent le 4 janvier.{% else %}Les commandes passées jusqu'au 13 décembre sont préparées et envoyées normalement. La livraison en point relais est offerte.{% endif %}</p>
     {%- endif -%}
     <button type="button" class="qk-fetes__ok" data-qk-fetes-fermer>{% if qk_nl %}Begrepen{% elsif qk_en %}Got it{% else %}J'ai compris{% endif %}</button>
   </div>
 </div>
+{%- endunless -%}
+{%- if qk_pause -%}
+<script type="application/json" data-qk-pause-variantes>{ {%- if template.name == 'product' -%}{%- for v in product.variants -%}"{{ v.id }}":{% if v.sku contains 'QD-' %}0{% else %}1{% endif %}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%} }</script>
 <style>
+  shopify-accelerated-checkout, shopify-accelerated-checkout-cart, .shopify-payment-button, .additional-checkout-buttons, [data-shopify="payment-button"] { display: none !important; }
+  .qk-pause-msg { margin: 12px 0; padding: 14px 16px; border: 1px solid #111; border-radius: 10px; font-size: 15px; line-height: 1.45; background: #fff; color: #111; }
+</style>
+{%- endif -%}
+<style>
+  .qk-fetes-bandeau { background: #111; color: #fff; text-align: center; font-size: 13px; letter-spacing: .02em; line-height: 1.4;
+    padding: 9px max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px)); }
   .qk-fetes__dates { list-style: none; margin: 0 0 14px; padding: 0; text-align: left; font-size: 15px; line-height: 1.45; }
   .qk-fetes__dates li { padding: 7px 0; border-bottom: 1px solid #e6e6e6; }
   .qk-fetes__dates li:last-child { border-bottom: 0; }
@@ -50,23 +75,89 @@
 </style>
 <script>
   (function () {
-    var el = document.querySelector('[data-qk-fetes]'); if (!el) return;
-    var K = 'qk-fetes-2026';
-    try { if (localStorage.getItem(K)) return; } catch (e) {}
-    window.QK_FETES_VU = true;  // la fenêtre d'inscription ne s'ouvre pas sur cette page
-    var avant = null;
-    function fermer() {
-      el.hidden = true; document.documentElement.classList.remove('qk-pop-ouvert');
-      try { localStorage.setItem(K, '1'); } catch (e) {}
-      if (avant && avant.focus) avant.focus();
+    var PAUSE = {{ qk_pause | json }};
+    var L = '{% if qk_nl %}nl{% elsif qk_en %}en{% else %}fr{% endif %}';
+    var MSG = {
+      fr: 'Boutique en pause pour les fêtes : ce parfum pourra être commandé à partir du lundi 4 janvier 2027. Tu peux l’ajouter à tes favoris en attendant.',
+      nl: 'Winkel gesloten tijdens de feestdagen: dit parfum kan weer besteld worden vanaf maandag 4 januari 2027. Bewaar het intussen in je favorieten.',
+      en: 'Shop closed for the holidays: this fragrance can be ordered again from Monday 4 January 2027. Save it to your favourites in the meantime.'
+    }[L];
+    var MSG_CAISSE = {
+      fr: 'Boutique en pause pour les fêtes : les commandes reprennent le lundi 4 janvier 2027.',
+      nl: 'Winkel gesloten tijdens de feestdagen: bestellen kan weer vanaf maandag 4 januari 2027.',
+      en: 'Shop closed for the holidays: orders reopen on Monday 4 January 2027.'
+    }[L];
+
+    // bandeau tout en haut de la page
+    var b = document.querySelector('[data-qk-fetes-bandeau]');
+    if (b) { document.body.insertBefore(b, document.body.firstChild); b.hidden = false; }
+
+    // pop-up : une fois par visiteur avant la pause, une fois par jour pendant la pause ; jamais sur le panier
+    var el = document.querySelector('[data-qk-fetes]');
+    if (el && !/\/cart/.test(location.pathname)) {
+      var K = PAUSE ? 'qk-pause-' + new Date().toISOString().slice(0, 10) : 'qk-fetes-2026b';
+      var vu = false;
+      try { vu = !!localStorage.getItem(K); } catch (e) {}
+      if (!vu) {
+        window.QK_FETES_VU = true;  // la fenêtre d'inscription ne s'ouvre pas sur cette page
+        var avant = null;
+        var fermer = function () {
+          el.hidden = true; document.documentElement.classList.remove('qk-pop-ouvert');
+          try { localStorage.setItem(K, '1'); } catch (e) {}
+          if (avant && avant.focus) avant.focus();
+        };
+        el.querySelectorAll('[data-qk-fetes-fermer]').forEach(function (x) { x.addEventListener('click', fermer); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) fermer(); });
+        setTimeout(function () {
+          avant = document.activeElement; el.hidden = false; document.documentElement.classList.add('qk-pop-ouvert');
+          var o = el.querySelector('.qk-fetes__ok'); if (o) o.focus();
+        }, 1200);
+      }
     }
-    el.querySelectorAll('[data-qk-fetes-fermer]').forEach(function (b) { b.addEventListener('click', fermer); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el.hidden) fermer(); });
-    setTimeout(function () {
-      avant = document.activeElement; el.hidden = false; document.documentElement.classList.add('qk-pop-ouvert');
-      var b = el.querySelector('.qk-fetes__ok'); if (b) b.focus();
-    }, 1200);
+    if (!PAUSE) return;
+
+    // fiche produit : bouton d'achat remplacé (sauf stock propre)
+    var carte = {};
+    try { carte = JSON.parse((document.querySelector('[data-qk-pause-variantes]') || {}).textContent || '{}'); } catch (e) {}
+    function majFiche() {
+      document.querySelectorAll('form[action*="/cart/add"]').forEach(function (f) {
+        var i = f.querySelector('[name="id"]'); var id = i && i.value;
+        var bloque = Object.keys(carte).length ? (carte[id] !== 0) : true;
+        f.querySelectorAll('button[type="submit"], [name="add"], input[type="submit"]').forEach(function (x) { x.style.display = bloque ? 'none' : ''; x.disabled = bloque; });
+        var m = f.querySelector('.qk-pause-msg');
+        if (bloque && !m) { m = document.createElement('p'); m.className = 'qk-pause-msg'; m.textContent = MSG; f.appendChild(m); }
+        if (!bloque && m) m.remove();
+      });
+    }
+    majFiche(); setInterval(majFiche, 800);
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (f && /\/cart\/add/.test(f.getAttribute('action') || '')) {
+        var i = f.querySelector('[name="id"]'); var id = i && i.value;
+        if (!Object.keys(carte).length || carte[id] !== 0) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }
+    }, true);
+
+    // passage en caisse : refusé si le panier contient un article hors stock propre
+    function refuser(cible) {
+      var m = document.createElement('p'); m.className = 'qk-pause-msg'; m.textContent = MSG_CAISSE;
+      var p = cible && cible.parentNode; if (p && !p.querySelector('.qk-pause-msg')) p.insertBefore(m, cible);
+    }
+    function verifier(e, cible) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      fetch('/cart.js', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (c) {
+        var ok = (c.items || []).length && (c.items || []).every(function (it) { return String(it.sku || '').indexOf('QD-') >= 0; });
+        if (ok) { location.href = '/checkout'; } else { refuser(cible); }
+      }).catch(function () { refuser(cible); });
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[name="checkout"], .cart__checkout-button, a[href*="/checkout"], button[form][name="checkout"]');
+      if (t) verifier(e, t);
+    }, true);
+    document.addEventListener('submit', function (e) {
+      var f = e.target; var a = (f && f.getAttribute('action')) || '';
+      if (/\/cart$|\/cart\?|\/checkout/.test(a) && (e.submitter ? e.submitter.name === 'checkout' : true)) verifier(e, e.submitter || f);
+    }, true);
   })();
 </script>
-{%- endunless -%}
 {%- endif -%}

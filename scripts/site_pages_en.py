@@ -92,7 +92,7 @@ PAGES_EN = {
 <li>Items we hold in stock: 2 to 5 working days in Belgium, 3 to 6 in the other countries.</li>
 </ul>
 <p>Delivery times are counted in working days from your order. <strong>The latest delivery date is shown on each product page.</strong></p>
-<p><strong>Holiday season</strong>: Qosmi is closed from 23 to 27 December, on 31 December and on 1 January; open from 28 to 30 December; back to normal from 4 January. Orders placed after 20 December ship after the holidays: the latest delivery date is shown on each product page.</p>
+<p><strong>Holiday season</strong>: last orders on Sunday 13 December, until midnight. From 14 December to 3 January the shop is closed and takes no new orders. Orders reopen on Monday 4 January 2027.</p>
 <h2>Tracking</h2>
 <p>As soon as your parcel ships, you receive an email with the tracking link.</p>
 <h2>A problem with your parcel?</h2>
