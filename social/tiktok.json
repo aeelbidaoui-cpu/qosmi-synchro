@@ -64,5 +64,11 @@
   "source": "20-mat-patchouli",
   "statut": "scheduled",
   "zernio": "6b1749a63b4ead5582c54dde"
+ },
+ "2026-12-11": {
+  "programme": "2026-12-11T19:00:00+01:00",
+  "source": "22-pdj-bloom",
+  "statut": "scheduled",
+  "zernio": "6b187ee4d300f76f2b0e39b7"
  }
 }
