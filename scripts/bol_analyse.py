@@ -216,6 +216,11 @@ def ajouter_grossiste_2(refs):
     if len(lignes) < 200:
         return
     maj = sv.reglages_bons_plans()["majoration_pct"]
+    import time as _t
+    p = (lire_json(CFG, {}) or {}).get("grossiste2_pause") or []
+    pause_g2 = len(p) == 2 and p[0] <= _t.strftime("%Y-%m-%d") <= p[1]
+    if pause_g2:
+        print("grossiste 2 : en pause du %s au %s (fermeture du fournisseur)" % tuple(p), flush=True)
     sel = lire_json(os.path.join(RACINE, "config", "selection.json"), {})
     ajoutes = 0
     for l in lignes:
@@ -228,6 +233,8 @@ def ajouter_grossiste_2(refs):
         # 18/11/2026 (Amine) : « tous les produits Trista aussi sur bol » → plus d'exclusion coffrets / soins / bougies / minis ;
         # seuls restent exclus ce que bol interdit ou qui n'est pas vendable neuf (testeurs, échantillons, cadeaux promo).
         if sv.trista_trop_bas(l.get("price")):  # 08/12/2026 (Amine) : Trista seulement à 100 € HT ou plus
+            stock = 0
+        if pause_g2:  # fermeture de fin d'année du grossiste 2 : rien ne peut partir à temps pour le délai bol
             stock = 0
         if achat <= 0 or stock <= 0 or EXCLUS_BOL_G2.search(nom):
             continue

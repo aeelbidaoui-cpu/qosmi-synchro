@@ -815,8 +815,10 @@ def construire(fichiers, marques):
         # groupée (lundi ou mercredi) + 9 jours ouvrables (10 hors Belgique ; grossiste principal : les 4 premiers sautent
         # ses fermetures de fin d'année, pas les 5 suivants) ; Bons plans : lundi suivant + 7 (8).
         # → au pire 12 jours ouvrables en Belgique, 13 ailleurs (annonce officielle du 05/12 : 7-12 BE, 8-13 NL/LU/FR).
+        # 08/12/2026 : Bons plans (fournisseur fermé : dernier envoi le 16/12, reprise le 04/01/2027) → commande du 04/01 + 2 jours de marge.
         "if(t==='s'){ma=plus(a,5+e,true)}else{var g=(t==='l'||t==='n');c=new Date(a);do{c.setDate(c.getDate()+1)}while(g?!(c.getDay()===1||c.getDay()===3):c.getDay()!==1);"
-        "while(!ok(c,t==='l'))c.setDate(c.getDate()+1);ma=t==='l'?plus(plus(c,4,true),5+e):plus(c,(t==='t'?7:9)+e)}"
+        "while(!ok(c,t==='l'))c.setDate(c.getDate()+1);var x2=0;if(t==='t'&&iso(c)>'2026-12-16'&&iso(c)<'2027-01-04'){c=new Date(2027,0,4);x2=2}"
+        "ma=t==='l'?plus(plus(c,4,true),5+e):plus(c,(t==='t'?7+x2:9)+e)}"
         "return L==='nl'?'Uiterlijk geleverd op '+f(ma)+' ('+o.replace(/^in /,'')+').':L==='en'?'Delivered by '+f(ma)+' at the latest ('+o.replace(/^in (the )?/,'')+').':'Livraison au plus tard le '+f(ma)+' ('+o.replace(/^(en|aux) /,'')+').'}"
         "var der=null;function maj(){var g=document.querySelector('form[action*=\"/cart/add\"] [name=id]');"
         "var id=(g&&g.value)||new URLSearchParams(location.search).get('variant')||Object.keys(m)[0]||'';if(id===der)return;der=id;"
