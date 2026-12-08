@@ -86,6 +86,15 @@ jobs:
           key: bolpub-${{ github.run_id }}
           restore-keys: bolpub-
 
+      # 09/12/2026 : sans cette mémoire, chaque passage renvoyait le prix de toutes les offres (~2 500 appels inutiles)
+      - name: Reprendre les paliers de prix déjà envoyés
+        if: env.ABSENT != '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: base/bol_paliers.json
+          key: bolpal-${{ github.run_id }}
+          restore-keys: bolpal-
+
       - name: bol
         if: env.ABSENT != '1'
         env:
@@ -224,6 +233,13 @@ jobs:
         with:
           path: base/bol_refus.json
           key: bolpub-${{ github.run_id }}
+
+      - name: Garder les paliers de prix envoyés
+        if: always() && env.ABSENT != '1' && hashFiles('base/bol_paliers.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: base/bol_paliers.json
+          key: bolpal-${{ github.run_id }}
 
       # 17/11/2026 : ces rapports contiennent des coûts ; un artefact d'un dépôt public est téléchargeable par n'importe
       # quel compte GitHub, donc on ne les dépose que si le dépôt est privé (prévu le 01/12/2026).

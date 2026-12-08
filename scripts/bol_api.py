@@ -8,7 +8,7 @@ Le jeton (≈ 5 min) est redemandé automatiquement. Les pauses imposées par bo
 
 Usage : python3 scripts/bol_api.py --test   → vérifie la connexion (lecture seule)
 """
-import base64, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
@@ -44,10 +44,18 @@ class Bol:
         self.cid = client_id()
         self.token, self.expire = None, 0
         self.appels = self.pauses = 0
+        # 09/12/2026 : le relevé et le contrôle de visibilité tournent sur plusieurs fils ; un seul demande le jeton
+        self._verrou = threading.Lock()
 
     def _jeton(self):
         if self.token and time.time() < self.expire - 20:
             return self.token
+        with self._verrou:
+            if self.token and time.time() < self.expire - 20:
+                return self.token
+            return self._nouveau_jeton()
+
+    def _nouveau_jeton(self):
         auth = base64.b64encode(("%s:%s" % (self.cid, secret(self.cid))).encode()).decode()
         req = urllib.request.Request("https://login.bol.com/token?grant_type=client_credentials", data=b"",
                                      method="POST", headers={"Authorization": "Basic " + auth,

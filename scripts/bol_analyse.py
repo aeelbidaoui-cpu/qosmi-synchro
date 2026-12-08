@@ -352,27 +352,39 @@ def releve(cfg, refs, marche, maxi=None):
         ecrire_json(MARCHE, marche)
         lot.clear()
 
-    for e in a_faire:
-        if time.time() > limite:
-            print("Durée maximale atteinte : la suite au prochain passage.", flush=True)
-            break
+    # 09/12/2026 : le relevé attendait chaque réponse de bol avant la question suivante (3 appels par EAN, ~0,5 à 0,8 s
+    # chacun, jamais une pause 429) : 2 h pour 4 800 EAN le soir. Plusieurs EAN sont maintenant relevés en même temps
+    # (« releve_paralleles », 4 par défaut) ; les pauses imposées par bol (429) restent respectées par bol_api.
+    from concurrent.futures import ThreadPoolExecutor
+    paralleles = max(1, int(cfg.get("releve_paralleles", 4)))
+
+    def un(e):
         try:
-            ancien = marche.get(e, {})
-            marche[e] = releve_ean(bol, e, cfg["pays"])
-            if ancien.get("comm"):
-                marche[e]["comm"], marche[e]["comm_prix"] = ancien["comm"], ancien.get("comm_prix")
-            if ancien.get("prix_vise"):
-                marche[e]["prix_vise"] = ancien["prix_vise"]
+            return e, releve_ean(bol, e, cfg["pays"]), None
         except RuntimeError as err:
-            print("  %s : %s" % (e, str(err)[:160]), flush=True)
-            continue
-        lot.append(e)
-        fait += 1
-        if len(lot) >= 100:
+            return e, None, err
+
+    with ThreadPoolExecutor(max_workers=paralleles) as pool:
+        for i in range(0, len(a_faire), 100):
+            if time.time() > limite:
+                print("Durée maximale atteinte : la suite au prochain passage.", flush=True)
+                break
+            for e, r, err in pool.map(un, a_faire[i:i + 100]):
+                if err is not None:
+                    print("  %s : %s" % (e, str(err)[:160]), flush=True)
+                    continue
+                ancien = marche.get(e, {})
+                marche[e] = r
+                if ancien.get("comm"):
+                    marche[e]["comm"], marche[e]["comm_prix"] = ancien["comm"], ancien.get("comm_prix")
+                if ancien.get("prix_vise"):
+                    marche[e]["prix_vise"] = ancien["prix_vise"]
+                lot.append(e)
+                fait += 1
+                if fait % 250 == 0:
+                    print("  %d relevés · %d appels · %d pauses bol · %.0f min" % (fait, bol.appels, bol.pauses,
+                                                                                 (time.time() - debut) / 60), flush=True)
             fin_lot()
-        if fait % 250 == 0:
-            print("  %d relevés · %d appels · %d pauses bol · %.0f min" % (fait, bol.appels, bol.pauses,
-                                                                         (time.time() - debut) / 60), flush=True)
     if lot:
         fin_lot()
     reste = len(a_faire) - fait

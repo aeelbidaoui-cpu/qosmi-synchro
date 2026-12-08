@@ -328,8 +328,17 @@ def main():
     if not essai:
         ids = {e: o["offerId"] for e, o in en_ligne.items()}
         ids.update({e.lstrip("0"): det for action, e, d, det in journal if action in ("créée", "déjà en ligne") and det})
-        for ec, oid in ids.items():
-            o = bol.get("/retailer/offers/%s" % oid) or {}
+        # 09/12/2026 : une question par offre (~4 900), posée sur plusieurs fils au lieu d'une à la fois (~40 min)
+        from concurrent.futures import ThreadPoolExecutor
+
+        def lire_offre(paire):
+            try:
+                return paire[0], bol.get("/retailer/offers/%s" % paire[1]) or {}
+            except RuntimeError:
+                return paire[0], {}
+        with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("releve_paralleles", 4)))) as pool:
+            reponses = list(pool.map(lire_offre, ids.items()))
+        for ec, o in reponses:
             for r in o.get("notPublishableReasons") or []:
                 cle = "%s %s" % (r.get("code", ""), (r.get("description") or "")[:80])
                 invisibles.setdefault(cle, []).append(ec)
