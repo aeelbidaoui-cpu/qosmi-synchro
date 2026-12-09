@@ -79,6 +79,8 @@
  "_note_rituals": "18/11/2026 (Amine) : tous les produits Rituals de la boutique belge sur bol (autorisation de Rituals). Coût = prix public BE TTC / 1,21 (facture Deway), jamais le prix promo ; aucun envoi d'achat : Amine récupère toujours les produits en magasin (18/11/2026 22 h 41) ; au moins 7 € net sur chaque vente, koopblok compris. Catalogue relu chaque jour (scripts/bol_rituals.py).",
  "rituals_prix_promo": true,
  "_note_rituals_prix_promo": "18/11/2026 22 h 42 (Amine) : le coût Rituals suit le prix du jour (promo comprise) ; catalogue relu toutes les 5 h, nos prix bol remontent quand la promo finit. À faire : acheter chez Rituals le jour même de la commande bol, tant que la promo court.",
+ "g2_creer_sans_marche": true,
+ "_note_g2_creer_sans_marche": "09/12/2026 (Amine) : tout le 2e grossiste sur bol, fiches créées s'il le faut (photo autorisée envoyée après la création quand on en a une).",
  "rituals_creer_sans_marche": true,
  "_note_rituals_creer_sans_marche": "19/11/2026 (Amine) : les produits Rituals où l'on serait le seul vendeur sont publiés même sans prix de marché connu (exception à la pause du 09/11).",
  "rescan_dispute_heures": 5,

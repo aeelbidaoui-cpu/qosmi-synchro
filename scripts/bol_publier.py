@@ -231,9 +231,13 @@ def main():
     # 19/11/2026 (Amine : « les 601 produits Rituals où on serait le seul vendeur, publie-les ») : la pause ne s'applique pas
     # à la boutique de la marque (source 3, autorisation de Rituals) quand config « rituals_creer_sans_marche » est vrai
     rit_sm = bool(cfg.get("rituals_creer_sans_marche"))
+    # 09/12/2026 (Amine : « tu vas me vendre tout Trista sur bol et tu vas créer des fiches s'il faut ») : les produits du
+    # 2e grossiste sont publiés même sans marché connu (fiche bol inexistante), avec une photo autorisée quand on en a une.
+    g2_sm = bool(cfg.get("g2_creer_sans_marche"))
     sans_marche = lambda e: (str(voulues[e].get("decision", "")).startswith("oui : seul vendeur") and not voulues[e].get("marche_connu")
                              and not (rit_sm and voulues[e].get("fournisseur") == 3)
-                             and voulues[e].get("fournisseur") != 4)  # 22/11/2026 : les 41 du fournisseur 4, demandés par Amine
+                             and voulues[e].get("fournisseur") != 4  # 22/11/2026 : les 41 du fournisseur 4, demandés par Amine
+                             and not (g2_sm and voulues[e].get("fournisseur") == 2))  # 09/12/2026 : tout le 2e grossiste
     mode_sm = cfg.get("selection", {}).get("creer_sans_marche", True)
     photos_sm = {}
     if mode_sm == "avec_photo":
@@ -245,6 +249,13 @@ def main():
         creations = [e for e in creations if not sans_marche(e) or e in photos_sm]
     elif not mode_sm:
         creations = [e for e in creations if not sans_marche(e)]
+    if g2_sm:
+        from bol_contenu import photos_autorisees
+        ph2 = photos_autorisees()
+        for e in creations:
+            d = voulues[e]
+            if d.get("fournisseur") == 2 and not d.get("marche_connu") and e.lstrip("0") in ph2:
+                photos_sm.setdefault(e, ph2[e.lstrip("0")])
     for e in creations[:maxi]:
         d = voulues[e]
         if essai:
