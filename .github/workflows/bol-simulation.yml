@@ -74,8 +74,8 @@ jobs:
             openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
             echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
           elif [ "${{ inputs.action }}" = "catalogue-export" ]; then
-            # 09/12/2026 : décisions bol + catalogue Rituals, compressés et chiffrés (comparaison avec un vendeur concurrent)
-            python -u scripts/bol_analyse.py --sans-releve && tar czf /tmp/c.tgz base/bol_decisions.json base/rituals_catalogue.json && \
+            # 09/12/2026 : décisions bol + catalogue Rituals (+ listes grossistes et relevé bol), compressés et chiffrés
+            python -u scripts/bol_analyse.py --sans-releve && tar czf /tmp/c.tgz $(ls base/bol_decisions.json base/rituals_catalogue.json base/trista_liste.csv base/bol_marche.json base/soleluna_liste.csv 2>/dev/null) && \
             PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
             K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
             openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/c.tgz -out /tmp/r.enc -pass file:/tmp/k && \
