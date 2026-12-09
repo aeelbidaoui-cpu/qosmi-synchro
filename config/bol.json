@@ -84,11 +84,52 @@
  "rituals_creer_sans_marche": true,
  "_note_rituals_creer_sans_marche": "19/11/2026 (Amine) : les produits Rituals où l'on serait le seul vendeur sont publiés même sans prix de marché connu (exception à la pause du 09/11).",
  "rescan_dispute_heures": 5,
- "grossiste2_pause": ["2026-12-17", "2026-12-31"],
- "pause_globale": ["2026-12-13 18:00", "2027-01-03 18:00"],
+ "grossiste2_pause": [
+  "2026-12-17",
+  "2026-12-31"
+ ],
+ "pause_globale": [
+  "2026-12-13 18:00",
+  "2027-01-03 18:00"
+ ],
  "_note_pause_globale": "08/12/2026 (Amine) : pause des fêtes, aucune commande du 14/12/2026 au 03/01/2027 (grossistes en congé) ; reprise le 04/01/2027. Toutes les offres du robot à stock 0 sauf Rituals (non coché par Amine pour l'arrêt). Les offres faites à la main (stock propre, Dreamland, scanner) ne passent pas par le robot : à couper à la main dans bol si besoin.",
  "_note_grossiste2_pause": "08/12/2026 : fermeture de fin d'année du grossiste 2 (dernier envoi le 16/12/2026, reprise le 04/01/2027). Offres bol du grossiste 2 à stock 0 du 17/12 au 31/12 inclus : une commande bol à 1-8 jours ne pourrait pas partir à temps. Dès le 01/01, une commande passée chez lui le 04/01 tient encore dans le délai.",
- "prix_trop_haut_reessai": {"7640233342893": "2026-12-09", "8719134193244": "2026-11-29", "8719134194166": "2026-11-29", "8719134197655": "2026-11-29", "8719134196856": "2026-11-29", "3700458602999": "2026-12-07", "3770004394623": "2026-12-07", "8033488154882": "2026-12-07", "8719134198546": "2026-12-07", "5060475234244": "2026-12-07", "8051277318598": "2026-12-07", "3770007317193": "2026-12-07", "8054320904991": "2026-12-07", "5712590001095": "2026-12-07", "0690251009015": "2026-12-07", "8033488153441": "2026-12-07", "8054320904779": "2026-12-07", "8033488153557": "2026-12-07", "8011003866168": "2026-12-07", "8016741642678": "2026-12-07", "0690251122295": "2026-12-07", "8033488159139": "2026-12-07", "0690251082780": "2026-12-07", "8033488157449": "2026-12-07", "3770010279181": "2026-12-07", "3760168592584": "2026-12-07", "3259550501902": "2026-12-07", "8033488152864": "2026-12-07", "5051198628908": "2026-12-07", "8055773544802": "2026-12-07", "3760303362744": "2026-12-07", "5056245021282": "2026-12-07", "0690251006496": "2026-12-07", "0783320416101": "2026-12-07"},
+ "prix_trop_haut_reessai": {
+  "7640233342893": "2026-12-09",
+  "8719134193244": "2026-11-29",
+  "8719134194166": "2026-11-29",
+  "8719134197655": "2026-11-29",
+  "8719134196856": "2026-11-29",
+  "3700458602999": "2026-12-07",
+  "3770004394623": "2026-12-07",
+  "8033488154882": "2026-12-07",
+  "8719134198546": "2026-12-07",
+  "5060475234244": "2026-12-07",
+  "8051277318598": "2026-12-07",
+  "3770007317193": "2026-12-07",
+  "8054320904991": "2026-12-07",
+  "5712590001095": "2026-12-07",
+  "0690251009015": "2026-12-07",
+  "8033488153441": "2026-12-07",
+  "8054320904779": "2026-12-07",
+  "8033488153557": "2026-12-07",
+  "8011003866168": "2026-12-07",
+  "8016741642678": "2026-12-07",
+  "0690251122295": "2026-12-07",
+  "8033488159139": "2026-12-07",
+  "0690251082780": "2026-12-07",
+  "8033488157449": "2026-12-07",
+  "3770010279181": "2026-12-07",
+  "3760168592584": "2026-12-07",
+  "3259550501902": "2026-12-07",
+  "8033488152864": "2026-12-07",
+  "5051198628908": "2026-12-07",
+  "8055773544802": "2026-12-07",
+  "3760303362744": "2026-12-07",
+  "5056245021282": "2026-12-07",
+  "0690251006496": "2026-12-07",
+  "0783320416101": "2026-12-07"
+ },
  "_note_prix_trop_haut_reessai": "07/12/2026 (Amine : « oui vasy ») : Memo Cuirs Nomades 75 ml, Liquides Imaginaires Desert Suave 100 ml, Xerjoff Casamorati Italica 100 ml remis en vente juste sous le koopblok (koopblok gagnable, 5 étoiles), puis les 29 autres retirés pour « prix trop haut » dont le koopblok est gagnable à ≥ 10 € net réel (rapport « ecarts »). 29/11/2026 (Amine : « fait le 2 ») : 4 Rituals retirés pour « prix trop haut » alors qu'un concurrent a le koopblok au même niveau (Ayurveda cartouche, Jing bâtonnets, Wild Fig mini, Intuitia) : remis en vente au prix de la règle (juste sous le koopblok). Code 4000 ignoré jusqu'au 02/12 ; s'il revient ensuite, retrait comme avant.",
  "ecart_depart": 0.03,
  "ecart_pas": 0.02,
@@ -172,8 +213,16 @@
  "rituals_delai_livraison": "3-5d",
  "_note_rituals_delai": "20/11/2026 (Amine) : Rituals acheté en magasin le lendemain de la commande (Rituals fermé le dimanche, ouvert jusqu'à 19 h), envoyé le jour même avec l'étiquette bpost via bol (BE : J+1 si déposé avant 16 h ; NL : 1-2 jours, pas de livraison dimanche/lundi). Pire cas 3 jours ouvrables → promesse 3-5 jours pour garder de la marge (2-5 n'existe pas chez bol). 22/11/2026 22 h 25 (Amine : « on diminue les délais à 2-3 jours pour tous les Rituals ») : promesse 2-3d (koopblok perdu surtout sur le délai : concurrent à 1-2 jours, nous à 3-5). Achat en magasin le lendemain, envoi le jour même. 24/11/2026 (Amine : « tu mets 3-5 jours c'est bon car c'est trop cardio ») : retour à 3-5d pour tous les Rituals.",
  "stock_propre": {
-  "7640233342893": {"stock": 3, "depuis": "2026-12-09", "delai": "24uurs-12"},
-  "7640233340028": {"stock": 3, "depuis": "2026-12-09", "delai": "24uurs-12"}
+  "7640233342893": {
+   "stock": 3,
+   "depuis": "2026-12-09",
+   "delai": "24uurs-12"
+  },
+  "7640233340028": {
+   "stock": 3,
+   "depuis": "2026-12-09",
+   "delai": "24uurs-12"
+  }
  },
  "_note_stock_propre": "09/12/2026 (Amine) : pièces déjà au dépôt, vendues sur bol avec « besteld voor 12 uur, morgen in huis » (24uurs-12). Elie Saab Le Parfum EDP 90 ml et 50 ml, 3 de chaque. Pour un nouveau lot : changer « stock » ET « depuis » (sinon le robot garde ce qu'il reste chez bol). Retirer la ligne quand le lot est vendu.",
  "prix_manuels": {
@@ -293,8 +342,31 @@
   "5056663800285"
  ],
  "_note_grossiste_3": "29/11/2026 18 h 25 (Amine : « on va commencer avec le 1 ») : 3e grossiste sans minimum (source 5) sur bol, uniquement les 61 EAN de g3_eans, ceux qui restent rentables même commandés seuls. Coût = prix HT du catalogue (promo comprise) + g3_envoi_fournisseur_eur (19,80 € : 9,90 € de manutention sous 500 € + 9,90 € d'envoi). Règle bol habituelle. Délai : celui par défaut (le plus long). Commande chez le grossiste à chaque vente bol.",
-  "rituals_magasin": {"8719134179873": "2026-12-12", "8719134198546": "2026-12-12", "8719134205756": "2026-12-12", "8719134135459": "2026-12-12", "8719134136746": "2026-12-12", "8719134149562": "2026-12-12", "8719134153903": "2026-12-12", "8719134159479": "2026-12-12", "8719134194746": "2026-12-12", "8719134199918": "2026-12-12", "8719134200522": "2026-12-12", "8719134205725": "2026-12-12", "8719134213423": "2026-12-12", "8719134221183": "2026-12-12", "8719134223811": "2026-12-12"},
-  "_note_rituals_magasin": "05/12/2026 (Amine) : produits Rituals en rupture sur le site mais vérifiés en stock en boutique (vérification à la main, bouton « disponibilité en boutique ») : vendus sur bol jusqu'à la date indiquée (7 jours).",
-  "paliers_quantites": [2, 3],
-  "_note_paliers_quantites": "05/12/2026 (Amine) : prix dégressifs bol (bundelprijzen) pour 2 et 3 pièces : l'économie d'envoi et d'emballage d'un colis commun est rendue au client, le net par pièce reste celui d'une pièce seule (≥ 7 €)."
+ "rituals_magasin": {
+  "8719134179873": "2026-12-12",
+  "8719134198546": "2026-12-12",
+  "8719134205756": "2026-12-12",
+  "8719134135459": "2026-12-12",
+  "8719134136746": "2026-12-12",
+  "8719134149562": "2026-12-12",
+  "8719134153903": "2026-12-12",
+  "8719134159479": "2026-12-12",
+  "8719134194746": "2026-12-12",
+  "8719134199918": "2026-12-12",
+  "8719134200522": "2026-12-12",
+  "8719134205725": "2026-12-12",
+  "8719134213423": "2026-12-12",
+  "8719134221183": "2026-12-12",
+  "8719134223811": "2026-12-12"
+ },
+ "_note_rituals_magasin": "05/12/2026 (Amine) : produits Rituals en rupture sur le site mais vérifiés en stock en boutique (vérification à la main, bouton « disponibilité en boutique ») : vendus sur bol jusqu'à la date indiquée (7 jours).",
+ "paliers_quantites": [
+  2,
+  3
+ ],
+ "_note_paliers_quantites": "05/12/2026 (Amine) : prix dégressifs bol (bundelprijzen) pour 2 et 3 pièces : l'économie d'envoi et d'emballage d'un colis commun est rendue au client, le net par pièce reste celui d'une pièce seule (≥ 7 €).",
+ "marques_exclues": [
+  "Azzaro"
+ ],
+ "_note_marques_exclues": "09/12/2026 (Amine) : marques qu'on ne peut pas vendre sur bol (accès refusé par bol). Jamais mises en vente, offres existantes passées à stock 0."
 }

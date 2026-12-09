@@ -53,8 +53,11 @@ def selection(decisions, cfg):
     sel = cfg.get("selection", {})
     ecart = float(sel.get("plus_cher_ecart_max", 0.10))
     out = {}
+    exclues = {m.lower() for m in cfg.get("marques_exclues", [])}  # 09/12/2026 (Amine) : marques que bol nous refuse
     for e, d in decisions.items():
         if e in set(cfg.get("ean_exclus", [])) or not d.get("prix") or not d.get("stock"):
+            continue
+        if (d.get("marque") or "").lower() in exclues:
             continue
         dec = d.get("decision") or ""
         if not dec.startswith("oui"):
