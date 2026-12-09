@@ -825,6 +825,22 @@ def synchro(essai=False):
             resume += " · Black Friday : %d fiches" % n_bf
     except Exception as e:
         resume += " · Black Friday : erreur (%s)" % e.__class__.__name__
+    try:  # 09/12/2026 (Amine) : formats retirés (config « formats_retires ») encore présents sur une fiche → supprimés
+        n_ret = 0
+        for ean in reglage("formats_retires", []) or []:
+            vs = s.gql("""query($q: String!) { productVariants(first: 10, query: $q) { nodes { id barcode
+                         product { id variantsCount { count } } } } }""", {"q": "barcode:%s" % ean})["productVariants"]["nodes"]
+            for v in vs:
+                if str(v.get("barcode") or "").lstrip("0") != str(ean).lstrip("0") or v["product"]["variantsCount"]["count"] < 2:
+                    continue  # jamais la dernière variante d'une fiche
+                e = s.gql("""mutation($p: ID!, $v: [ID!]!) { productVariantsBulkDelete(productId: $p, variantsIds: $v) {
+                         userErrors { field message } } }""", {"p": v["product"]["id"], "v": [v["id"]]})["productVariantsBulkDelete"]["userErrors"]
+                erreurs += bool(e)
+                n_ret += not e
+        if n_ret:
+            resume += " · %d format(s) retiré(s)" % n_ret
+    except Exception as e:
+        resume += " · formats retirés : erreur (%s)" % e.__class__.__name__
     ligne_journal("OK %s · %d erreur(s) · %d s" % (resume, erreurs, time.time() - debut))
     return 0 if not erreurs else 1
 
