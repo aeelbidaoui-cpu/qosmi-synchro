@@ -9,7 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shopify_api import Shopify
 s = Shopify()
-Q = """query($h: String!) { productByHandle(handle: $h) { id title variants(first: 50) { nodes { id title position availableForSale media(first: 1) { nodes { id } } } }
+Q = """query($h: String!) { productByHandle(handle: $h) { id title variants(first: 50) { nodes { id title barcode position availableForSale media(first: 1) { nodes { id } } } }
   media(first: 30) { nodes { id } } } }"""
 MP = """mutation($p: ID!, $m: [MoveInput!]!) { productReorderMedia(id: $p, moves: $m) { mediaUserErrors { field message } } }"""
 M = """mutation($p: ID!, $pos: [ProductVariantPositionInput!]!) { productVariantsBulkReorder(productId: $p, positions: $pos) {
@@ -21,7 +21,7 @@ for item in [x.strip() for x in (os.environ.get("FICHE") or "").split(";") if x.
     if not p:
         print("%s : fiche introuvable" % h); continue
     vs = sorted(p["variants"]["nodes"], key=lambda v: v["position"])
-    print("%s — avant : %s" % (p["title"], " / ".join("%d. %s%s" % (v["position"], v["title"], "" if v["availableForSale"] else " (épuisé)") for v in vs)))
+    print("%s — avant : %s" % (p["title"], " / ".join("%d. %s [%s]%s" % (v["position"], v["title"], v.get("barcode") or "", "" if v["availableForSale"] else " (épuisé)") for v in vs)))
     c = [v for v in vs if v["title"].lower().startswith(fmt.lower())]
     c.sort(key=lambda v: (not v["availableForSale"], "testeur" in v["title"].lower(), "bon plan" in v["title"].lower()))
     if not c:
