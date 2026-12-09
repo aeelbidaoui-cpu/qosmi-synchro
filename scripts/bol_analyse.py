@@ -470,6 +470,7 @@ def decider_tout(cfg, refs, marche, bol=None):
         decisions[e]["marche_connu"] = bool(kbs or (m or {}).get("bornes") or d.get("etoiles"))
         decisions[e]["nom"] = ref["nom"]
         decisions[e]["marque"] = ref.get("marque", "")
+        decisions[e]["ean"] = e  # 09/12/2026 : pour le délai 24 h des Rituals vus en magasin (bol_publier.delai_de)
         if ref.get("propre"):
             decisions[e]["propre"] = ref["propre"]
         decisions[e]["fournisseur"] = ref.get("source") or 1  # 18/11/2026 : où commander (1 = catalogue, 2 = Bons plans, 3 = boutique de la marque, 4 = fournisseur 4, 5 = 3e grossiste)

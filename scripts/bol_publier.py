@@ -153,6 +153,13 @@ def delai_de(d, cfg):
     tout le reste au délai le plus long."""
     if (d or {}).get("propre"):  # 09/12/2026 : stock propre au dépôt (config « stock_propre »)
         return d["propre"]
+    if (d or {}).get("fournisseur") == 3:
+        # 09/12/2026 (Amine) : Rituals vu en stock au magasin Westland (vérifié à la main) → « voor 12u besteld, morgen in
+        # huis » jusqu'à la date donnée ; config « rituals_24h » {EAN: AAAA-MM-JJ}. Ensuite retour au délai Rituals normal.
+        r24 = cfg.get("rituals_24h") or {}
+        fin = r24.get(str((d or {}).get("ean") or "")) or r24.get(str((d or {}).get("ean") or "").lstrip("0"))
+        if fin and time.strftime("%Y-%m-%d") <= fin:
+            return "24uurs-12"
     if (d or {}).get("fournisseur") == 3 and cfg.get("rituals_delai_livraison"):
         return cfg["rituals_delai_livraison"]
     return cfg.get("delai_livraison", "1-8d")
