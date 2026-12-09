@@ -93,15 +93,18 @@ def main():
     from bol_api import Bol
     bol = None if essai else Bol()
     stats, refus, envois = collections.Counter(), collections.Counter(), {}
+    exemples = collections.defaultdict(list)
     for e in cibles:
         d = dec.get(e.lstrip("0")) or {}
         nom, marque = d.get("nom") or "", d.get("marque") or ""
         a = analyser(nom, marque) if nom else None
         if not a:
             stats["nom inconnu, testeur, coffret ou échantillon"] += 1
+            exemples["sautés"].append(nom or "(sans nom) " + e)
             continue
         if not a["cat"]:
             stats["type de parfum non reconnu"] += 1
+            exemples["type"].append(nom)
             continue
         f = fabricant_pour(marque, nom, fab)
         fa = [x for x in attributs(dict(f, inci=None)) if x["id"].startswith("Manufacturer")] if f else []
@@ -154,6 +157,8 @@ def main():
         json.dump(envois, open(os.path.join(RAPPORTS, "bol_parfums_fiches.json"), "w", encoding="utf-8"), ensure_ascii=False)
     for k, n in sorted(stats.items(), key=lambda kv: -kv[1]):
         print("  %-45s %5d" % (k, n))
+    for k, l in exemples.items():
+        print("Exemples %s : %s" % (k, " | ".join(l[:25])), flush=True)
     for k, n in refus.most_common(8):
         print("  refus × %d : %s" % (n, k))
 
