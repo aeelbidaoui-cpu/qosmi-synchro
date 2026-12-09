@@ -107,9 +107,12 @@ def entree_complete(p, existante, lieu_id, statut):
             var.pop("inventoryQuantities", None)  # le stock passe par inventorySetQuantities
     noms = [o["name"] for o in inp["productOptions"]]
     pris = {tuple((x["optionName"], x["name"]) for x in var["optionValues"]) for var in inp["variants"]}
+    retires = {str(e).lstrip("0") for e in reglage("formats_retires", []) or []}
     for sku, v in par_sku.items():
         if sku in cibles:
             continue
+        if re.sub(r"\D", "", sku.split("-", 1)[-1]).lstrip("0") in retires:
+            continue  # 09/12/2026 : format retiré à la demande d'Amine → absent du productSet, donc enlevé de la fiche
         ov = {o["name"]: o["value"] for o in v.get("selectedOptions", [])}
         if any(n not in noms for n in ov):
             continue  # ancien format sans correspondance d'option
@@ -445,6 +448,14 @@ def synchro(essai=False):
             p["variantes"] = [v for v in p["variantes"] if not v.get("bon_plan")]
             p["tags"] = ", ".join(t for t in p["tags"].split(", ") if t != "bon-plan")
         sv.BILAN_BONS_PLANS = sv.BILAN_SUR_COMMANDE = None
+    # 09/12/2026 (Amine : « ne propose pas le 10 ml » sur Good Girl) : config/site.json → « formats_retires » [EAN] :
+    # ce format n'est plus proposé sur sa fiche. Exception voulue à « format disparu = gardé à stock 0 » : la variante
+    # est retirée de la fiche (voir entree_complete), le reste de la fiche ne change pas.
+    retires = {str(e).lstrip("0") for e in reglage("formats_retires", []) or []}
+    if retires:
+        for p in produits:
+            p["variantes"] = [v for v in p["variantes"] if str(v.get("ean") or "").lstrip("0") not in retires]
+        produits = [p for p in produits if p["variantes"]]
     statut_nouv = reglage("statut_nouvelles_fiches", "DRAFT")
     sel = selection()
     statuts = []  # (id, statut) : fiches à afficher ou à masquer selon la sélection
