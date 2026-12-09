@@ -673,5 +673,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-20-mat-patchouli-1.jpg"
   ]
+ },
+ "21-pdj-kenzoworld": {
+  "meta": 46,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-11T12:30:00+01:00",
+  "date": "2026-12-11",
+  "creneau": "12:30",
+  "n": 51,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-21-pdj-kenzoworld-1.jpg"
+  ]
+ },
+ "22-pdj-bloom": {
+  "meta": 47,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-11T18:30:00+01:00",
+  "date": "2026-12-11",
+  "creneau": "18:30",
+  "n": 52,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-22-pdj-bloom-1.jpg"
+  ]
  }
 }
