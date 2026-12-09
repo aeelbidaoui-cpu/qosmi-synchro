@@ -103,13 +103,30 @@ def ajouter_stock_propre(refs):
     12 uur, morgen in huis »). config/bol.json → « stock_propre » {EAN: {stock, depuis, delai}}. Le coût reste celui du
     grossiste (pas de coût dans le dépôt public), sans part d'envoi d'achat (déjà payée). Non coupé par la pause des fêtes.
     Le stock restant est suivi par bol_publier (bol retire lui-même les pièces vendues)."""
-    sp = lire_json(CFG, {}).get("stock_propre") or {}
+    cfg = lire_json(CFG, {})
+    sp = cfg.get("stock_propre") or {}
+    # 09/12/2026 : un format peut disparaître de la liste du grossiste alors qu'on l'a au dépôt (Elie Saab 90 ml) →
+    # la dernière référence connue est gardée dans base/bol_paliers.json (« _refs_propres », en cache, jamais dans le dépôt) ;
+    # à défaut, un prix mis à la main (« prix_manuels ») suffit pour vendre la pièce.
+    chemin = os.path.join(BASE, "bol_paliers.json")
+    pal = lire_json(chemin, {}) or {}
+    memo = pal.setdefault("_refs_propres", {})
+    pm = cfg.get("prix_manuels") or {}
     for e, v in sp.items():
         if e.startswith("_"):
             continue
         e13 = e.lstrip("0").zfill(13)
         r = refs.get(e13)
-        if not r:
+        if r:
+            memo[e13] = {k: r.get(k) for k in ("achat", "nom", "marque", "source", "testeur", "abime")}
+        elif e13 in memo:
+            r = refs[e13] = dict(memo[e13], ean=e13, stock=0)
+            print("stock propre %s : plus chez les grossistes, dernière référence connue gardée" % e13, flush=True)
+        elif pm.get(e13) or pm.get(e13.lstrip("0")):
+            r = refs[e13] = {"ean": e13, "achat": 0.0, "stock": 0, "testeur": False, "abime": False,
+                             "nom": v.get("nom") or "", "marque": v.get("marque") or "", "source": 1}
+            print("stock propre %s : plus chez les grossistes, vendu au prix mis à la main" % e13, flush=True)
+        else:
             print("stock propre %s : inconnu chez les grossistes (pas de coût), non mis en vente" % e13, flush=True)
             continue
         r["stock"] = int(v.get("stock", 0))
@@ -117,6 +134,12 @@ def ajouter_stock_propre(refs):
         r["reglages"] = dict(r.get("reglages") or {}, envoi_fournisseur_eur=0.0)
     if sp:
         print("stock propre : %d référence(s)" % len([e for e in sp if not e.startswith("_")]), flush=True)
+        try:
+            os.makedirs(BASE, exist_ok=True)
+            with open(chemin, "w", encoding="utf-8") as f:
+                json.dump(pal, f, ensure_ascii=False)
+        except OSError:
+            pass
 
 
 def pause_fetes(refs):
