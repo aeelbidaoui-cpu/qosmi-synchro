@@ -33,7 +33,8 @@
     "actif": true,
     "en_ligne": true,
     "_note_en_ligne": "false = calculé seulement en essai (feu vert d'Amine attendu) ; true = options envoyées sur le site à chaque passage.",
-    "majoration_pct": 0.02,
+    "majoration_pct": 0.0,
+    "_note_majoration": "09/12/2026 (Amine) : remise de 2 % toujours accordée et déjà comprise dans le prix de la liste → plus de majoration.",
     "envoi_eur": 3,
     "benefice_eur": 10,
     "benefice_min_eur": 10,
@@ -42,8 +43,8 @@
     "delai_fr": "3 à 8 jours ouvrables",
     "delai_nl": "3 tot 8 werkdagen",
     "_note": "Décisions d'Amine du 14/11/2026 : option « Bon plan » (2e grossiste, commandes 1 fois par semaine (20/11 ; avant : lundis et jeudis), minimum 300 €, port 13 € par commande). Prix client = (achat + 2 %) + 3 € d'envoi + frais Shopify Payments + 10 € de bénéfice, × 1,21, arrondi au ,90 ; si l'écart avec la livraison normale est < 3 €, on descend jusqu'à 3 € sous le prix normal sans passer sous 5 € net ; pas d'option si elle n'est pas au moins 1 € moins chère. Proposée dès 1 pièce ; à 0 elle disparaît. Délai affiché sur la fiche (theme_rk/assets/qk-bonplan.js) et la collection (scripts/bons_plans.py).",
-    "achat_min_ht": 0,
-    "_note_achat_min": "09/12/2026 (Amine) : seuil retiré temporairement, toutes les offres remises (site et bol) ; remettre 100 ensuite. 08/12/2026 (Amine) : minimum de commande Trista de 300 € trop compliqué → sur le site et sur bol, seuls les produits Trista à 100 € HT ou plus (prix d'achat) restent proposés ; en dessous : stock 0 (épuisé, jamais masqué). Les commandes déjà reçues sont honorées. 0 = pas de seuil."
+    "achat_min_ht": 100,
+    "_note_achat_min": "09/12/2026 soir : seuil de 100 € remis. 09/12/2026 (Amine) : seuil retiré temporairement. 08/12/2026 (Amine) : minimum de commande Trista de 300 € trop compliqué → sur le site et sur bol, seuls les produits Trista à 100 € HT ou plus (prix d'achat) restent proposés ; en dessous : stock 0 (épuisé, jamais masqué). Les commandes déjà reçues sont honorées. 0 = pas de seuil."
   },
   "black_friday": {
     "actif": false,
