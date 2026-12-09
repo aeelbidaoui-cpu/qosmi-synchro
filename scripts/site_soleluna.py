@@ -306,8 +306,8 @@ def fiche(l, r, photos):
     if abime:
         d_fr += "Boîte d'origine abîmée : le produit lui-même est neuf et intact. "
         d_nl += "Originele doos beschadigd: het product zelf is nieuw en onbeschadigd. "
-    d_fr += "Produit authentique, neuf. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France."
-    d_nl += "Origineel en nieuw product. Levering in België, Nederland, Luxemburg en Frankrijk."
+    d_fr += "Produit authentique, neuf. Livraison à domicile offerte en Belgique."
+    d_nl += "Origineel en nieuw product. Gratis levering aan huis in België."
     t_fr, t_nl = re.sub(r"\s+", " ", t_fr).replace(" ,", ","), re.sub(r"\s+", " ", t_nl)
     achat = nombre(l.get("PRICE"))
     ean = re.sub(r"\D", "", l.get("EAN") or "")

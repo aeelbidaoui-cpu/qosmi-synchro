@@ -34,15 +34,8 @@ PAGES_EN = {
 <p>3.6 The invoice is sent by email. Products remain our property until full payment.</p>
 
 <h2>4. Delivery</h2>
-<p>4.1 We deliver to <strong>Belgium</strong>, the <strong>Netherlands</strong>, <strong>Luxembourg</strong> and <strong>France</strong>. Delivery costs per order, including VAT:</p>
-<ul>
-<li><strong>Belgium</strong>: Mondial Relay pick-up point free; home delivery €6.95;</li>
-<li><strong>Netherlands</strong>: Mondial Relay pick-up point free;</li>
-<li><strong>Luxembourg</strong>: Mondial Relay pick-up point free; home delivery €12.95;</li>
-<li><strong>France</strong>: Mondial Relay pick-up point free; home delivery €12.95.</li>
-</ul>
-<p>A parcel for pick-up point delivery is left at the Mondial Relay pick-up point closest to the delivery address provided.</p>
-<p>4.2 Delivery time: in Belgium, 7 to 12 working days to a pick-up point and 5 to 10 to your door; in the Netherlands, Luxembourg and France, 8 to 13 working days to a pick-up point and 7 to 12 to your door, from your order (2 to 5 working days in Belgium and 3 to 6 elsewhere for items we hold in stock). The latest delivery date is shown on each product page. Orders placed after 20 December ship after the holidays. Unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>
+<p>4.1 We deliver only within <strong>Belgium</strong>, to your door, by bpost. Delivery is free.</p>
+<p>4.2 Delivery time: 5 to 10 working days from your order (2 to 5 working days for items we hold in stock). The latest delivery date is shown on each product page. Orders placed after 20 December ship after the holidays. Unless another time has been agreed, delivery takes place no later than 30 days after the contract is concluded. As soon as the parcel ships, you receive an email with the tracking link.</p>
 <p>4.3 If delivery is late beyond the agreed time, you may ask us to deliver within a reasonable additional period; failing that, you may cancel the order and be refunded without delay.</p>
 <p>4.4 The parcel is handed over by a carrier with tracking, at the address you provide. Please check it carefully: a parcel returned because of a wrong address or not collected may be re-sent for new delivery costs.</p>
 <p>4.5 The risk of loss or damage passes to you when you, or a person you designate other than the carrier, take physical possession of the parcel. A visibly damaged parcel should, where possible, be refused or accepted with reservations, and reported to us quickly with photos.</p>
@@ -74,22 +67,11 @@ PAGES_EN = {
         "handle_en": "shipping", "titre_en": "Shipping",
         "en": """
 <figure class="qk-page-image"><img src="{img_livraison_colis}" alt="Qosmi parcels in kraft cardboard ready to ship" width="2400" height="1018" loading="eager" style="width:100%;height:auto;border-radius:12px"></figure>
-<p><strong>We deliver to 4 European countries: free to a Mondial Relay pick-up point, paid delivery to your door.</strong> With pick-up point delivery, the parcel is left at the pick-up point closest to your address.</p>
-<table>
-<thead><tr><th>Country</th><th>Pick-up point</th><th>Home delivery</th></tr></thead>
-<tbody>
-<tr><td>Belgium</td><td>Free</td><td>€6.95</td></tr>
-<tr><td>Netherlands</td><td>Free</td><td>–</td></tr>
-<tr><td>Luxembourg</td><td>Free</td><td>€12.95</td></tr>
-<tr><td>France</td><td>Free</td><td>€12.95</td></tr>
-</tbody>
-</table>
-<p>Prices include VAT, per order.</p>
+<p><strong>We deliver in Belgium, to your door, by bpost. Delivery is free.</strong></p>
 <h2>Delivery times</h2>
 <ul>
-<li><strong>Belgium</strong>: 7 to 12 working days to a pick-up point, 5 to 10 to your door.</li>
-<li><strong>Netherlands, Luxembourg, France</strong>: 8 to 13 working days to a pick-up point, 7 to 12 to your door.</li>
-<li>Items we hold in stock: 2 to 5 working days in Belgium, 3 to 6 in the other countries.</li>
+<li>5 to 10 working days.</li>
+<li>Items we hold in stock: 2 to 5 working days.</li>
 </ul>
 <p>Delivery times are counted in working days from your order. <strong>The latest delivery date is shown on each product page.</strong></p>
 <p><strong>Holiday season</strong>: last orders on Sunday 13 December, until midnight. From 14 December to 3 January the shop is closed and takes no new orders. Orders reopen on Monday 4 January 2027.</p>

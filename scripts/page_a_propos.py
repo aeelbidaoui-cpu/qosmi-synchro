@@ -13,13 +13,12 @@ T = {
  "fr": ("a-propos", "À propos de Qosmi", """
 <p><strong>Qosmi est une parfumerie en ligne belge.</strong> Elle vend des parfums de marque, de niche et arabes, 100&nbsp;% authentiques et neufs, de plus de 100&nbsp;maisons : Creed, Xerjoff, Parfums de Marly, Maison Francis Kurkdjian, Tom Ford, Chanel, Dior, Lattafa, Armaf et bien d'autres.</p>
 <h2>Qui sommes-nous ?</h2>
-<p>Qosmi est la boutique de parfums de <strong>Deway BV</strong>, société belge (numéro d'entreprise et TVA BE&nbsp;1040.851.867). Le site qosmi.be existe en français, en néerlandais et en anglais ; qosmi.nl est la version pour les Pays-Bas. Qosmi vend aussi sur bol.com.</p>
+<p>Qosmi est la boutique de parfums de <strong>Deway BV</strong>, société belge (numéro d'entreprise et TVA BE&nbsp;1040.851.867). Le site qosmi.be existe en français, en néerlandais et en anglais ; qosmi.nl est la version en néerlandais. Qosmi vend aussi sur bol.com.</p>
 <h2>Les parfums sont-ils authentiques ?</h2>
 <p>Oui. Tous les produits sont des originaux neufs, achetés auprès de distributeurs établis dans l'Union européenne, et vendus avec une facture. Qosmi ne vend ni copies ni parfums « inspirés de ». Les testeurs sont des parfums authentiques, avec leur bouchon : seul l'emballage, plus simple, change.</p>
 <h2>Livraison</h2>
 <ul>
-<li>Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.</li>
-<li>Belgique : point relais Mondial Relay offert ; à domicile 6,95&nbsp;€.</li>
+<li>Livraison à domicile offerte en Belgique.</li>
 </ul>
 <p>Détails et délais : <a href="/pages/livraison">page Livraison</a>.</p>
 <h2>Paiement et retours</h2>
@@ -32,13 +31,12 @@ T = {
  "nl": ("over-qosmi", "Over Qosmi", """
 <p><strong>Qosmi is een Belgische online parfumerie.</strong> We verkopen merk-, niche- en Arabische parfums, 100&nbsp;% authentiek en nieuw, van meer dan 100&nbsp;huizen: Creed, Xerjoff, Parfums de Marly, Maison Francis Kurkdjian, Tom Ford, Chanel, Dior, Lattafa, Armaf en vele andere.</p>
 <h2>Wie zijn we?</h2>
-<p>Qosmi is de parfumwinkel van <strong>Deway BV</strong>, een Belgisch bedrijf (ondernemings- en btw-nummer BE&nbsp;1040.851.867). qosmi.be bestaat in het Frans, het Nederlands en het Engels; qosmi.nl is de versie voor Nederland. Qosmi verkoopt ook op bol.com.</p>
+<p>Qosmi is de parfumwinkel van <strong>Deway BV</strong>, een Belgisch bedrijf (ondernemings- en btw-nummer BE&nbsp;1040.851.867). qosmi.be bestaat in het Frans, het Nederlands en het Engels; qosmi.nl is de Nederlandstalige versie. Qosmi verkoopt ook op bol.com.</p>
 <h2>Zijn de parfums echt?</h2>
 <p>Ja. Alle producten zijn nieuwe originelen, gekocht bij distributeurs in de Europese Unie, en worden met een factuur verkocht. Qosmi verkoopt geen kopieën of parfums « geïnspireerd op ». Testers zijn echte parfums, met hun dop: alleen de verpakking is eenvoudiger.</p>
 <h2>Levering</h2>
 <ul>
-<li>Levering in België, Nederland, Luxemburg en Frankrijk.</li>
-<li>België: Mondial Relay-afhaalpunt gratis; thuislevering 6,95&nbsp;€.</li>
+<li>Gratis levering aan huis in België.</li>
 </ul>
 <p>Details en levertijden: <a href="/nl/pages/levering">pagina Levering</a>.</p>
 <h2>Betalen en retourneren</h2>
@@ -51,13 +49,12 @@ T = {
  "en": ("about-qosmi", "About Qosmi", """
 <p><strong>Qosmi is a Belgian online perfumery.</strong> It sells designer, niche and Arabic fragrances, 100&nbsp;% authentic and new, from more than 100&nbsp;houses: Creed, Xerjoff, Parfums de Marly, Maison Francis Kurkdjian, Tom Ford, Chanel, Dior, Lattafa, Armaf and many more.</p>
 <h2>Who we are</h2>
-<p>Qosmi is the fragrance shop of <strong>Deway BV</strong>, a Belgian company (company and VAT number BE&nbsp;1040.851.867). qosmi.be is available in French, Dutch and English; qosmi.nl is the version for the Netherlands. Qosmi also sells on bol.com.</p>
+<p>Qosmi is the fragrance shop of <strong>Deway BV</strong>, a Belgian company (company and VAT number BE&nbsp;1040.851.867). qosmi.be is available in French, Dutch and English; qosmi.nl is the Dutch-language version. Qosmi also sells on bol.com.</p>
 <h2>Are the fragrances authentic?</h2>
 <p>Yes. Every product is a new original, bought from distributors established in the European Union, and sold with an invoice. Qosmi sells no copies and no "inspired by" fragrances. Testers are authentic fragrances, with their cap: only the packaging is simpler.</p>
 <h2>Delivery</h2>
 <ul>
-<li>Delivery to Belgium, the Netherlands, Luxembourg and France.</li>
-<li>Belgium: Mondial Relay pickup point free; home delivery €6.95.</li>
+<li>Free home delivery in Belgium.</li>
 </ul>
 <h2>Payment and returns</h2>
 <p>Secure payment by Bancontact, card or Apple Pay. You have 14 days after delivery to change your mind. Damaged product or our mistake: replacement or refund, at our cost.</p>
@@ -67,9 +64,9 @@ T = {
 <p>Email: <a href="mailto:contact@qosmi.be">contact@qosmi.be</a> · WhatsApp: <a href="{WA}">+32 465 43 63 29</a> · Reply within 2 working days. Instagram: <a href="https://www.instagram.com/qosmi.be">@qosmi.be</a>.</p>
 """.replace("{WA}", WA)),
 }
-SEO = {"fr": "Qosmi, parfumerie en ligne belge (Deway BV) : parfums authentiques de plus de 100 maisons, livraison en Belgique, aux Pays-Bas, au Luxembourg et en France.",
-       "nl": "Qosmi, Belgische online parfumerie (Deway BV): echte parfums van meer dan 100 huizen, levering in België, Nederland, Luxemburg en Frankrijk.",
-       "en": "Qosmi, Belgian online perfumery (Deway BV): authentic fragrances from 100+ houses, delivery to Belgium, the Netherlands, Luxembourg and France."}
+SEO = {"fr": "Qosmi, parfumerie en ligne belge (Deway BV) : parfums authentiques de plus de 100 maisons, livraison à domicile offerte en Belgique.",
+       "nl": "Qosmi, Belgische online parfumerie (Deway BV): echte parfums van meer dan 100 huizen, gratis levering aan huis in België.",
+       "en": "Qosmi, Belgian online perfumery (Deway BV): authentic fragrances from 100+ houses, free home delivery in Belgium."}
 
 
 INTERDITS = ["soleluna", "wholesale", "grossiste", "groothandel", "deloox", "qogita", "brasty", "trista", "marge", "margin", "ijsbergstraat", "dupe"]

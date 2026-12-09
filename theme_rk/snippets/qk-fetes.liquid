@@ -37,21 +37,21 @@
       <li><strong>Gesloten</strong> van 14 december tot 3 januari: geen nieuwe bestellingen</li>
       <li><strong>Weer open</strong> op maandag 4 januari 2027</li>
     </ul>
-    <p class="qk-pop__texte">{% if qk_pause %}Je kunt de parfums bekijken en in je favorieten bewaren (hartje). Bestellen kan weer vanaf 4 januari.{% else %}Bestellingen tot en met 13 december worden normaal verwerkt en verzonden. Levering in een afhaalpunt is gratis.{% endif %}</p>
+    <p class="qk-pop__texte">{% if qk_pause %}Je kunt de parfums bekijken en in je favorieten bewaren (hartje). Bestellen kan weer vanaf 4 januari.{% else %}Bestellingen tot en met 13 december worden normaal verwerkt en verzonden. De levering aan huis is gratis.{% endif %}</p>
     {%- elsif qk_en -%}
     <ul class="qk-fetes__dates">
       <li><strong>Last orders</strong>: Sunday 13 December, until midnight</li>
       <li><strong>Closed</strong> from 14 December to 3 January: no new orders</li>
       <li><strong>Back</strong> on Monday 4 January 2027</li>
     </ul>
-    <p class="qk-pop__texte">{% if qk_pause %}You can browse the fragrances and save them to your favourites (heart). Orders reopen on 4 January.{% else %}Orders placed until 13 December are processed and shipped as usual. Delivery to a pick-up point is free.{% endif %}</p>
+    <p class="qk-pop__texte">{% if qk_pause %}You can browse the fragrances and save them to your favourites (heart). Orders reopen on 4 January.{% else %}Orders placed until 13 December are processed and shipped as usual. Home delivery is free.{% endif %}</p>
     {%- else -%}
     <ul class="qk-fetes__dates">
       <li><strong>Dernières commandes</strong> : dimanche 13 décembre, jusqu'à minuit</li>
       <li><strong>Pause</strong> du 14 décembre au 3 janvier : aucune nouvelle commande</li>
       <li><strong>Retour</strong> le lundi 4 janvier 2027</li>
     </ul>
-    <p class="qk-pop__texte">{% if qk_pause %}Tu peux parcourir les parfums et les garder dans tes favoris (cœur). Les commandes reprennent le 4 janvier.{% else %}Les commandes passées jusqu'au 13 décembre sont préparées et envoyées normalement. La livraison en point relais est offerte.{% endif %}</p>
+    <p class="qk-pop__texte">{% if qk_pause %}Tu peux parcourir les parfums et les garder dans tes favoris (cœur). Les commandes reprennent le 4 janvier.{% else %}Les commandes passées jusqu'au 13 décembre sont préparées et envoyées normalement. La livraison à domicile est offerte.{% endif %}</p>
     {%- endif -%}
     <button type="button" class="qk-fetes__ok" data-qk-fetes-fermer>{% if qk_nl %}Begrepen{% elsif qk_en %}Got it{% else %}J'ai compris{% endif %}</button>
   </div>

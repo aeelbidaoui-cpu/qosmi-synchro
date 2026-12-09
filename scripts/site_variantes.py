@@ -161,8 +161,8 @@ def produit(lignes, r, photos, normaux_attente_auto=True):
         if abimes:
             d_fr += " Format « boîte abîmée » : boîte d'origine abîmée, le produit lui-même est neuf et intact."
             d_nl += " Formaat „beschadigde doos”: originele doos beschadigd, het product zelf is nieuw en onbeschadigd."
-        d_fr += " Produit authentique, neuf. Livraison en Belgique, aux Pays-Bas, au Luxembourg et en France."
-        d_nl += " Origineel en nieuw product. Levering in België, Nederland, Luxemburg en Frankrijk."
+        d_fr += " Produit authentique, neuf. Livraison à domicile offerte en Belgique."
+        d_nl += " Origineel en nieuw product. Gratis levering aan huis in België."
         d_fr = "<p>%s</p>" % html.escape(d_fr.strip(), quote=False)
         d_nl = "<p>%s</p>" % html.escape(d_nl.strip(), quote=False)
     t_fr, t_nl = re.sub(r"\s+", " ", t_fr).strip(), re.sub(r"\s+", " ", t_nl).strip()

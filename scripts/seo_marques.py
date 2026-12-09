@@ -97,13 +97,13 @@ def textes(marque, noms, liens=None):
         "meta_nl": coupe("Alle parfums van %s%s. Originele, nieuwe flacons, geleverd in heel België." % (marque, liste_nl)),
         # 22/11/2026 (Amine, version anglaise) : anglais pour les marchés hors Belgique / Pays-Bas
         "titre_en": titre("%s perfumes" % marque, ": "),
-        "meta_en": coupe("All %s fragrances%s. Genuine, brand-new bottles, delivered in Belgium, the Netherlands, Luxembourg and France." % (marque, liste_en)),
-        "corps_en": "<p>All %s fragrances at Qosmi%s. 100%% genuine, brand-new bottles, delivered in Belgium, the Netherlands, Luxembourg and France.</p>"
+        "meta_en": coupe("All %s fragrances%s. Genuine, brand-new bottles, with free home delivery in Belgium." % (marque, liste_en)),
+        "corps_en": "<p>All %s fragrances at Qosmi%s. 100%% genuine, brand-new bottles, with free home delivery in Belgium.</p>"
                     % (marque, (", including " + joli(noms, "and")) if noms else "") +
                     ('<div class="qk-suite">%s</div>' % extra_en if extra_en else ""),
-        "corps_fr": "<p>Tous les parfums %s chez Qosmi%s. Des flacons 100 %% authentiques et neufs, livrés en Belgique, aux Pays-Bas, au Luxembourg et en France.</p>" % (marque, (", dont " + joli(noms, "et")) if noms else "") +
+        "corps_fr": "<p>Tous les parfums %s chez Qosmi%s. Des flacons 100 %% authentiques et neufs, livrés à domicile partout en Belgique.</p>" % (marque, (", dont " + joli(noms, "et")) if noms else "") +
                     ('<div class="qk-suite">%s</div>' % extra_fr if extra_fr else ""),
-        "corps_nl": "<p>Alle parfums van %s bij Qosmi%s. 100%% originele, nieuwe flacons, geleverd in België, Nederland, Luxemburg en Frankrijk.</p>" % (marque, (", waaronder " + joli(noms, "en")) if noms else "") +
+        "corps_nl": "<p>Alle parfums van %s bij Qosmi%s. 100%% originele, nieuwe flacons, aan huis geleverd, overal in België.</p>" % (marque, (", waaronder " + joli(noms, "en")) if noms else "") +
                     ('<div class="qk-suite">%s</div>' % extra_nl if extra_nl else ""),
     }
 

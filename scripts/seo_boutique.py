@@ -62,8 +62,8 @@ COLLECTIONS = {  # handle: (titre SEO, méta, texte de la page) FR puis NL
 
 # 22/11/2026 (Amine, version anglaise) : accueil et collections principales en anglais (marchés hors Belgique / Pays-Bas)
 ACCUEIL["en"] = ("Qosmi – 100% authentic designer and niche fragrances",
-                 "Belgian online perfumery: Xerjoff, Creed, Chanel, Dior, Tom Ford and over 100 houses. Genuine, brand-new fragrances, delivered in Belgium, the Netherlands, Luxembourg and France.")
-DANS_9 = "delivered in Belgium, the Netherlands, Luxembourg and France"
+                 "Belgian online perfumery: Xerjoff, Creed, Chanel, Dior, Tom Ford and over 100 houses. Genuine, brand-new fragrances, with free home delivery in Belgium.")
+DANS_9 = "with free home delivery in Belgium"
 COLLECTIONS_EN = {
     "parfums": ("Designer and niche fragrances | Qosmi",
                 "All our fragrances for women, men and unisex: great houses and niche creators, 100%% authentic, %s." % DANS_9,
