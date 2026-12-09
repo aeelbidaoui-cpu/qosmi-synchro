@@ -151,6 +151,8 @@ def operateurs(bol, essai=False):
 def delai_de(d, cfg):
     """20/11/2026 (Amine) : Rituals (fournisseur 3, acheté en magasin le lendemain, envoyé le jour même) en 3-5 jours ;
     tout le reste au délai le plus long."""
+    if (d or {}).get("propre"):  # 09/12/2026 : stock propre au dépôt (config « stock_propre »)
+        return d["propre"]
     if (d or {}).get("fournisseur") == 3 and cfg.get("rituals_delai_livraison"):
         return cfg["rituals_delai_livraison"]
     return cfg.get("delai_livraison", "1-8d")
@@ -257,6 +259,10 @@ def main():
         st = bol.statut(pid, tours=40) if pid else {"status": "FAILURE", "errorMessage": "pas de suivi"}
         if st.get("status") == "SUCCESS":
             journal.append(("créée", e, voulues[e], st.get("entityId", "")))
+            if voulues[e].get("propre"):  # 09/12/2026 : lot de stock propre envoyé (voir la mise à jour du stock plus bas)
+                sp = cfg.get("stock_propre") or {}
+                lot = str((sp.get(e) or sp.get(e.lstrip("0")) or {}).get("depuis", ""))
+                paliers_envoyes.setdefault("_stock_propre", {})[e] = lot
             refus.pop(e, None)
         else:
             raison = st.get("errorMessage") or st.get("status") or "inconnue"
@@ -310,10 +316,20 @@ def main():
                     paliers_envoyes[e] = sig
                 journal.append(("prix mis à jour", e, d, "%.2f → %.2f%s" % (o["prix"], d["prix"],
                                 (" ; paliers " + ", ".join("%d × %.2f" % (n, p) for n, p in d["paliers"])) if d.get("paliers") else "")))
-            if o["stock"] != int(d["stock"]):
+            voulu = int(d["stock"])
+            if d.get("propre"):
+                # 09/12/2026 : stock propre. Le lot (« depuis ») est envoyé une fois ; ensuite bol retire lui-même les pièces
+                # vendues et on ne remonte jamais au-dessus de ce qu'il reste chez bol (sinon on vendrait des pièces parties).
+                lot = str(((cfg.get("stock_propre") or {}).get(e) or (cfg.get("stock_propre") or {}).get(ec) or {}).get("depuis", ""))
+                lots = paliers_envoyes.setdefault("_stock_propre", {})
+                if lots.get(e) == lot:
+                    voulu = min(voulu, o["stock"])
+                elif not essai:
+                    lots[e] = lot
+            if o["stock"] != voulu:
                 if not essai:
-                    bol.put("/retailer/offers/%s/stock" % o["offerId"], {"amount": int(d["stock"]), "managedByRetailer": False})
-                journal.append(("stock mis à jour", e, d, "%d → %d" % (o["stock"], int(d["stock"]))))
+                    bol.put("/retailer/offers/%s/stock" % o["offerId"], {"amount": voulu, "managedByRetailer": False})
+                journal.append(("stock mis à jour", e, d, "%d → %d" % (o["stock"], voulu)))
         elif o["stock"] > 0:
             if not essai:
                 bol.put("/retailer/offers/%s/stock" % o["offerId"], {"amount": 0, "managedByRetailer": False})

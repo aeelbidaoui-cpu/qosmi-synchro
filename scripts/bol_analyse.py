@@ -94,7 +94,29 @@ def references():
     if lire_json(CFG, {}).get("grossiste_3"):
         ajouter_grossiste_3(refs)
     pause_fetes(refs)
+    ajouter_stock_propre(refs)
     return refs
+
+
+def ajouter_stock_propre(refs):
+    """09/12/2026 (Amine) : pièces déjà achetées et rangées au dépôt, vendues sur bol avec un délai court (« besteld voor
+    12 uur, morgen in huis »). config/bol.json → « stock_propre » {EAN: {stock, depuis, delai}}. Le coût reste celui du
+    grossiste (pas de coût dans le dépôt public), sans part d'envoi d'achat (déjà payée). Non coupé par la pause des fêtes.
+    Le stock restant est suivi par bol_publier (bol retire lui-même les pièces vendues)."""
+    sp = lire_json(CFG, {}).get("stock_propre") or {}
+    for e, v in sp.items():
+        if e.startswith("_"):
+            continue
+        e13 = e.lstrip("0").zfill(13)
+        r = refs.get(e13)
+        if not r:
+            print("stock propre %s : inconnu chez les grossistes (pas de coût), non mis en vente" % e13, flush=True)
+            continue
+        r["stock"] = int(v.get("stock", 0))
+        r["propre"] = v.get("delai") or "24uurs-12"
+        r["reglages"] = dict(r.get("reglages") or {}, envoi_fournisseur_eur=0.0)
+    if sp:
+        print("stock propre : %d référence(s)" % len([e for e in sp if not e.startswith("_")]), flush=True)
 
 
 def pause_fetes(refs):
@@ -445,6 +467,8 @@ def decider_tout(cfg, refs, marche, bol=None):
         decisions[e]["marche_connu"] = bool(kbs or (m or {}).get("bornes") or d.get("etoiles"))
         decisions[e]["nom"] = ref["nom"]
         decisions[e]["marque"] = ref.get("marque", "")
+        if ref.get("propre"):
+            decisions[e]["propre"] = ref["propre"]
         decisions[e]["fournisseur"] = ref.get("source") or 1  # 18/11/2026 : où commander (1 = catalogue, 2 = Bons plans, 3 = boutique de la marque, 4 = fournisseur 4, 5 = 3e grossiste)
         b = (m or {}).get("bornes", {})
         lignes.append({"source": {2: "Trista", 3: "Rituals", 4: "source 4", 5: "source 5"}.get(ref.get("source"), "SoleLuna"),
