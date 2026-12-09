@@ -266,6 +266,9 @@ def ajouter_grossiste_2(refs):
     if pause_g2:
         print("grossiste 2 : en pause du %s au %s (fermeture du fournisseur)" % tuple(p), flush=True)
     sel = lire_json(os.path.join(RACINE, "config", "selection.json"), {})
+    # 09/12/2026 : un EAN de stock propre (déjà au dépôt) garde sa référence même à stock 0 ou sous 100 € : le prix
+    # d'achat sert au calcul, le stock vient de config « stock_propre » (ajouter_stock_propre)
+    propres = {e.lstrip("0").zfill(13) for e in (lire_json(CFG, {}).get("stock_propre") or {}) if not e.startswith("_")}
     ajoutes = 0
     for l in lignes:
         ean = re.sub(r"\D", "", l.get("ean") or "")
@@ -280,7 +283,7 @@ def ajouter_grossiste_2(refs):
             stock = 0
         if pause_g2:  # fermeture de fin d'année du grossiste 2 : rien ne peut partir à temps pour le délai bol
             stock = 0
-        if achat <= 0 or stock <= 0 or EXCLUS_BOL_G2.search(nom):
+        if achat <= 0 or (stock <= 0 and ean not in propres) or EXCLUS_BOL_G2.search(nom):
             continue
         old = refs.get(ean)
         achat_g2 = round(achat * (1 + maj), 2)
