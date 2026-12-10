@@ -30,7 +30,7 @@ FRAIS_PAIEMENT = (0.019, 0.25)           # Shopify Payments, estimation (pourcen
 EMBALLAGE = 0.60
 PORT_FOURNISSEUR = {"SoleLuna": 3.0, "Trista": 2.0, "Stock propre": 0.0}   # part du colis d'achat par article
 ENVOI_HT = {"BE": 3.22, "NL": 3.62, "LU": 3.62, "FR": 4.32, "ES": 5.72, "PT": 5.72, "IT": 5.72, "DE": 7.52, "PL": 7.52}
-DOMICILE_BE_HT = 5.87                    # bpost bpack 24h Pro, 7,10 € TTC (07/12/2026)
+DOMICILE_BE_HT = 7.10  # 10/12/2026 : bpost national exonéré de TVA                    # bpost bpack 24h Pro, 7,10 € TTC (07/12/2026)
 
 ROBOTS = [  # (fichier, nom, intervalle attendu en heures)
     ("synchro.yml", "Mise à jour du site", 1),

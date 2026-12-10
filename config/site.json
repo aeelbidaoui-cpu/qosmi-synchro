@@ -7,8 +7,8 @@
   "prix_provisoires": {
     "envoi_eur": 3,
     "emballage_eur": 0.6,
-    "envoi_client_eur": 5.87,
-    "_note_envoi_client": "09/12/2026 (Amine) : plus de Mondial Relay, Belgique seulement, livraison à domicile bpost (bpack 24h Pro, 7,10 € TTC = 5,87 € HT) OFFERTE au client, son coût est dans le prix de chaque parfum ; 10 € net minimum garantis. Avant : 07/12/2026 (Amine) : le point relais Mondial Relay est OFFERT au client et son coût est dans le prix de chaque parfum : 4,32 € HT par article (tarif France ≤ 1 kg, le plus cher des 4 pays ; BE 3,22, NL/LU 3,62), pour que le client paie tous les frais « de A à Z » et que les 10 € net restent garantis partout. Domicile : payé par le client au tarif actuel (BE 6,95, LU/FR 12,95). Avant (20/11) : 1,75 € HT, client payait 2,95 € en point relais.",
+    "envoi_client_eur": 7.1,
+    "_note_envoi_client": "10/12/2026 (Amine) : colis bpost national exonéré de TVA (panier bpost : TVA 0 €) → coût réel 7,10 € (+1 € de supplément fin d'année du 27/11 au 24/12), et non 5,87 € HT : envoi_client_eur = 7,10, soit environ +1,50 € TTC sur les prix calculés. 09/12/2026 (Amine) : plus de Mondial Relay, Belgique seulement, livraison à domicile bpost (bpack 24h Pro, 7,10 € TTC = 5,87 € HT) OFFERTE au client, son coût est dans le prix de chaque parfum ; 10 € net minimum garantis. Avant : 07/12/2026 (Amine) : le point relais Mondial Relay est OFFERT au client et son coût est dans le prix de chaque parfum : 4,32 € HT par article (tarif France ≤ 1 kg, le plus cher des 4 pays ; BE 3,22, NL/LU 3,62), pour que le client paie tous les frais « de A à Z » et que les 10 € net restent garantis partout. Domicile : payé par le client au tarif actuel (BE 6,95, LU/FR 12,95). Avant (20/11) : 1,75 € HT, client payait 2,95 € en point relais.",
     "marge_eur": 10,
     "marge_sans_concurrent_eur": 10,
     "tva": 0.21,
