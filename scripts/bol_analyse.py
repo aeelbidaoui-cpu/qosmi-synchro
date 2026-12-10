@@ -130,7 +130,7 @@ def ajouter_stock_propre(refs):
             print("stock propre %s : inconnu chez les grossistes (pas de coût), non mis en vente" % e13, flush=True)
             continue
         r["stock"] = int(v.get("stock", 0))
-        r["propre"] = v.get("delai") or "1-2d"
+        r["propre"] = v.get("delai") or "24uurs-12"
         r["reglages"] = dict(r.get("reglages") or {}, envoi_fournisseur_eur=0.0)
     if sp:
         print("stock propre : %d référence(s)" % len([e for e in sp if not e.startswith("_")]), flush=True)
