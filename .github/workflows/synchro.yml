@@ -147,11 +147,16 @@ jobs:
           path: stocklists/WHOLESALEFRAGRANCES
           key: etat-${{ github.run_id }}
 
+      # 10/12/2026 (audit) : l'état complet du catalogue (rapports/*.jsonl) contient le coût d'achat de chaque variante
+      # (inventoryItem.unitCost). Un artefact d'un dépôt public est téléchargeable par n'importe quel compte GitHub :
+      # on ne garde que les journaux texte, sans prix ni coûts.
       - name: Journal du passage
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: journal-${{ github.run_id }}
-          path: rapports/
+          path: |
+            rapports/*.log
+            rapports/*.txt
           retention-days: 7
           if-no-files-found: ignore
