@@ -247,6 +247,14 @@ def ajouter_rituals(refs):
         # jusqu'à la date notée (config/bol.json « rituals_magasin » : {EAN: "AAAA-MM-JJ"}, vérification à la main).
         if not stock and str((cfg.get("rituals_magasin") or {}).get(p["ean"], "")) >= time.strftime("%Y-%m-%d"):
             stock = 3
+        # 10/12/2026 (Amine) : « on vend uniquement et seulement ce qu'il y a au Westland ». Avec
+        # « rituals_westland_seulement », un Rituals n'est en vente que s'il a été vu en stock au magasin Westland
+        # (rituals_24h ou rituals_magasin, date non dépassée) ; le stock du site rituals.com ne compte plus.
+        if cfg.get("rituals_westland_seulement"):
+            auj = time.strftime("%Y-%m-%d")
+            vu = max(str((cfg.get("rituals_24h") or {}).get(p["ean"], "")),
+                     str((cfg.get("rituals_magasin") or {}).get(p["ean"], "")))
+            stock = 3 if vu >= auj else 0
         old = refs.get(p["ean"])
         if old and old["stock"] > 0 and not old.get("abime") and old["achat"] <= achat:
             continue

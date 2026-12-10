@@ -740,5 +740,7 @@
  "marques_exclues": [
   "Azzaro"
  ],
- "_note_marques_exclues": "09/12/2026 (Amine) : marques qu'on ne peut pas vendre sur bol (accès refusé par bol). Jamais mises en vente, offres existantes passées à stock 0."
+ "_note_marques_exclues": "09/12/2026 (Amine) : marques qu'on ne peut pas vendre sur bol (accès refusé par bol). Jamais mises en vente, offres existantes passées à stock 0.",
+ "rituals_westland_seulement": true,
+ "_note_rituals_westland_seulement": "10/12/2026 (Amine) : on ne vend sur bol que les Rituals vus en stock au magasin Westland (rituals_24h / rituals_magasin, jusqu'à la date notée). Le reste à stock 0. Jamais le magasin chaussée d'Ixelles."
 }
