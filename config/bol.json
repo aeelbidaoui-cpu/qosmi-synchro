@@ -556,38 +556,38 @@
   "7640233342893": {
    "stock": 3,
    "depuis": "2026-12-09b",
-   "delai": "24uurs-12",
+   "delai": "1-2d",
    "nom": "Elie Saab Le Parfum Eau de Parfum 90 ml",
    "marque": "Elie Saab"
   },
   "7640233340028": {
    "stock": 3,
    "depuis": "2026-12-09",
-   "delai": "24uurs-12"
+   "delai": "1-2d"
   },
   "3760310290733": {
    "stock": 1,
    "depuis": "2026-12-09",
-   "delai": "24uurs-15"
+   "delai": "1-2d"
   },
   "8719134220179": {
    "stock": 1,
    "depuis": "2026-12-09",
-   "delai": "24uurs-12",
+   "delai": "1-2d",
    "nom": "Rituals The Soulful Collection Gratitude Scented Candle 360 g",
    "marque": "Rituals"
   },
   "8719134220261": {
    "stock": 1,
    "depuis": "2026-12-09",
-   "delai": "24uurs-12",
+   "delai": "1-2d",
    "nom": "Rituals The Ritual of Hammam Scented Candle 290 g",
    "marque": "Rituals"
   },
   "8719134181326": {
    "stock": 1,
    "depuis": "2026-12-09",
-   "delai": "24uurs-12",
+   "delai": "1-2d",
    "nom": "Rituals The Soulful Collection Gratitude Refill Fragrance Sticks 500 ml",
    "marque": "Rituals"
   }
@@ -742,5 +742,7 @@
  ],
  "_note_marques_exclues": "09/12/2026 (Amine) : marques qu'on ne peut pas vendre sur bol (accès refusé par bol). Jamais mises en vente, offres existantes passées à stock 0.",
  "rituals_westland_seulement": true,
- "_note_rituals_westland_seulement": "10/12/2026 (Amine) : on ne vend sur bol que les Rituals vus en stock au magasin Westland (rituals_24h / rituals_magasin, jusqu'à la date notée). Le reste à stock 0. Jamais le magasin chaussée d'Ixelles."
+ "_note_rituals_westland_seulement": "10/12/2026 (Amine) : on ne vend sur bol que les Rituals vus en stock au magasin Westland (rituals_24h / rituals_magasin, jusqu'à la date notée). Le reste à stock 0. Jamais le magasin chaussée d'Ixelles.",
+ "rituals_24h_delai": "1-2d",
+ "_note_rituals_24h_delai": "10/12/2026 19 h 28 (Amine) : plus jamais « commandé avant 12 h, livré demain » sur bol ; stock Westland et stock propre en 1-2 jours."
 }

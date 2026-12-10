@@ -162,7 +162,7 @@ def delai_de(d, cfg):
         r24 = cfg.get("rituals_24h") or {}
         fin = r24.get(str((d or {}).get("ean") or "")) or r24.get(str((d or {}).get("ean") or "").lstrip("0"))
         if fin and time.strftime("%Y-%m-%d") <= fin:
-            return "24uurs-12"
+            return cfg.get("rituals_24h_delai") or "1-2d"  # 10/12/2026 (Amine) : plus de « voor 12u, morgen in huis » → 1-2 jours
     if (d or {}).get("fournisseur") == 3 and cfg.get("rituals_delai_livraison"):
         return cfg["rituals_delai_livraison"]
     return cfg.get("delai_livraison", "1-8d")
