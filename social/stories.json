@@ -454,5 +454,29 @@
   "zernio": "meta-45",
   "programme": "2026-12-08T18:00:00+01:00",
   "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-08-18h00.jpg"
+ },
+ "2026-12-10 11:00": {
+  "sorte": "du_jour",
+  "langue": "fr",
+  "titre": "Rasasi Shuhrah Pour Homme — Eau de Parfum pour homme",
+  "parfums": [
+   "rasasi-shuhrah-pour-homme-eau-de-parfum-pour-homme"
+  ],
+  "date": "2026-12-10",
+  "creneau": "11:00",
+  "zernio": "meta-50",
+  "programme": "2026-12-10T11:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-10-11h00.jpg"
+ },
+ "2026-12-10 18:00": {
+  "sorte": "info",
+  "langue": "fr",
+  "titre": "C'est quoi un testeur ?",
+  "parfums": [],
+  "date": "2026-12-10",
+  "creneau": "18:00",
+  "zernio": "meta-51",
+  "programme": "2026-12-10T18:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-10-18h00.jpg"
  }
 }

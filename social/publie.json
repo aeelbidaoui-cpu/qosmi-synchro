@@ -703,5 +703,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-22-pdj-bloom-1.jpg"
   ]
+ },
+ "23-bio-nagel": {
+  "meta": 48,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-12T12:30:00+01:00",
+  "date": "2026-12-12",
+  "creneau": "12:30",
+  "n": 53,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-23-bio-nagel-1.jpg"
+  ]
+ },
+ "24-conseil-pyramide": {
+  "meta": 49,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-12T18:30:00+01:00",
+  "date": "2026-12-12",
+  "creneau": "18:30",
+  "n": 54,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-24-conseil-pyramide-1.jpg"
+  ]
  }
 }

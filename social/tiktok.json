@@ -70,5 +70,11 @@
   "source": "22-pdj-bloom",
   "statut": "scheduled",
   "zernio": "6b187ee4d300f76f2b0e39b7"
+ },
+ "2026-12-12": {
+  "programme": "2026-12-12T19:00:00+01:00",
+  "source": "24-conseil-pyramide",
+  "statut": "scheduled",
+  "zernio": "6b19fb9c5a008246acab72e3"
  }
 }
