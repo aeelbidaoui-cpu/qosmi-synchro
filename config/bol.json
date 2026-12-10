@@ -742,7 +742,7 @@
  ],
  "_note_marques_exclues": "09/12/2026 (Amine) : marques qu'on ne peut pas vendre sur bol (accès refusé par bol). Jamais mises en vente, offres existantes passées à stock 0.",
  "rituals_westland_seulement": true,
- "_note_rituals_westland_seulement": "10/12/2026 (Amine) : on ne vend sur bol que les Rituals vus en stock au magasin Westland (rituals_24h / rituals_magasin, jusqu'à la date notée). Le reste à stock 0. Jamais le magasin chaussée d'Ixelles.",
+ "_note_rituals_westland_seulement": "10/12/2026 (Amine) : un Rituals n'est en vente sur bol que s'il est EN STOCK EN LIGNE sur rituals.com ET vu en stock au magasin Westland (rituals_24h / rituals_magasin, jusqu'à la date notée). Indisponible en ligne = stock 0 même s'il est à Westland (20 h 04). Jamais le magasin chaussée d'Ixelles. Le stock propre (stock_propre) n'est pas concerné.",
  "rituals_24h_delai": "1-2d",
  "_note_rituals_24h_delai": "10/12/2026 19 h 28 (Amine) : « que pour Rituals » : plus jamais « commandé avant 12 h, livré demain » pour les Rituals sur bol (Westland et stock propre Rituals) → 1-2 jours. Les autres stocks propres gardent leur délai."
 }

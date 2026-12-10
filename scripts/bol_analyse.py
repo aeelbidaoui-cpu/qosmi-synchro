@@ -254,7 +254,8 @@ def ajouter_rituals(refs):
             auj = time.strftime("%Y-%m-%d")
             vu = max(str((cfg.get("rituals_24h") or {}).get(p["ean"], "")),
                      str((cfg.get("rituals_magasin") or {}).get(p["ean"], "")))
-            stock = 3 if vu >= auj else 0
+            # 10/12/2026 20 h 04 (Amine) : indisponible en ligne = indisponible sur bol, même s'il est à Westland.
+            stock = 3 if (vu >= auj and p.get("dispo") == "InStock") else 0
         old = refs.get(p["ean"])
         if old and old["stock"] > 0 and not old.get("abime") and old["achat"] <= achat:
             continue
