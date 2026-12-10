@@ -125,7 +125,7 @@ def demande(o, mode, lieu, grammes):
     ET.SubElement(sh, "DeliveryMode", {"Mode": mode, "Location": lieu or ""})
     ET.SubElement(sh, "CollectionMode", {"Mode": "CCC", "Location": ""})
     p = ET.SubElement(ET.SubElement(sh, "Parcels"), "Parcel")
-    ET.SubElement(p, "Content").text = "PARFUM"
+    ET.SubElement(p, "Content").text = ""  # 10/12/2026 (Amine) : plus jamais rien dans « Contenu »
     for k, v in zip(("Length", "Width", "Depth"), CARTON):
         ET.SubElement(p, k, {"Value": str(v), "Unit": "cm"})
     ET.SubElement(p, "Weight", {"Value": str(grammes), "Unit": "gr"})
