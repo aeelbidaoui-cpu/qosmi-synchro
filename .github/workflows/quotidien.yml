@@ -4,6 +4,7 @@ name: Qosmi - fiches chaque jour
 # 1. photos du 4e grossiste : les nouvelles sont recadrées puis posées ;
 # 2. notes (profil) sur les fiches, pyramide (2e image, en anglais) pour les fiches nouvelles ou changées ;
 # 3. descriptions FR / NL / EN remises à jour avec les notes.
+# 11/12/2026 (Amine) : 0. les parfums des onglets « Favoris » de l'accueil changent chaque jour (scripts/favoris_jour.py).
 on:
   schedule:
     - cron: "29 2 * * *"   # chaque nuit vers 3 h 29 (heure belge d'hiver)
@@ -42,6 +43,9 @@ jobs:
           key: etat-${{ github.run_id }}
           restore-keys: etat-
       - run: pip install -q pillow numpy
+      - name: 0. Favoris de l'accueil du jour (Amine 11/12/2026 : pas toujours les mêmes parfums)
+        continue-on-error: true
+        run: python -u scripts/favoris_jour.py
       - name: 1. Photos du 4e grossiste (nouvelles) recadrées et posées
         continue-on-error: true
         run: |
