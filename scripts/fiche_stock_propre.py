@@ -12,7 +12,7 @@ FICHES = [{
     "handle": "essential-parfums-bois-imperial-eau-de-parfum-mixte",
     "vendor": "Essential Parfums", "type": "Parfums mixtes",
     "tags": ["Essential Parfums", "Parfums mixtes", "garder-en-ligne", "stock-propre"],
-    "ean": "3770010614630", "format": "100 ml", "prix": "90.00", "stock": 9,
+    "ean": "3770010614630", "format": "100 ml", "prix": "95.00", "stock": 9,  # 11/12/2026 (Amine) : 90 → 95 €
     "titre": {"fr": "Essential Parfums Bois Impérial — Eau de Parfum mixte",
               "nl": "Essential Parfums Bois Impérial — Eau de Parfum unisex",
               "en": "Essential Parfums Bois Impérial — Eau de Parfum unisex"},
@@ -53,6 +53,20 @@ def main():
     s = Shopify()
     lieu = sc.lieu(s)
     ok = "--appliquer" in sys.argv
+    if "--prix-seul" in sys.argv:
+        # 11/12/2026 : changer seulement le prix, sans remettre le stock de départ (--appliquer le remettrait à 9)
+        for f in FICHES:
+            v = s.gql('query($q: String!) { productVariants(first: 3, query: $q) { nodes { id price sku product { id } } } }',
+                      {"q": "sku:QD-" + f["ean"]})["productVariants"]["nodes"]
+            v = next((x for x in v if x["sku"] == "QD-" + f["ean"]), None)
+            if not v:
+                print("%s : variante QD-%s introuvable" % (f["handle"], f["ean"]))
+                continue
+            r = s.gql("""mutation($p: ID!, $v: [ProductVariantsBulkInput!]!) { productVariantsBulkUpdate(productId: $p, variants: $v) {
+                         productVariants { price } userErrors { message } } }""",
+                      {"p": v["product"]["id"], "v": [{"id": v["id"], "price": f["prix"]}]})["productVariantsBulkUpdate"]
+            print("%s : %s € → %s € %s" % (f["handle"], v["price"], f["prix"], r["userErrors"] or "ok"))
+        return
     for f in FICHES:
         ex = s.gql('query($q: String!) { products(first: 3, query: $q) { nodes { id handle status } } }',
                    {"q": "handle:" + f["handle"]})["products"]["nodes"]
