@@ -8,7 +8,7 @@ on:
       action:
         description: "simulation-marge, ean-detail ou rituals-bilan (lecture seule)"
         type: choice
-        options: [simulation-marge, ean-detail, rituals-bilan, catalogue-export]
+        options: [simulation-marge, ean-detail, rituals-bilan, catalogue-export, releve-eans]
         default: simulation-marge
       eans:
         description: "ean-detail : EAN séparés par des virgules"
@@ -33,7 +33,7 @@ concurrency:
 jobs:
   simulation:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 175  # releve-eans peut être long ; les autres actions finissent en quelques minutes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -79,6 +79,14 @@ jobs:
             PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
             K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
             openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/c.tgz -out /tmp/r.enc -pass file:/tmp/k && \
+            openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
+            echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
+          elif [ "${{ inputs.action }}" = "releve-eans" ]; then
+            # 11/12/2026 : relevé bol en direct d'EAN quelconques (config/eans_bol_releve.txt), sortie chiffrée, rien n'est publié
+            python -u scripts/bol_releve_eans.py && gzip -9 -c rapports/releve_eans.json > /tmp/c.gz && \
+            PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
+            K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/c.gz -out /tmp/r.enc -pass file:/tmp/k && \
             openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
             echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
           elif [ "${{ inputs.action }}" = "ean-detail" ]; then
