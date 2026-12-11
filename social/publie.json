@@ -733,5 +733,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-24-conseil-pyramide-1.jpg"
   ]
+ },
+ "25-pdj-habitrouge": {
+  "meta": 52,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-13T12:30:00+01:00",
+  "date": "2026-12-13",
+  "creneau": "12:30",
+  "n": 55,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-25-pdj-habitrouge-1.jpg"
+  ]
+ },
+ "26-mat-cannelle": {
+  "meta": 53,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-13T18:30:00+01:00",
+  "date": "2026-12-13",
+  "creneau": "18:30",
+  "n": 56,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-26-mat-cannelle-1.jpg"
+  ]
  }
 }

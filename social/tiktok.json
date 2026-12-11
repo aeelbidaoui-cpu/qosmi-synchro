@@ -76,5 +76,11 @@
   "source": "24-conseil-pyramide",
   "statut": "scheduled",
   "zernio": "6b19fb9c5a008246acab72e3"
+ },
+ "2026-12-13": {
+  "programme": "2026-12-13T19:00:00+01:00",
+  "source": "26-mat-cannelle",
+  "statut": "scheduled",
+  "zernio": "6b1b732a497cf495f3e4c886"
  }
 }
