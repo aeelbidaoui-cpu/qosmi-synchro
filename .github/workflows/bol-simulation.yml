@@ -8,7 +8,7 @@ on:
       action:
         description: "simulation-marge, ean-detail ou rituals-bilan (lecture seule)"
         type: choice
-        options: [simulation-marge, ean-detail, rituals-bilan, catalogue-export, releve-eans]
+        options: [simulation-marge, ean-detail, rituals-bilan, catalogue-export, releve-eans, factures-bol]
         default: simulation-marge
       eans:
         description: "ean-detail : EAN séparés par des virgules"
@@ -79,6 +79,14 @@ jobs:
             PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
             K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
             openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/c.tgz -out /tmp/r.enc -pass file:/tmp/k && \
+            openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
+            echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
+          elif [ "${{ inputs.action }}" = "factures-bol" ]; then
+            # 11/12/2026 : factures bol + spécifications depuis le début (lecture seule), sortie chiffrée
+            python -u scripts/bol_factures.py && gzip -9 -c rapports/bol_factures.json > /tmp/c.gz && \
+            PUB=config/cle_rapports.pem && if [ -n "$CLE_PUBLIQUE" ]; then printf '%b' "$CLE_PUBLIQUE" > /tmp/pub.pem && PUB=/tmp/pub.pem; fi && \
+            K=$(openssl rand -hex 32) && echo -n "$K" > /tmp/k && \
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/c.gz -out /tmp/r.enc -pass file:/tmp/k && \
             openssl pkeyutl -encrypt -pubin -inkey $PUB -in /tmp/k -out /tmp/k.enc && \
             echo "=== CLE_CHIFFREE" && base64 -w0 /tmp/k.enc && echo && echo "=== RAPPORT_CHIFFRE" && base64 -w 1000 /tmp/r.enc && echo && echo "=== FIN"
           elif [ "${{ inputs.action }}" = "releve-eans" ]; then
