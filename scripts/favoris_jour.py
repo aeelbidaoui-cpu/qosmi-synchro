@@ -13,7 +13,7 @@ Seul templates/index.json du thème publié est réécrit. Un passage de theme-r
   python3 scripts/favoris_jour.py           → écrit le choix du jour
   python3 scripts/favoris_jour.py --essai   → affiche le choix du jour sans rien écrire
 """
-import datetime, hashlib, os, sys
+import datetime, hashlib, os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
@@ -26,6 +26,8 @@ PAR_ONGLET = 24        # limite du réglage « produits » (product_list)
 AFFICHES = 12          # ce qui est poussé à la fin le lendemain (10 affichés + 2 de marge)
 SANS_FILTRE_MAISON = {"parfums-arabes", "coffrets"}
 COFFRETS = ("Coffrets", "Geschenksets")
+# onglet Coffrets : parfums seulement, pas les coffrets de soins (ex. Juvena masque yeux vu à l'essai du 11/12)
+SOINS = re.compile(r"mask|masque|cream|creme|serum|lifting|wrinkle|rides|skin|peau|moistur|cleans|lotion-visage|juvenance|epigen|shampoo|shampoing|make-up|maquillage|mascara|lipstick-set|nail")
 
 Q_COLL = """query($h: String!, $apres: String) { collectionByHandle(handle: $h) { products(first: 250, after: $apres) {
   nodes { handle vendor productType status featuredImage { width height } variants(first: 10) { nodes { availableForSale } } }
@@ -47,6 +49,8 @@ def candidats(s, handle, vedettes):
             if min(img.get("width") or 0, img.get("height") or 0) < mini:
                 continue
             if handle != "coffrets" and p.get("productType") in COFFRETS:
+                continue
+            if handle == "coffrets" and SOINS.search(p["handle"]):
                 continue
             if handle not in SANS_FILTRE_MAISON and vedettes and p["vendor"].strip().lower() not in vedettes:
                 continue
