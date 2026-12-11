@@ -66,6 +66,21 @@ def main():
         w.writeheader()
         w.writerows(lignes)
     print("Commandes des %d derniers jours : %d article(s) (détail chiffré)." % (jours, len(lignes)))
+    # 11/12/2026 (Amine : « depuis le début, combien ça m'a rapporté net ») : coût actuel des EAN demandés,
+    # ajouté au même fichier chiffré (commande = « EAN »), pour les ventes plus anciennes que l'API commandes.
+    extra = (os.environ.get("EANS") or "").split()
+    if extra:
+        with open(SORTIE, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, delimiter=";")
+            for ean in extra:
+                ref = refs.get(ean) or refs.get(ean.zfill(13)) or refs.get(ean.lstrip("0")) or {}
+                if not ref:
+                    w.writerow(["EAN", "", "", "", ean, "", "", "introuvable"])
+                    continue
+                c2 = regle.cfg_pour(ref, cfg)
+                w.writerow(["EAN", "", "", "", ean, ref.get("titre", ""), "", SOURCE.get(ref.get("source") or 1, "?"), "",
+                            ref["achat"], "", "", round(regle.cout_ht(ref["achat"], c2) - ref["achat"], 2)])
+        print("Coûts demandés : %d EAN." % len(extra))
 
 
 if __name__ == "__main__":

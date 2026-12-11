@@ -13,6 +13,9 @@ on:
       cle:
         description: "Clé publique RSA (PEM, \\n) ; vide = config/cle_rapports.pem"
         default: ""
+      eans:
+        description: "EAN dont on veut aussi le coût actuel (séparés par des espaces)"
+        default: ""
 
 concurrency:
   group: qosmi-bol-commandes
@@ -54,6 +57,7 @@ jobs:
           SOLELUNA_PASSWORD: ${{ secrets.SOLELUNA_PASSWORD }}
           TRISTA_URL: ${{ secrets.TRISTA_URL }}
           JOURS: ${{ inputs.jours }}
+          EANS: ${{ inputs.eans }}
           CLE_PUBLIQUE: ${{ inputs.cle }}
         run: |
           PUB=config/cle_rapports.pem
