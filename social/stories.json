@@ -478,5 +478,34 @@
   "zernio": "meta-51",
   "programme": "2026-12-10T18:00:00+01:00",
   "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-10-18h00.jpg"
+ },
+ "2026-12-12 11:00": {
+  "sorte": "duel",
+  "langue": "fr",
+  "titre": "Abercrombie & Fitch Naturally Fierce — Eau de Parfum pour femme / Issey Miyake L'Eau D'Issey Pour Homme Sport — Eau de Toilette pour homme",
+  "parfums": [
+   "abercrombie-fitch-naturally-fierce-eau-de-parfum-pour-femme",
+   "issey-miyake-l-eau-d-issey-pour-homme-sport-eau-de-toilette-pour-homme"
+  ],
+  "date": "2026-12-12",
+  "creneau": "11:00",
+  "zernio": "meta-56",
+  "programme": "2026-12-12T11:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-12-11h00.jpg"
+ },
+ "2026-12-12 18:00": {
+  "sorte": "famille",
+  "langue": "fr",
+  "titre": "rose",
+  "parfums": [
+   "thameen-regent-leather-extrait-de-parfum-mixte",
+   "histoires-de-parfums-1876-eau-de-parfum-pour-femme",
+   "kajal-jihan-eau-de-parfum-mixte"
+  ],
+  "date": "2026-12-12",
+  "creneau": "18:00",
+  "zernio": "meta-57",
+  "programme": "2026-12-12T18:00:00+01:00",
+  "img": "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-story-2026-12-12-18h00.jpg"
  }
 }

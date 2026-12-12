@@ -82,5 +82,11 @@
   "source": "26-mat-cannelle",
   "statut": "scheduled",
   "zernio": "6b1b732a497cf495f3e4c886"
+ },
+ "2026-12-14": {
+  "programme": "2026-12-14T19:00:00+01:00",
+  "source": "30-sel-derniere-minute",
+  "statut": "scheduled",
+  "zernio": "6b1cc369df03a4caf1ec6748"
  }
 }

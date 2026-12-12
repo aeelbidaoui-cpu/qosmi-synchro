@@ -763,5 +763,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-26-mat-cannelle-1.jpg"
   ]
+ },
+ "27-conseil-conserver": {
+  "meta": 54,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-14T12:30:00+01:00",
+  "date": "2026-12-14",
+  "creneau": "12:30",
+  "n": 57,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-27-conseil-conserver-1.jpg"
+  ]
+ },
+ "30-sel-derniere-minute": {
+  "meta": 55,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-14T18:30:00+01:00",
+  "date": "2026-12-14",
+  "creneau": "18:30",
+  "n": 30,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-30-sel-derniere-minute-1.jpg"
+  ]
  }
 }
