@@ -30,6 +30,12 @@ FRAIS_PAIEMENT = (0.019, 0.25)           # Shopify Payments, estimation (pourcen
 EMBALLAGE = 0.60
 PORT_FOURNISSEUR = {"SoleLuna": 3.0, "Trista": 2.0, "Stock propre": 0.0}   # part du colis d'achat par article
 ENVOI_HT = {"BE": 3.22, "NL": 3.62, "LU": 3.62, "FR": 4.32, "ES": 5.72, "PT": 5.72, "IT": 5.72, "DE": 7.52, "PL": 7.52}
+try:  # frais par article déjà inclus dans le coût Shopify des fiches QS- (colis fournisseur + emballage + envoi client)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import site_soleluna as _ss
+    FRAIS_SITE = _ss.cout_frais(_ss.reglages())
+except Exception:
+    FRAIS_SITE = 10.70
 DOMICILE_BE_HT = 7.10  # 10/12/2026 : bpost national exonéré de TVA                    # bpost bpack 24h Pro, 7,10 € TTC (07/12/2026)
 
 ROBOTS = [  # (fichier, nom, intervalle attendu en heures)
@@ -89,7 +95,7 @@ def detail_site(o):
     pays = (o.get("shippingAddress") or {}).get("countryCodeV2") or "BE"
     mode = ((o.get("shippingLine") or {}).get("title") or "").strip()
     total = float(o["totalPriceSet"]["shopMoney"]["amount"])
-    lignes, cout_total, cout_connu = [], 0.0, True
+    lignes, cout_total, cout_connu, frais_inclus = [], 0.0, True, 0
     for li in o["lineItems"]["nodes"]:
         q = int(li.get("currentQuantity") if li.get("currentQuantity") is not None else li.get("quantity") or 0)
         if q <= 0:
@@ -97,13 +103,22 @@ def detail_site(o):
         f = fournisseur(li.get("sku"))
         cout = (((li.get("variant") or {}).get("inventoryItem") or {}).get("unitCost") or {}).get("amount")
         cout = float(cout) if cout not in (None, "") else None
+        # 12/12/2026 : pour les fiches des grossistes (SKU QS-), le coût Shopify comprend DÉJÀ la part du colis fournisseur,
+        # l'emballage et l'envoi client (site_soleluna.cout_frais, depuis le 20/11) : ne pas les recompter.
+        inclus = (li.get("sku") or "").upper().startswith("QS-")
         if cout is None:
             cout_connu = False
+        elif inclus:
+            cout_total += cout * q
+            frais_inclus += q
         else:
             cout_total += (cout + PORT_FOURNISSEUR.get(f, 3.0)) * q
+        achat = cout
+        if inclus and cout is not None and f == "SoleLuna":
+            achat = round(cout - FRAIS_SITE, 2)  # prix d'achat seul, pour l'affichage
         lignes.append({"titre": li["title"], "format": li.get("variantTitle") or "", "sku": li.get("sku") or "",
                        "quantite": q, "prix_ttc": float(li["originalUnitPriceSet"]["shopMoney"]["amount"]),
-                       "fournisseur": f, "cout_ht": cout})
+                       "fournisseur": f, "cout_ht": achat})
     nb = sum(l["quantite"] for l in lignes)
     m = mode.lower()
     if "retrait" in m or "pickup" in m or "afhaal" in m:
@@ -114,7 +129,11 @@ def detail_site(o):
         envoi = ENVOI_HT.get(pays, 7.52)
     net = None
     if cout_connu and lignes:
-        net = total / TVA - cout_total - (FRAIS_PAIEMENT[0] * total + FRAIS_PAIEMENT[1]) - envoi - EMBALLAGE * (1 if nb else 0)
+        if frais_inclus and frais_inclus == nb:
+            envoi, emb = 0.0, 0.0  # déjà dans le coût Shopify de chaque article
+        else:
+            emb = EMBALLAGE * (1 if nb else 0)
+        net = total / TVA - cout_total - (FRAIS_PAIEMENT[0] * total + FRAIS_PAIEMENT[1]) - envoi - emb
     return {"source": "site", "numero": o["name"], "date": o["createdAt"], "pays": pays, "livraison": mode,
             "statut": o.get("displayFulfillmentStatus"), "paiement": o.get("displayFinancialStatus"),
             "total_ttc": round(total, 2), "net_estime": round(net, 2) if net is not None else None, "lignes": lignes}
