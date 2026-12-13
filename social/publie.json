@@ -793,5 +793,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-30-sel-derniere-minute-1.jpg"
   ]
+ },
+ "28-conseil-doser": {
+  "meta": 58,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-15T12:30:00+01:00",
+  "date": "2026-12-15",
+  "creneau": "12:30",
+  "n": 58,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-28-conseil-doser-1.jpg"
+  ]
+ },
+ "29-pdj-invictus": {
+  "meta": 59,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-15T18:30:00+01:00",
+  "date": "2026-12-15",
+  "creneau": "18:30",
+  "n": 59,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-29-pdj-invictus-1.jpg"
+  ]
  }
 }

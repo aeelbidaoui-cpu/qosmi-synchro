@@ -88,5 +88,11 @@
   "source": "30-sel-derniere-minute",
   "statut": "scheduled",
   "zernio": "6b1cc369df03a4caf1ec6748"
+ },
+ "2026-12-15": {
+  "programme": "2026-12-15T19:00:00+01:00",
+  "source": "29-pdj-invictus",
+  "statut": "scheduled",
+  "zernio": "6b1e00d98ade14564054bce6"
  }
 }
