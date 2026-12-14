@@ -823,5 +823,35 @@
   "img": [
    "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-29-pdj-invictus-1.jpg"
   ]
+ },
+ "l5-01-buzz": {
+  "meta": 60,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-16T12:30:00+01:00",
+  "date": "2026-12-16",
+  "creneau": "12:30",
+  "n": 108,
+  "heure": "12:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-l5-01-buzz-1.jpg"
+  ]
+ },
+ "01-sel-lui": {
+  "meta": 61,
+  "plateformes": [
+   "facebook",
+   "instagram"
+  ],
+  "programme": "2026-12-16T18:30:00+01:00",
+  "date": "2026-12-16",
+  "creneau": "18:30",
+  "n": 31,
+  "heure": "18:30:00",
+  "img": [
+   "https://cdn.shopify.com/s/files/1/0989/9140/7428/files/qosmi-social-01-sel-lui-1.jpg"
+  ]
  }
 }

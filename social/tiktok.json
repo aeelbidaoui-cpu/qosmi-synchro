@@ -94,5 +94,11 @@
   "source": "29-pdj-invictus",
   "statut": "scheduled",
   "zernio": "6b1e00d98ade14564054bce6"
+ },
+ "2026-12-16": {
+  "programme": "2026-12-16T19:00:00+01:00",
+  "source": "01-sel-lui",
+  "statut": "scheduled",
+  "zernio": "6b1f50ec44afb9ca26cb4726"
  }
 }
