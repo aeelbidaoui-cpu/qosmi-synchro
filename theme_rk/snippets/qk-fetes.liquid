@@ -58,7 +58,7 @@
 </div>
 {%- endunless -%}
 {%- if qk_pause -%}
-<script type="application/json" data-qk-pause-variantes>{ {%- if template.name == 'product' -%}{%- for v in product.variants -%}"{{ v.id }}":{% if v.sku contains 'QD-' %}0{% else %}1{% endif %}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%} }</script>
+<script type="application/json" data-qk-pause-variantes>{ {%- if template.name == 'product' -%}{%- for v in product.variants -%}"{{ v.id }}":1{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%} }</script>
 <style>
   shopify-accelerated-checkout, shopify-accelerated-checkout-cart, .shopify-payment-button, .additional-checkout-buttons, [data-shopify="payment-button"] { display: none !important; }
   .qk-pause-msg { margin: 12px 0; padding: 14px 16px; border: 1px solid #111; border-radius: 10px; font-size: 15px; line-height: 1.45; background: #fff; color: #111; }
@@ -146,7 +146,7 @@
     function verifier(e, cible) {
       e.preventDefault(); e.stopImmediatePropagation();
       fetch('/cart.js', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (c) {
-        var ok = (c.items || []).length && (c.items || []).every(function (it) { return String(it.sku || '').indexOf('QD-') >= 0; });
+        var ok = false; // 14/12/2026 (Amine) : arrêt total, stock propre compris
         if (ok) { location.href = '/checkout'; } else { refuser(cible); }
       }).catch(function () { refuser(cible); });
     }

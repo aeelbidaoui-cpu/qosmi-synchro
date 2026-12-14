@@ -95,6 +95,8 @@ def references():
         ajouter_grossiste_3(refs)
     pause_fetes(refs)
     ajouter_stock_propre(refs)
+    if lire_json(CFG, {}).get("arret_total"):
+        pause_fetes(refs)
     return refs
 
 
@@ -147,7 +149,16 @@ def pause_fetes(refs):
     config/bol.json → « pause_globale » [début, fin] (heure de Bruxelles, « AAAA-MM-JJ HH:MM ») : toutes les offres du robot
     passent à stock 0, sauf Rituals (source 3, acheté en magasin). Le passage de 19 h 41 la veille coupe déjà ; celui de
     19 h 41 le 03/01 remet en vente pour le 04/01."""
-    p = lire_json(CFG, {}).get("pause_globale") or []
+    cfg_p = lire_json(CFG, {})
+    if cfg_p.get("arret_total"):  # 14/12/2026 (Amine : « met tout en pause et arrête tout ») : tout à stock 0, Rituals compris
+        n = 0
+        for r in refs.values():
+            if r.get("stock", 0) > 0:
+                r["stock"] = 0
+                n += 1
+        print("ARRÊT TOTAL : %d référence(s) mises à stock 0 (Rituals compris)" % n, flush=True)
+        return
+    p = cfg_p.get("pause_globale") or []
     if len(p) != 2:
         return
     from datetime import datetime
