@@ -2,13 +2,17 @@
 """Prix et stock d'EAN chez nos grossistes branchés sur le serveur (SoleLuna, liste « bons plans », Wholesale-Fragrances).
 27/11/2026 (Amine : « chez qui c'est le moins cher »). Sortie CHIFFRÉE : le dépôt est public, aucun prix d'achat ni nom
 de fournisseur ne doit apparaître en clair dans les journaux. Variables : EANS, CLE_PUBLIQUE (PEM RSA)."""
-import base64, json, os, subprocess, sys, tempfile, urllib.request
+import base64, json, os, re, subprocess, sys, tempfile, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_synchro as ss
 import site_soleluna as sl
 import site_variantes as sv
 
-eans = [e.strip().lstrip("0") for e in (os.environ.get("EANS") or "").replace(",", " ").split() if e.strip()]
+_brut = (os.environ.get("EANS") or "").strip()
+if _brut == "deloox":  # 17/12/2026 : tous les EAN du relevé Deloox (config/deloox.json), trop nombreux pour le champ du workflow
+    _racine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    _brut = " ".join(json.load(open(os.path.join(_racine, "config", "deloox.json"), encoding="utf-8"))["par_ean"])
+eans = [e.strip().lstrip("0") for e in _brut.replace(",", " ").split() if e.strip()]
 res, notes = {e: [] for e in eans}, []
 
 def chercher(nom, octets):
@@ -16,8 +20,8 @@ def chercher(nom, octets):
     lignes = txt.split("\n")
     entete = lignes[0] if lignes else ""
     for l in lignes[1:]:
-        for e in eans:
-            if e in l:
+        for e in {m.lstrip("0") for m in re.findall(r"\d{8,14}", l)}:
+            if e in res:
                 res[e].append({"source": nom, "entete": entete[:400], "ligne": l[:600]})
 
 try:
@@ -36,6 +40,15 @@ if url:
             chercher("Wholesale-Fragrances", r.read())
     except Exception as ex:
         notes.append("WF : %s" % ex)
+
+# 17/12/2026 : 4e grossiste (Naypes, secret G4_URL)
+url4 = os.environ.get("G4_URL", "").strip()
+if url4:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url4, headers={"User-Agent": ss.AGENT}), timeout=180) as r:
+            chercher("Naypes (4e grossiste)", r.read())
+    except Exception as ex:
+        notes.append("Naypes : %s" % ex)
 
 # 29/11/2026 : 3e grossiste sans minimum (secrets G3_*), catalogue complet à chaque recherche
 if os.environ.get("G3_EMAIL"):
