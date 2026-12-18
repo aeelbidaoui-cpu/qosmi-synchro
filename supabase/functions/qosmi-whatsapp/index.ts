@@ -492,8 +492,15 @@ Deno.serve(async (req) => {
     const corps = JSON.parse(brut);
     for (const e of corps.entry || []) for (const ch of e.changes || []) {
       const v = ch.value || {};
+      // 18/12/2026 (Amine) : tout est à l'arrêt, le bot ne répond plus. Réglage qosmi_wa_reglages.bot_actif = "non".
+      // Les messages reçus restent notés dans qosmi_wa_journal (sens « recu_pause »), rien n'est envoyé au client ni sur Telegram.
+      if ((await reglage("bot_actif")) === "non") {
+        for (const m of v.messages || []) await journal("recu_pause", m.from || null, JSON.stringify(m).slice(0, 2000));
+        continue;
+      }
       for (const m of v.messages || []) await surMessageWhatsApp(m, v.contacts || []);
     }
   } catch (e) { await journal("erreur", null, "whatsapp : " + String(e)); }
   return new Response("ok");
 });
+
